@@ -1,5 +1,12 @@
 {
   "skills": {
+    "instagram": {
+      "commit": "d793e5995b583fe220c934bddd2b810b0f654bac",
+      "computedHash": "b548b4f9c028f33827833c47125d09fc19e0b55cb81f041efc7309def4b9ab02",
+      "skillPath": "skills/instagram/SKILL.md",
+      "source": "proyecto26/instagram-ai-plugin",
+      "sourceType": "github"
+    },
     "instagram-video-breakdown": {
       "commit": "d793e5995b583fe220c934bddd2b810b0f654bac",
       "computedHash": "9d04c307bc2ca010a33dcc9e16694e7ad130af40527c1ffa25e310fd424c3290",

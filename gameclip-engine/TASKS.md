@@ -15,6 +15,11 @@
 - [x] Discovery providers: Wikimedia Commons, archive.org, YouTube CC (search only)
 - [x] Scan orchestrator with daily ceilings, stop switch, honest blocked-vs-empty reporting
 - [x] CLI: doctor, scan, sources, stop, resume, panel, panel-set-password
+- [x] Creator permission workflow: draft / sent / reply with scope + evidence, attach to a
+      source, and a request message that makes refusing easy (16 tests)
+- [x] `format_references` table for studying a reel's format with no file column, so a
+      studied reel cannot feed a render
+- [x] CLI: perm-new, perm-sent, perm-reply, perm-list
 
 ## Blocked
 - [ ] **Run a real scan with results.** The dev container's network policy refuses
@@ -25,6 +30,12 @@
       their live pages. All three are `UNVERIFIED`, so no source can become
       USABLE yet. This is deliberate.
 - [ ] **Three real previews.** Needs a reachable source and stage 3.
+
+## Decided against
+- [x] Downloading other people's YouTube / Instagram videos to re-edit and re-publish.
+      Both platforms forbid the download, the recording is a third party's copyright, and
+      Content ID / Instagram matching claim such uploads - so it works against the revenue
+      goal rather than for it. Routes 1-3 in README replace it.
 
 ## Next
 - [ ] Stage 3a: file acquisition with size / type / duration / integrity checks and hash dedupe

@@ -14,6 +14,7 @@ render or publishing service. If a free quota runs out, the system waits.
 |---|---|
 | 1. Environment, git, structure, docs | **done** |
 | 2. Real internet source discovery | **code done, scan blocked** - the dev container's network policy refuses `commons.wikimedia.org` and `archive.org`; see `docs/SOURCES.md` |
+| 2b. Creator permission workflow | **done and tested** - the working route to footage of these three games |
 | 3. File acquisition, analysis, edit | **not started** |
 | 4. Title/caption generation + approval panel | **done and tested** (68 tests) |
 | 5. Drive link and archive layout | **not started** |
@@ -35,6 +36,28 @@ python3 -m gce.cli sources                    # what was recorded and why
 python3 -m gce.cli stop "reason"              # halt all outbound work
 python3 -m pytest -q                          # 68 tests
 ```
+
+## Where footage comes from
+
+For Roblox, Brawl Stars and Mobile Legends, openly licensed footage barely
+exists, and an uploader's licence would not cover the game publisher's rights
+anyway. Three routes work, and all three are free:
+
+1. **Format research.** Study a reel on YouTube or Instagram for its *format*
+   only - length, shot count, hook, cut rhythm, title pattern - and build an
+   original edit in that shape. `format_references` stores measurements and has
+   no file column at all, so nothing from a studied reel can reach a render.
+2. **Creator permission.** Find the person who recorded the footage, ask, record
+   the reply with its exact scope and evidence, and take the file from them
+   (`gce/permissions.py`). A sent request grants nothing; silence is not consent;
+   a grant missing any of edit / republish / monetise is not enough.
+3. **Own recordings plus the publisher's fan-content policy.** No uploader-rights
+   problem arises at all, leaving only the publisher gate.
+
+What this repo will not do is download other people's YouTube or Instagram
+videos to re-publish them. Both platforms' terms forbid the download, the
+recording is someone else's copyright, and in practice such uploads get claimed
+and demonetised - which defeats the point.
 
 ## The rules this code enforces
 

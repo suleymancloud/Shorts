@@ -52,6 +52,24 @@ A source whose only basis is one of these stays `SOURCE_REVIEW_REQUIRED`.
 
 No paid search service is used anywhere.
 
+## YouTube and Instagram as sources
+
+Both are used, but only in the two ways their terms allow:
+
+- **Format research** - a public reel is studied for its shape (length, shot
+  count, hook, cut rhythm, title pattern). Measurements go in
+  `format_references`, which has no file column, so nothing from the studied
+  reel can enter a render.
+- **Finding creators to ask** - the YouTube Data API's search is permitted, and
+  a creator found there can be asked for permission
+  (`gce/permissions.py`).
+
+Downloading a third party's video from either platform to re-edit and re-publish
+is not implemented and will not be: the platforms' terms forbid the download,
+the recording belongs to whoever made it, and automated matching claims such
+uploads. `gce/discovery/youtube_cc.py` therefore returns `file_url=None` and
+`acquisition_method="UNKNOWN"` by construction.
+
 ## Publisher policy verification log
 
 All three are **UNVERIFIED**. No footage of these games can pass gate 3 until

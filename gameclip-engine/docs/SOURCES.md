@@ -1,0 +1,92 @@
+# Sources, rights and the verification log
+
+## The four gates
+
+A source is only `USABLE` when all four say yes. Each defaults to no.
+
+1. **Discovery** - we found it. Carries no permission whatsoever.
+2. **Uploader rights** - an open licence that allows commercial editing and
+   redistribution, or recorded explicit permission from the person who made the
+   recording, with an evidence URL.
+3. **Publisher rights** - the game publisher's own policy on using their game's
+   content. Tracked on the `games` row, independent of gate 2. An uploader
+   cannot license away rights in a game they do not own.
+4. **Acquisition** - a permitted way to obtain the actual file
+   (`direct_file`, `api_export`, `creator_provided`).
+
+Music is a separate flag again: `THIRD_PARTY` blocks usability on its own.
+
+## What is accepted as a licence
+
+| Code | Commercial edit | Redistribute | Attribution | Share-alike |
+|---|---|---|---|---|
+| CC0-1.0, PD, PD-US | yes | yes | no | no |
+| CC-BY-2.0/3.0/4.0 | yes | yes | **yes** | no |
+| CC-BY-SA-3.0/4.0 | yes | yes | **yes** | **yes** |
+
+Rejected outright: anything `-NC-` or `-ND-`.
+
+When an open licence already permits the use, no per-file permission is
+requested. That is the point of an open licence.
+
+## What is NOT accepted as permission
+
+Recorded as non-evidence and shown in the panel, never as a licence:
+
+- "no copyright", "copyright free", "no copyright intended"
+- "free to use", "non copyrighted"
+- "credit to owner", "credits to the owner", "dm for credit", "dm for removal"
+- "all rights belong to ..."
+- the absence of a watermark
+- putting the creator's name in the description
+
+A source whose only basis is one of these stays `SOURCE_REVIEW_REQUIRED`.
+
+## Providers
+
+| Provider | Host | Licence data | File access | Notes |
+|---|---|---|---|---|
+| Wikimedia Commons | `commons.wikimedia.org` | per-file, machine readable | `direct_file` | genuinely free; gate 3 still applies |
+| archive.org | `archive.org` | per-item `licenseurl` | `direct_file` | byte stream comes from a per-item `ia*.us.archive.org` node, which must also be reachable |
+| YouTube CC | `youtube.googleapis.com` | `videoLicense=creativeCommon` | **none, by design** | search surface only; `file_url` is always `None` and `acquisition_method` always `UNKNOWN` |
+
+No paid search service is used anywhere.
+
+## Publisher policy verification log
+
+All three are **UNVERIFIED**. No footage of these games can pass gate 3 until
+the policy has been read on the publisher's own live page and recorded with its
+conditions. Seeded URLs below are pointers to check, not findings.
+
+| Game | Publisher | Policy URL to check | State | Checked |
+|---|---|---|---|---|
+| Roblox | Roblox Corporation | `en.help.roblox.com/hc/en-us/articles/115004647846` | UNVERIFIED | never |
+| Brawl Stars | Supercell | `supercell.com/en/fan-content-policy/` | UNVERIFIED | never |
+| Mobile Legends | Moonton | `www.mobilelegends.com/en/termsservice` | UNVERIFIED | never |
+
+**Not verified in this session.** The dev container's network policy refuses
+these hosts, and a policy must be read from the publisher's live page, not from
+memory. Reading them from a normal network is the first task of stage 2.
+
+## Platform rules verification log
+
+| What | Needed for | State |
+|---|---|---|
+| YouTube Data API quota and upload terms | stage 6 | **not verified** |
+| YouTube title/description limits (100 / 5000 used in code) | stage 4 | **not verified against live docs** |
+| Instagram Content Publishing requirements and account type | stage 6 | **not verified** |
+| Instagram caption / hashtag limits (2200 / 30 used in code) | stage 4 | **not verified against live docs** |
+
+The numbers in `gce/metadata.py` are the commonly documented ones and are used
+as conservative ceilings. They are marked unverified on purpose and must be
+checked against the platforms' own current documentation before a real publish.
+
+## Scan runs
+
+| When (UTC) | Providers | Requests | Candidates | Usable | Pending | Outcome |
+|---|---|---|---|---|---|---|
+| 2026-12-10T12:12Z | wikimedia, archiveorg, youtube_cc | 0 | 0 | 0 | 0 | **blocked** - `commons.wikimedia.org` and `archive.org` refused with HTTP 403 by the dev container's network policy; youtube_cc disabled (no free key configured) |
+
+Zero candidates here means "could not connect", not "nothing exists". The
+provider code distinguishes the two and reports the reason verbatim; the raw
+report is `var/scan_report.json` (not committed).

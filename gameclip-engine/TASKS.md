@@ -37,13 +37,31 @@
       Content ID / Instagram matching claim such uploads - so it works against the revenue
       goal rather than for it. Routes 1-3 in README replace it.
 
+## Done (stage 3-6 pass)
+- [x] Versioned migrations, including a table rebuild that made `assets.source_id`
+      nullable without losing a row, so local imports and own recordings work
+- [x] `gce.ingest`: local / URL / storage input, size, suffix, stream, duration and
+      real decode checks, sha256 dedupe, and the PUBLISHABLE vs LOCAL_ONLY decision
+- [x] A blocked URL (401/403) parks the source instead of being worked around
+- [x] `gce.analyze`: scene cuts (PySceneDetect), motion magnitude / centroid / spread
+      (OpenCV), audio loudness, ranked non-overlapping windows, no event claims
+- [x] `gce.edit`: `fit_blur` / `fit_pad` / `crop_safe`, horizontal sources never blind
+      cropped, 1080x1920 H.264 + AAC, QA report, preview frame, three sidecar files
+- [x] `gce.pipeline`: one worker with a render lock, ceilings and the stop switch
+- [x] Panel shows publish scope and refuses approval for a LOCAL_ONLY asset while
+      still serving the private preview
+- [x] `gce.publish`: queue worker, seven-gate chain, DRY_RUN stops at the network
+      boundary, reconciliation for PUBLISH_UNKNOWN, honest unimplemented adapters
+- [x] `gce.storage`: real local backend, Drive backend that refuses rather than pretends
+- [x] CLI: import-file, fetch-url, make-test-video, pipeline, candidates, drafts,
+      queue, intents, storage
+
 ## Next
-- [ ] Stage 3a: file acquisition with size / type / duration / integrity checks and hash dedupe
-- [ ] Stage 3b: candidate segment detection (PySceneDetect + motion + audio energy),
-      then *measure* selection quality on real footage instead of assuming it
-- [ ] Stage 3c: 9:16 render with a safe-area aware crop, `edit_plan.json`, `qa_report.json`
-- [ ] Stage 4b: wire `gce.metadata` into draft creation so the panel shows generated text
-- [ ] Stage 5: local storage adapter first, Drive adapter behind the same interface
-- [ ] Stage 6: YouTube resumable upload + Instagram container flow, approval-gated, DRY_RUN honoured
-- [ ] Stage 7: single render worker, scheduler that respects the approved window and daily caps,
-      reconciliation for `PUBLISH_UNKNOWN`, metrics snapshots
+- [ ] Measure clip-selection quality against real gameplay; the scoring is unvalidated
+- [ ] Verify YouTube / Instagram current rules and limits against their live docs
+- [ ] YouTube OAuth + resumable upload behind the existing adapter interface
+- [ ] Instagram container flow behind the same interface
+- [ ] Google Drive backend (the interface and folder layout already exist)
+- [ ] OS scheduler wiring (cron / launchd / Task Scheduler) honouring windows and caps
+- [ ] Temp-file cleaner for TMP_MAX_BYTES / TMP_MAX_AGE_HOURS
+- [ ] Metrics snapshots, only what the APIs actually expose

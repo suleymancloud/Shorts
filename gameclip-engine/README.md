@@ -15,27 +15,47 @@ render or publishing service. If a free quota runs out, the system waits.
 | 1. Environment, git, structure, docs | **done** |
 | 2. Real internet source discovery | **code done, scan blocked** - the dev container's network policy refuses `commons.wikimedia.org` and `archive.org`; see `docs/SOURCES.md` |
 | 2b. Creator permission workflow | **done and tested** - the working route to footage of these three games |
-| 3. File acquisition, analysis, edit | **not started** |
+| 3. File acquisition, analysis, edit | **done and run for real** - see `docs/RUNBOOK_PIPELINE.md` |
 | 4. Title/caption generation + approval panel | **done and tested** (68 tests) |
-| 5. Drive link and archive layout | **not started** |
-| 6. YouTube / Instagram publishing | **not started** - no adapter is written, nothing is wired |
-| 7. Scheduling, error handling, metrics | **partly** - intents, idempotency, stop switch and ceilings exist; no worker yet |
+| 5. Drive link and archive layout | **interface done, Drive not implemented** - the local backend is real; `DriveBackend` raises instead of pretending to sync |
+| 6. YouTube / Instagram publishing | **queue + gate chain done and verified in DRY_RUN; no client exists** - the real adapters raise `NotImplementedAdapter` |
+| 7. Scheduling, error handling, metrics | **partly** - the queue worker, window checks, reconciliation, idempotency, stop switch and ceilings all run; no OS scheduler wiring yet, no metrics |
 
 Nothing in this repo has ever contacted YouTube or Instagram.
 
 ## Run it
 
 ```bash
-python3 -m pip install -r requirements.txt     # scenedetect + opencv, for stage 3
+python3 -m pip install -r requirements.txt
 cp .env.example .env
-python3 -m gce.cli doctor                     # environment and ceiling check
-python3 -m gce.cli panel-set-password          # writes two lines for your .env
-python3 -m gce.cli panel                      # http://127.0.0.1:8765
-python3 -m gce.cli scan --out var/scan.json   # real discovery, honest report
-python3 -m gce.cli sources                    # what was recorded and why
-python3 -m gce.cli stop "reason"              # halt all outbound work
-python3 -m pytest -q                          # 68 tests
+python3 -m gce.cli doctor                      # environment, ceilings, paid-key check
+
+# get a file in (three ways, all real)
+python3 -m gce.cli import-file clip.mp4 --basis own_recording --publisher-state PERMITS
+python3 -m gce.cli fetch-url  "https://..."  --basis open_licence --licence-commercial
+python3 -m gce.cli make-test-video             # a labelled technical test clip
+
+# candidates -> render -> draft
+python3 -m gce.cli pipeline 1 --game "Mobile Legends" --character "Miya"
+python3 -m gce.cli candidates 1                # the signals behind the choice
+python3 -m gce.cli drafts
+
+# review and decide
+python3 -m gce.cli panel-set-password
+python3 -m gce.cli panel                       # http://127.0.0.1:8765
+
+# publish queue (DRY_RUN honoured)
+python3 -m gce.cli queue
+python3 -m gce.cli intents
+
+# discovery, stop switch, permissions
+python3 -m gce.cli scan --out var/scan.json
+python3 -m gce.cli stop "reason" ; python3 -m gce.cli resume
+python3 -m gce.cli perm-new "Creator" --game mobile-legends --owner "You"
+python3 -m pytest -q
 ```
+
+The full command-by-command walkthrough is `docs/RUNBOOK_PIPELINE.md`.
 
 ## Where footage comes from
 

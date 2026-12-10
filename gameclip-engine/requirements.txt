@@ -1,0 +1,7 @@
+# Runtime deps are intentionally minimal and free.
+# stdlib covers: sqlite3, http.server, urllib, json, hmac, zoneinfo
+# Only these are external, all permissively licensed:
+scenedetect==0.6.7   # PySceneDetect - shot boundary detection (BSD-3)
+opencv-python-headless==4.12.0.88  # frame access for scenedetect (Apache-2.0)
+numpy>=2.0           # already present in most envs
+# ffmpeg / ffprobe are system binaries, NOT pip packages.

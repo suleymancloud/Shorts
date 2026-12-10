@@ -1,0 +1,32 @@
+# --- secrets ---
+.env
+*.token
+*.secret
+tokens/
+credentials*.json
+client_secret*.json
+
+# --- heavy media: never in git ---
+var/
+media/
+sources/
+renders/
+previews/
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.m4a
+*.wav
+*.jpg
+*.jpeg
+*.png
+
+# --- local state ---
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/

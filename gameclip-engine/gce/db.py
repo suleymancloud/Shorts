@@ -4,6 +4,7 @@ from __future__ import annotations
 import sqlite3
 from pathlib import Path
 
+from . import migrations
 from .timeutil import now_utc, utc_iso
 
 SCHEMA_PATH = Path(__file__).with_name("schema.sql")
@@ -22,6 +23,7 @@ def connect(db_path: str | Path) -> sqlite3.Connection:
 
 def migrate(conn: sqlite3.Connection) -> None:
     conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
+    migrations.run(conn)
     conn.execute(
         "INSERT INTO meta(key,value) VALUES('schema_version',?) "
         "ON CONFLICT(key) DO UPDATE SET value=excluded.value",

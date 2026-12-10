@@ -5,7 +5,7 @@ import argparse
 import secrets
 import sys
 
-from . import config, db, games, scan
+from . import config, db, games, permissions, scan
 from .timeutil import to_display
 
 
@@ -108,6 +108,68 @@ def cmd_panel(cfg, args) -> int:
     return serve(cfg)
 
 
+
+def cmd_perm_new(cfg, args) -> int:
+    conn = _conn(cfg)
+    rid = permissions.draft_request(
+        conn, creator=args.creator, game_slug=args.game,
+        contact_route=args.route, contact_value=args.contact,
+        channel_url=args.channel, discovered_via=args.via)
+    db.audit(conn, "owner", "permission_draft", f"permission:{rid}", args.creator)
+    print(f"permission request #{rid} drafted for {args.creator} ({args.game})")
+    print("\nMessage to send:\n")
+    print(permissions.render_message(conn, rid, args.owner))
+    print(f"After you send it:  python3 -m gce.cli perm-sent {rid}")
+    return 0
+
+
+def cmd_perm_sent(cfg, args) -> int:
+    conn = _conn(cfg)
+    permissions.mark_sent(conn, args.id)
+    db.audit(conn, "owner", "permission_sent", f"permission:{args.id}")
+    print(f"#{args.id} marked SENT. Nothing is usable until a reply is recorded.")
+    return 0
+
+
+def cmd_perm_reply(cfg, args) -> int:
+    conn = _conn(cfg)
+    if args.refused:
+        state = permissions.record_reply(conn, args.id, granted=False,
+                                         evidence_url=args.evidence_url,
+                                         evidence_note=args.note)
+    else:
+        grant = permissions.Grant(commercial_edit=args.edit, republish=args.republish,
+                                  monetise=args.monetise,
+                                  attribution_required=not args.no_attribution)
+        state = permissions.record_reply(
+            conn, args.id, granted=True, grant=grant,
+            evidence_url=args.evidence_url, evidence_note=args.note,
+            file_delivery=args.delivery, expires_at=args.expires)
+    ok, why = permissions.usable_permission(conn, args.id)
+    db.audit(conn, "owner", "permission_reply", f"permission:{args.id}", state)
+    print(f"#{args.id} -> {state}; usable: {ok} ({why})")
+    return 0
+
+
+def cmd_perm_list(cfg, args) -> int:
+    conn = _conn(cfg)
+    rows = conn.execute(
+        "SELECT p.id,p.creator,p.state,p.scope_commercial_edit,p.scope_republish,"
+        "p.scope_monetise,g.name AS game FROM permission_requests p "
+        "LEFT JOIN games g ON g.id=p.game_id ORDER BY p.id").fetchall()
+    if not rows:
+        print("no permission requests yet")
+        return 0
+    for r in rows:
+        ok, why = permissions.usable_permission(conn, r["id"])
+        scopes = "".join(c if r[k] else "-" for c, k in (
+            ("E", "scope_commercial_edit"), ("R", "scope_republish"),
+            ("M", "scope_monetise")))
+        print(f"[{r['id']:>3}] {r['state']:<9} {scopes}  {r['creator'][:24]:<24} "
+              f"{(r['game'] or '-')[:16]:<16} {'USABLE' if ok else why}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     cfg = config.load()
     ap = argparse.ArgumentParser(prog="gce", description="GameClip Engine")
@@ -132,6 +194,36 @@ def main(argv: list[str] | None = None) -> int:
 
     sub.add_parser("panel-set-password").set_defaults(fn=cmd_panel_set_password)
     sub.add_parser("panel").set_defaults(fn=cmd_panel)
+
+    p = sub.add_parser("perm-new", help="draft a creator permission request")
+    p.add_argument("creator")
+    p.add_argument("--game", required=True, help="game slug")
+    p.add_argument("--route", default="youtube_about",
+                   help="youtube_about|ig_dm|email|other")
+    p.add_argument("--contact")
+    p.add_argument("--channel")
+    p.add_argument("--via", help="which provider surfaced this creator")
+    p.add_argument("--owner", default="the channel owner", help="your name for the message")
+    p.set_defaults(fn=cmd_perm_new)
+
+    p = sub.add_parser("perm-sent")
+    p.add_argument("id", type=int)
+    p.set_defaults(fn=cmd_perm_sent)
+
+    p = sub.add_parser("perm-reply", help="record what the creator actually said")
+    p.add_argument("id", type=int)
+    p.add_argument("--refused", action="store_true")
+    p.add_argument("--edit", action="store_true", help="granted: commercial editing")
+    p.add_argument("--republish", action="store_true", help="granted: republishing")
+    p.add_argument("--monetise", action="store_true", help="granted: monetisation")
+    p.add_argument("--no-attribution", action="store_true")
+    p.add_argument("--evidence-url")
+    p.add_argument("--note", help="paste the reply text")
+    p.add_argument("--delivery", help="how the file will be handed over")
+    p.add_argument("--expires", help="UTC, if the permission is time limited")
+    p.set_defaults(fn=cmd_perm_reply)
+
+    sub.add_parser("perm-list").set_defaults(fn=cmd_perm_list)
 
     args = ap.parse_args(argv)
     return args.fn(cfg, args)

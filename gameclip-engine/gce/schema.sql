@@ -302,3 +302,56 @@ CREATE TABLE IF NOT EXISTS kill_switch (
 );
 INSERT OR IGNORE INTO kill_switch (id, stopped, reason, changed_at)
 VALUES (1, 0, NULL, NULL);
+
+-- ===================== creator permission workflow ======================
+-- The legitimate route to real footage of a specific game: ask the person who
+-- recorded it. A request is only evidence once a reply is recorded with its
+-- scope. An unanswered request grants nothing.
+CREATE TABLE IF NOT EXISTS permission_requests (
+    id            INTEGER PRIMARY KEY,
+    creator       TEXT NOT NULL,
+    contact_route TEXT NOT NULL,     -- youtube_about | ig_dm | email | other
+    contact_value TEXT,
+    game_id       INTEGER REFERENCES games(id),
+    discovered_via TEXT,             -- which provider surfaced this creator
+    channel_url   TEXT,
+    requested_at  TEXT,
+    reply_at      TEXT,
+    state         TEXT NOT NULL DEFAULT 'DRAFT'
+        CHECK (state IN ('DRAFT','SENT','GRANTED','REFUSED','NO_REPLY','WITHDRAWN')),
+    -- what exactly was granted; all default to no
+    scope_commercial_edit INTEGER NOT NULL DEFAULT 0,
+    scope_republish       INTEGER NOT NULL DEFAULT 0,
+    scope_monetise        INTEGER NOT NULL DEFAULT 0,
+    attribution_required  INTEGER NOT NULL DEFAULT 1,
+    file_delivery  TEXT,             -- how the creator will hand over the file
+    evidence_url   TEXT,             -- stored reply, screenshot, mail archive
+    evidence_note  TEXT,
+    expires_at     TEXT,
+    UNIQUE (creator, game_id)
+);
+CREATE INDEX IF NOT EXISTS idx_perm_state ON permission_requests(state);
+
+-- Links a source to the permission that covers it.
+CREATE TABLE IF NOT EXISTS source_permission (
+    source_id     INTEGER PRIMARY KEY REFERENCES sources(id) ON DELETE CASCADE,
+    permission_id INTEGER NOT NULL REFERENCES permission_requests(id) ON DELETE CASCADE
+);
+
+-- ===================== format research (no re-upload) ===================
+-- A reference reel is studied for its FORMAT only: pacing, shot count, hook
+-- length, title pattern. No frame, no audio and no file from it may enter a
+-- render. Enforced by having no file path column at all.
+CREATE TABLE IF NOT EXISTS format_references (
+    id            INTEGER PRIMARY KEY,
+    platform      TEXT NOT NULL,
+    page_url      TEXT NOT NULL UNIQUE,
+    game_id       INTEGER REFERENCES games(id),
+    observed_at   TEXT NOT NULL,
+    duration_s    REAL,
+    shot_count    INTEGER,
+    hook_s        REAL,
+    cuts_per_10s  REAL,
+    title_pattern TEXT,
+    notes         TEXT
+);

@@ -1,7 +1,12 @@
-# Runtime deps are intentionally minimal and free.
-# stdlib covers: sqlite3, http.server, urllib, json, hmac, zoneinfo
-# Only these are external, all permissively licensed:
-scenedetect==0.6.7   # PySceneDetect - shot boundary detection (BSD-3)
-opencv-python-headless==4.12.0.88  # frame access for scenedetect (Apache-2.0)
-numpy>=2.0           # already present in most envs
-# ffmpeg / ffprobe are system binaries, NOT pip packages.
+# Runtime dependencies. All free and permissively licensed.
+# stdlib covers: sqlite3, http.server, urllib, json, hmac, hashlib, zoneinfo
+scenedetect>=0.6.7            # shot boundary detection (BSD-3). Tested on 0.7.4
+opencv-python-headless>=4.9   # frame access for motion measurement (Apache-2.0). Tested on 5.1.0
+numpy>=1.26                   # tested on 2.5.3
+
+# ffmpeg and ffprobe are SYSTEM binaries, not pip packages:
+#   apt install ffmpeg | brew install ffmpeg | winget install Gyan.FFmpeg
+# Tested against ffmpeg 6.1.1 with libx264 and the native aac encoder.
+
+# Development only:
+#   pytest>=8

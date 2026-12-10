@@ -48,3 +48,47 @@ def draft(conn):
         (aid, "single_moment", 1, "v" * 64, "REVIEW_REQUIRED", utc_iso(), utc_iso()),
     )
     return conn.execute("SELECT id FROM drafts").fetchone()["id"]
+
+
+# ---------------------- media fixtures ----------------------
+import shutil  # noqa: E402
+import subprocess  # noqa: E402
+
+
+def _ffmpeg_or_skip():
+    if not shutil.which("ffmpeg"):
+        pytest.skip("ffmpeg required")
+
+
+def make_clip(path, *, width=1280, height=720, seconds=40, audio=True, fps=30):
+    """A synthetic clip. A fixture for pipeline tests, never real footage."""
+    _ffmpeg_or_skip()
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    cmd = ["ffmpeg", "-y", "-loglevel", "error",
+           "-f", "lavfi",
+           "-i", f"testsrc2=size={width}x{height}:rate={fps}:duration={seconds}"]
+    if audio:
+        cmd += ["-f", "lavfi", "-i", f"sine=frequency=400:duration={seconds}",
+                "-c:a", "aac", "-shortest"]
+    cmd += ["-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", str(path)]
+    subprocess.run(cmd, check=True, capture_output=True)
+    return path
+
+
+@pytest.fixture()
+def clip_factory(tmp_path):
+    counter = {"n": 0}
+
+    def make(**kw):
+        counter["n"] += 1
+        return make_clip(tmp_path / f"clip{counter['n']}.mp4", **kw)
+
+    return make
+
+
+@pytest.fixture()
+def cfg(tmp_path):
+    from dataclasses import replace
+    from gce.config import Config
+    return replace(Config(), data_dir=tmp_path / "var", db_path=tmp_path / "var" / "t.db")

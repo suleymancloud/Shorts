@@ -68,8 +68,11 @@ def panel(tmp_path):
     sid = conn.execute("SELECT id FROM sources").fetchone()["id"]
     conn.execute(
         "INSERT INTO assets(source_id,path,file_sha256,bytes,duration_s,width,height,"
-        "has_audio,integrity_ok,fetched_at) VALUES(?,?,?,?,?,?,?,1,1,?)",
-        (sid, str(video), vhash, video.stat().st_size, 3.0, 1080, 1920, utc_iso()))
+        "has_audio,integrity_ok,fetched_at,acquisition_method,rights_basis,"
+        "publish_scope,publish_scope_reason) VALUES(?,?,?,?,?,?,?,1,1,?,?,?,?,?)",
+        (sid, str(video), vhash, video.stat().st_size, 3.0, 1080, 1920, utc_iso(),
+         "local_import", "open_licence", "PUBLISHABLE",
+         "test fixture: open licence + publisher policy verified"))
     aid = conn.execute("SELECT id FROM assets").fetchone()["id"]
     conn.execute(
         "INSERT INTO drafts(asset_id,edit_profile,version,video_path,video_sha256,"
@@ -281,3 +284,70 @@ def test_signed_out_session_cannot_approve(panel):
     assert code == 200  # redirected to the login page
     conn = db.open_db(cfg.db_path)
     assert conn.execute("SELECT COUNT(*) c FROM approvals").fetchone()["c"] == 0
+
+
+# ------------- publish scope gates approval, not preview -------------
+def _set_scope(cfg, scope, reason):
+    conn = db.open_db(cfg.db_path)
+    conn.execute("UPDATE assets SET publish_scope=?, publish_scope_reason=?",
+                 (scope, reason))
+    conn.execute("UPDATE drafts SET publish_blocked_reason=?",
+                 (None if scope == "PUBLISHABLE" else f"asset publish scope is {scope}: {reason}",))
+    conn.close()
+
+
+def test_local_only_asset_can_be_previewed_but_not_approved(panel):
+    base, cfg, did = panel
+    _set_scope(cfg, "LOCAL_ONLY", "commercial republication scope not established")
+    c, _ = login(base)
+
+    # the preview and the texts are still fully available
+    code, html_, _ = c.req(f"/draft/{did}")
+    assert code == 200
+    assert "Publishing is blocked for this draft" in html_
+    assert f"/media/{did}" in html_
+    req = urllib.request.Request(base + f"/media/{did}")
+    req.add_header("Cookie", c.cookie)
+    with urllib.request.urlopen(req) as resp:
+        assert resp.status == 200 and len(resp.read()) > 1000
+
+    # but approving it for a platform is refused
+    code, html_, _ = c.req("/decide", {
+        "csrf": _csrf(cfg, c.cookie), "draft_id": did, "action": "approve",
+        "youtube_title": "t", "youtube_description": "d", "instagram_caption": "c",
+        "hashtags": "", "t_youtube": "on"})
+    assert code == 400
+    assert "cannot be approved for a platform" in html_
+    conn = db.open_db(cfg.db_path)
+    assert conn.execute("SELECT COUNT(*) c FROM approvals").fetchone()["c"] == 0
+    assert conn.execute(
+        "SELECT COUNT(*) c FROM audit_log WHERE action='approve_refused_scope'"
+    ).fetchone()["c"] == 1
+
+
+def test_owner_edits_can_still_be_saved_on_a_blocked_draft(panel):
+    base, cfg, did = panel
+    _set_scope(cfg, "LOCAL_ONLY", "scope pending")
+    c, _ = login(base)
+    c.req("/decide", {"csrf": _csrf(cfg, c.cookie), "draft_id": did,
+                      "action": "changes", "game": "Mobile Legends",
+                      "character": "Miya", "youtube_title": "Mobile Legends Miya Gameplay",
+                      "youtube_description": "x", "instagram_caption": "y",
+                      "hashtags": "#MLBB"})
+    conn = db.open_db(cfg.db_path)
+    row = conn.execute("SELECT youtube_title, edited_by_owner FROM draft_metadata "
+                       "WHERE draft_id=?", (did,)).fetchone()
+    assert row["youtube_title"] == "Mobile Legends Miya Gameplay"
+    assert row["edited_by_owner"] == 1
+
+
+def test_technical_test_label_is_shown(panel):
+    base, cfg, did = panel
+    conn = db.open_db(cfg.db_path)
+    conn.execute("UPDATE assets SET label='TECHNICAL TEST VIDEO'")
+    conn.close()
+    c, _ = login(base)
+    code, html_, _ = c.req(f"/draft/{did}")
+    assert "TECHNICAL TEST VIDEO" in html_ and "not real game footage" in html_
+    code, html_, _ = c.req("/")
+    assert "TECHNICAL TEST VIDEO" in html_

@@ -185,8 +185,10 @@ class Handler(BaseHTTPRequestHandler):
     def _queue_page(self, conn, sess) -> bytes:
         rows = conn.execute(
             "SELECT d.id,d.status,d.edit_profile,d.version,d.updated_at,"
+            "d.publish_blocked_reason,a.label AS asset_label,a.publish_scope,"
             "m.youtube_title,m.verification_status "
-            "FROM drafts d LEFT JOIN draft_metadata m ON m.draft_id=d.id "
+            "FROM drafts d JOIN assets a ON a.id=d.asset_id "
+            "LEFT JOIN draft_metadata m ON m.draft_id=d.id "
             "ORDER BY CASE d.status WHEN 'REVIEW_REQUIRED' THEN 0 WHEN 'CHANGES_REQUESTED' "
             "THEN 1 ELSE 2 END, d.id DESC LIMIT 100").fetchall()
         stopped, why = db.is_stopped(conn)
@@ -211,8 +213,12 @@ class Handler(BaseHTTPRequestHandler):
                     f"<tr><td>{r['id']}</td><td>{_e(r['youtube_title'] or '-')}</td>"
                     f"<td><span class='tag v-{_e(r['verification_status'] or 'UNVERIFIED')}'>"
                     f"{_e(r['verification_status'] or 'UNVERIFIED')}</span></td>"
-                    f"<td>{_e(r['edit_profile'])} v{r['version']}</td>"
-                    f"<td>{_e(r['status'])}</td>"
+                    f"<td>{_e(r['edit_profile'])} v{r['version']}"
+                    + (f" <span class=tag>{_e(r['asset_label'])}</span>"
+                       if r['asset_label'] else "") + "</td>"
+                    f"<td>{_e(r['status'])}"
+                    + ("<br><span class='tag s-SOURCE_REVIEW_REQUIRED'>publish blocked</span>"
+                       if r['publish_blocked_reason'] else "") + "</td>"
                     f"<td><a href=/draft/{r['id']}>open</a></td></tr>")
             body.append("</table></div>")
         body.append("</main>")
@@ -221,7 +227,9 @@ class Handler(BaseHTTPRequestHandler):
     # ---------- one draft ----------
     def _draft_page(self, conn, sess, draft_id: int, note: str = "") -> bytes:
         d = conn.execute(
-            "SELECT d.*, a.duration_s, a.width, a.height, a.has_audio, a.source_id "
+            "SELECT d.*, a.duration_s, a.width, a.height, a.has_audio, a.source_id, "
+            "a.publish_scope, a.publish_scope_reason, a.label AS asset_label, "
+            "a.rights_basis, a.acquisition_method, a.origin_url "
             "FROM drafts d JOIN assets a ON a.id=d.asset_id WHERE d.id=?",
             (draft_id,)).fetchone()
         if not d:
@@ -239,6 +247,15 @@ class Handler(BaseHTTPRequestHandler):
             (draft_id,)).fetchone()
 
         notebox = f"<div class=warnbox>{_e(note)}</div>" if note else ""
+        if d["asset_label"]:
+            notebox = (f"<div class=warnbox><b>{_e(d['asset_label'])}</b> - this is not real "
+                       f"game footage. It exists to verify the render and this panel.</div>"
+                       + notebox)
+        if d["publish_blocked_reason"]:
+            notebox += (f"<div class=warnbox><b>Publishing is blocked for this draft.</b><br>"
+                        f"{_e(d['publish_blocked_reason'])}<br>"
+                        f"You can watch the preview and correct the text; approving for a "
+                        f"platform is refused until the use is actually covered.</div>")
         approved_box = ""
         if live:
             approved_box = (f"<div class=card>Approved at "
@@ -266,7 +283,10 @@ class Handler(BaseHTTPRequestHandler):
      {_e(s['status'] if s else 'no source')}</span>
      <span class=tag>publisher: {_e(s['publisher_policy_state'] if s else '-')}</span>
      <span class=tag>licence: {_e((s['license_code'] if s else None) or '-')}</span>
-     <span class=tag>fetch: {_e(s['acquisition_method'] if s else '-')}</span></p>
+     <span class=tag>fetch: {_e(d['acquisition_method'])}</span>
+     <span class=tag>scope: {_e(d['publish_scope'])}</span>
+     <span class=tag>basis: {_e(d['rights_basis'])}</span></p>
+  <p class=muted>{_e(d['publish_scope_reason'])}</p>
   <p class=muted>{_e(s['game_name'] if s else '-')} &middot; {_e(s['publisher'] if s else '-')}
    <br><a href="{_e(s['page_url'] if s else '#')}" rel="noreferrer nofollow"
     target=_blank>source page</a></p>
@@ -399,6 +419,17 @@ class Handler(BaseHTTPRequestHandler):
                 conn, sess, draft_id,
                 "this draft has no rendered video yet, so there is nothing to approve"),
                 HTTPStatus.BAD_REQUEST)
+        scope_row = conn.execute(
+            "SELECT a.publish_scope, a.publish_scope_reason FROM drafts d "
+            "JOIN assets a ON a.id=d.asset_id WHERE d.id=?", (draft_id,)).fetchone()
+        if scope_row and scope_row["publish_scope"] != "PUBLISHABLE":
+            db.audit(conn, f"owner:{subject}", "approve_refused_scope", f"draft:{draft_id}",
+                     scope_row["publish_scope_reason"])
+            return self._send(self._draft_page(
+                conn, sess, draft_id,
+                "publishing is blocked for this draft, so it cannot be approved for a "
+                "platform: " + (scope_row["publish_scope_reason"] or
+                                scope_row["publish_scope"])), HTTPStatus.BAD_REQUEST)
         unconfigured = [p for p, a in targets if a == "UNCONFIGURED"]
         if unconfigured:
             return self._send(self._draft_page(

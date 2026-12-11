@@ -108,7 +108,7 @@ and demonetised - which defeats the point.
 
 ---
 
-## Şu an gerçekten ne çalışıyor (2026-12-11)
+## Şu an gerçekten ne çalışıyor (2026-12-11, akşam)
 
 Bu bölüm "yazıldı" ile "çalıştığı görüldü"yü ayırır.
 
@@ -121,11 +121,19 @@ Bu bölüm "yazıldı" ile "çalıştığı görüldü"yü ayırır.
 - Teknik test kapısı: DRY_RUN kapalıyken canlı yayın **reddedilir**
 - Simülasyon/gerçek ayrımı: `yt-simulated-1` işaretlendi, niyet PENDING'e döndü
 - Sağlayıcı başına tarama raporu: bir engel diğerlerini durdurmuyor
+- `gce selftest`: altı bölümlük kurulum testi, gerçek bağlantı denemesiyle
+- `gce eligibility`: hak ve para kazanma uygunluğunu **ayrı** raporlar
+- Altı sağlayıcılı gerçek tarama: her biri ayrı ayrı engellendi, tarama
+  yine de sonuna kadar çalıştı (0 aday — uydurma yok)
 
 ### Yazıldı, yerel sahte sunucuya karşı test edildi, canlı DENENMEDİ
 
 - YouTube Data API v3 yükleme (devam ettirilebilir, parçalı, işlenme kontrolü)
-- Instagram Graph API Reels konteyner akışı
+- Instagram Graph API Reels konteyner akışı, **iki** yükleme yoluyla:
+  `upload_type=resumable` (doğrudan dosya, herkese açık URL gerektirmez) ve
+  `video_url` (Meta indirir). Doğrudan yol resmî dokümana karşı
+  **doğrulanamadı**: `developers.facebook.com`, `graph.facebook.com` ve
+  `rupload.facebook.com` bu ağda 403. Modülde UNVERIFIED olarak işaretli.
 - Google Drive yedekleme (kota koruması dahil)
 - OAuth token yenileme
 
@@ -135,7 +143,13 @@ yüklenmedi. Testler protokolün doğru konuşulduğunu kanıtlar, platformları
 
 ### Çalışmayan
 
-- Açık lisanslı medya arşivleri bu oturumun ağında kapalı (403)
+- Açık lisanslı medya arşivleri bu oturumun ağında kapalı (403):
+  Commons, Archive.org, SepiaSearch, Dailymotion, RUTUBE
+- Bu yüzden **gerçek izinli bir oyun videosu henüz elde edilemedi**.
+  Klip seçimi → 9:16 render → başlık zinciri çalışıyor ve ölçüldü, ama
+  girdisi yok. Sentetik test videosu gerçek oyun klibi değildir
+- Windows zamanlayıcı betiği yazıldı, bu konteynerde **çalıştırılamadı**
+  (PowerShell ve Görev Zamanlayıcı burada yok)
 - YouTube keşfi: ücretsiz API anahtarı eksik
 - Hiçbir platform hesabı bağlı değil
 

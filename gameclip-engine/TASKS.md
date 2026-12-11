@@ -106,3 +106,39 @@
 - [ ] `TMP_MAX_BYTES` için geçici dosya temizleyici
 - [ ] Yayın sonrası metrik anlık görüntüleri
 - [ ] YouTube yükleme devam ettirme (`resume_offset` yazıldı, akışa bağlanmadı)
+
+
+---
+
+## 11 Aralık 2026 — yapılanlar
+
+- [x] Instagram adaptörü yeniden kontrol edildi. "Herkese açık URL her zaman
+      zorunlu" varsayımı **yanlıştı ve kaldırıldı**. İki yükleme yolu
+      (`resumable`, `public_url`) ve `auto` eklendi. Resmî doküman bu ağdan
+      okunamadığı için doğrudan yol **UNVERIFIED** işaretli.
+- [x] Facebook Login / Instagram Login karşılaştırması `docs/OAUTH.md`'de,
+      `IG_LOGIN_TYPE` ile seçilebilir.
+- [x] Dailymotion ve RUTUBE keşif adaptörleri; `PROVIDERS` kaydına ve
+      `DEFAULT_QUERIES`'e eklendi, `.env` bayrakları var, 10 testi geçti.
+- [x] Keşfetmek / indirmek / ticari yeniden kullanmak ayrı aşamalar.
+- [x] `gce selftest`: altı bölüm, gerçek bağlantı denemesi, yayın yapmaz.
+- [x] `scripts/schedule-windows.ps1`: üç kalıcı görev, kayıt dosyaları,
+      `-Remove` ile geri alma. **Burada çalıştırılamadı.**
+- [x] `gce eligibility` + `gce/eligibility.py`: dört eksen ayrı, hesap durumu
+      ayrı bölüm, hiçbir garanti cümlesi yok (test ediliyor).
+- [x] Gerçek tarama çalıştırıldı: 6 sağlayıcı, 6 engel, 0 aday. Uydurma yok.
+
+## Sırada — benim yapabileceklerim
+
+- [ ] Metrik toplama (`metrics_snapshots`) için YouTube/IG okuma çağrıları
+- [ ] Panelde `eligibility` raporunu gösteren bir bölüm
+- [ ] Çoklu klip montaj profili (`short_montage`) için daha fazla ölçüm
+
+## Sırada — yalnız sizin yapabilecekleriniz
+
+- [ ] Windows'ta `python -m gce.cli selftest` çıktısını paylaşmak:
+      hangi kaynakların gerçekten açık olduğunu böyle öğreniriz
+- [ ] Ücretsiz YouTube Data API anahtarı (`youtube.googleapis.com` bu ağda
+      **açık**; tek eksik anahtar) → `ENABLE_YOUTUBE_CC_DISCOVERY=true`
+- [ ] `gce yt-connect` / `ig-connect` / `drive-connect`
+- [ ] `scripts\schedule-windows.ps1`'i bir kez çalıştırıp çıktısını paylaşmak

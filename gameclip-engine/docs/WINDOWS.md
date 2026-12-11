@@ -84,9 +84,30 @@ kendisi bir daha gösterilmez; parola yöneticinize kaydedin.
 ## 6. Çalıştırın
 
 ```powershell
-python -m gce.cli doctor     # her şey yerinde mi
+python -m gce.cli selftest   # kurulumu uçtan uca ölç (aşağıya bakın)
+python -m gce.cli doctor     # kısa durum özeti
 python -m gce.cli panel      # paneli başlatır
 ```
+
+### Bağlantı testi: `selftest`
+
+`selftest` tahmin etmez; ölçer. Altı bölüm basar:
+
+1. **Yerel araçlar** — `ffmpeg` ve `ffprobe` gerçekten çalıştırılır, sürümü okunur.
+2. **Veritabanı** — açılır, göçler uygulanır, `foreign_key_check` yapılır.
+3. **Güvenlik kilitleri** — onay kapısı açık mı, ücretli API anahtarı var mı.
+4. **Panel** — parola ayarlı mı, port boş mu.
+5. **Kaynak sağlayıcıları** — altı sağlayıcının her birine **gerçek bağlantı denemesi**.
+6. **Yayın hesapları** — YouTube / Instagram / Drive bağlı mı, `DRY_RUN` ne durumda.
+
+Zorunlu bir madde eksikse komut `1` ile çıkar; eksik yoksa `0`. Hiçbir yayın
+çağrısı yapmaz.
+
+Beşinci bölüm sizin bilgisayarınızda geliştirme konteynerinden **farklı**
+sonuç verir: konteynerin ağ ayarları Commons, Archive.org, SepiaSearch,
+Dailymotion ve RUTUBE'ü engelliyor. Sizin normal internet bağlantınızda bu
+beşi büyük olasılıkla `OK` çıkacak. Çıktıyı bana gönderirseniz hangi
+kaynakların gerçekten kullanılabilir olduğunu birlikte görürüz.
 
 Tarayıcıda: **http://127.0.0.1:8765**
 
@@ -111,22 +132,61 @@ python -m gce.cli queue            # onaylananları yayına ver
 `queue` komutu `DRY_RUN=true` iken bütün kapıları gerçekten kontrol eder ve
 ağ sınırında durur. Hiçbir şey yüklenmez.
 
-## 8. Zamanlanmış çalıştırma (isteğe bağlı)
+## 8. Kalıcı zamanlayıcı
 
-Görev Zamanlayıcı ile, ücretsiz:
+Tek komut, ücretsiz, Görev Zamanlayıcı üzerinden:
 
 ```powershell
-$py = "$HOME\Shorts\gameclip-engine\.venv\Scripts\python.exe"
-$wd = "$HOME\Shorts\gameclip-engine"
-schtasks /create /tn "GameClip tarama" /tr "$py -m gce.cli scan" /sc daily /st 09:20
-schtasks /create /tn "GameClip kuyruk" /tr "$py -m gce.cli queue" /sc hourly
+cd $HOME\Shorts\gameclip-engine
+powershell -ExecutionPolicy Bypass -File .\scripts\schedule-windows.ps1
 ```
 
-Görev Zamanlayıcı'da her iki görevin **Başlangıç konumunu** `$wd` yapın,
-yoksa `.env` dosyasını bulamazlar.
+Üç görev kurar:
 
-Yayın kuyruğunu zamanlamak onay kapısını atlamaz: kuyruk yalnızca sizin
-panelden onayladığınız paketleri işler.
+| Görev | Sıklık | Ne yapar |
+|---|---|---|
+| `GameClip-Tarama` | günde bir, 09:20 | kaynak keşfi — yayın yapmaz |
+| `GameClip-Kurgu` | günde bir, 09:50 | klip seçimi + 9:16 render — taslak üretir |
+| `GameClip-Kuyruk` | saatte bir | **yalnızca sizin onayladığınız** işleri yayına verir |
+
+Saatleri değiştirmek için `-ScanAt 07:40 -PipelineAt 08:10` ekleyin. Saatler
+bilgisayarınızın yerel saatidir (Türkiye'de Europe/Istanbul); veritabanı
+zamanları UTC saklar.
+
+Betiğin yaptıkları:
+
+- `.venv\Scripts\python.exe` yolunu kullanır, sistem Python'una bulaşmaz.
+- Başlangıç konumunu proje klasörü yapar, yoksa `.env` bulunamaz.
+- Her çalışmanın çıktısını `var\logs\scan.log`, `pipeline.log`, `queue.log`
+  dosyalarına ekler.
+- Görevleri **Interactive** olarak kaydeder: yalnız siz oturum açmışken
+  çalışır, parola istemez, yönetici yetkisi almaz. Böylece hiçbir şey
+  arka planda gizlice yayın yapamaz.
+- Yeniden çalıştırılabilir: önce eski kayıtları siler, sonra kurar.
+
+Durum ve elle çalıştırma:
+
+```powershell
+Get-ScheduledTask GameClip-* | Format-Table TaskName,State,LastRunTime
+Start-ScheduledTask -TaskName GameClip-Tarama
+Get-Content .\var\logs\scan.log -Tail 40
+```
+
+Kaldırmak:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\schedule-windows.ps1 -Remove
+```
+
+> **Zamanlamak onay kapısını atlamaz.** `GameClip-Kuyruk` yalnızca panelde
+> sizin onayladığınız paketleri alır. Onay yoksa hiçbir şey yapmaz.
+> `DRY_RUN=true` iken ayrıca hiçbir yayın çağrısı yapılmaz. Teknik test
+> varlıkları da gerçek yayın kuyruğuna girmez; göç 5 bunları ayrı işaretler.
+
+> **Dürüstlük notu:** bu PowerShell betiği bu geliştirme konteynerinde
+> **çalıştırılarak doğrulanmadı** — burada PowerShell ve Görev Zamanlayıcı
+> yok. Mantığı gözden geçirilmiş durumda; ilk çalıştırmayı sizin
+> bilgisayarınızda yapıp çıktısını bana gönderin, hata varsa düzeltirim.
 
 ## Sık karşılaşılan hatalar
 

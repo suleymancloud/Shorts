@@ -187,3 +187,59 @@ indirme hakkı vermez. İndirme izni ayrı kurulmalıdır.
 Kendi oyun kaydınız alternatif bir kaynaktır, önkoşul değil.
 `rights_basis=own_recording` olduğu için yükleyen hakkı sorusu doğmaz ve
 doğrudan PUBLISHABLE olur. `gce import-file` ile alınır.
+
+
+---
+
+## Dailymotion ve RUTUBE (keşif adaptörleri, Aralık 2026)
+
+İkisi de **yalnız keşif** sağlayıcısı. Anahtarsız arama uçları var, yani
+ücretsiz; ama güvenebileceğimiz bir lisans sinyali vermiyorlar ve izinli bir
+indirme yolu sunmuyorlar. Bu yüzden her aday `file_url=None` ve
+`acquisition_method=UNKNOWN` ile gelir.
+
+| | Dailymotion | RUTUBE |
+|---|---|---|
+| Uç nokta | `api.dailymotion.com/videos` | `rutube.ru/api/search/video/` |
+| API anahtarı | gerekmez | gerekmez |
+| Lisans alanı | yok | yok |
+| İndirme yolu | yok | yok |
+| `.env` | `ENABLE_DAILYMOTION_DISCOVERY` | `ENABLE_RUTUBE_DISCOVERY` |
+
+### Üç aşama ayrı tutulur
+
+1. **Keşfetmek** — "böyle bir video var mı?" Dailymotion ve RUTUBE bunu
+   yanıtlar.
+2. **İndirmek** — "dosyayı almaya izinli miyim?" İkisi de **hayır**.
+3. **Ticari yeniden kullanmak** — "kurguyu para kazanan bir kanalda
+   yayınlayabilir miyim?" İkisi de bu konuda **sessiz**.
+
+Bir aşamanın yanıtı diğerini söylemez. `gce eligibility` bu eksenleri ayrı
+kolonlarda raporlar ve bilinmeyeni bilinmeyen olarak bırakır.
+
+### Erişim engeli aşılmadı
+
+Her iki sağlayıcı da yalnızca resmî, açık arama ucunu çağırır. Hiçbir
+engel, parola veya DRM aşılmaya çalışılmadı; bu sağlayıcılar bir indirme
+yolu sunmadığı için proje de bir indirme yolu uydurmuyor.
+
+### Bu konteynerde ölçülen gerçek durum
+
+`gce scan` (11 Aralık 2026, gerçek çalıştırma):
+
+| Sağlayıcı | Sonuç |
+|---|---|
+| wikimedia | BLOCKED — `commons.wikimedia.org` proxy'de 403 |
+| archiveorg | BLOCKED — `archive.org` proxy'de 403 |
+| peertube | BLOCKED — `sepiasearch.org` proxy'de 403 |
+| youtube_cc | BLOCKED — yapılandırmada kapalı (ücretsiz API anahtarı yok) |
+| dailymotion | BLOCKED — `api.dailymotion.com` proxy'de 403 |
+| rutube | BLOCKED — `rutube.ru` proxy'de 403 |
+
+**Toplam: 0 aday.** Altı sağlayıcının her biri ayrı ayrı engellendi ve tarama
+yine de sonuna kadar çalıştı — bir sağlayıcının 403'ü taramayı durdurmuyor.
+
+Bu 403'ler **bu geliştirme konteynerinin** ağ ayarlarından geliyor, sitelerden
+değil. Sizin bilgisayarınızda normal internet bağlantısıyla bu beş adres
+büyük olasılıkla açılacaktır. Ölçmek için: `python -m gce.cli selftest`,
+beşinci bölüme bakın.

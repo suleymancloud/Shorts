@@ -53,21 +53,67 @@ koyduğu bir sınırdır; bu projedeki hiçbir ayar onu artırmaz.
 
 ## 2. Instagram
 
-Instagram Graph API ile yayın için üç şart var ve üçü de sizde olmalı:
+### Düzeltme: herkese açık URL **her zaman** zorunlu değil
 
-1. Instagram hesabınız **Business** veya **Creator** olmalı (kişisel hesap
-   olmaz) ve bir **Facebook Sayfası'na bağlı** olmalı.
+Bu rehberin önceki sürümünde "Instagram dosya yüklemesi kabul etmez" yazıyordu.
+**Bu yanlıştı.** Meta'nın içerik yayınlama akışında iki yükleme yolu var:
+
+| Yol | Nasıl çalışır | Herkese açık URL gerekir mi |
+|---|---|---|
+| `upload_type=resumable` | render edilmiş dosyanın baytları doğrudan `rupload.facebook.com` adresine gönderilir | **Hayır** |
+| `video_url` | bir adres verilir, videoyu Meta'nın sunucuları kendisi indirir | **Evet** |
+
+Bu yüzden proje artık ikisini de destekliyor. `.env`:
+
+```ini
+# auto        : once dogrudan yukleme denenir; basarisizsa ve bir adres
+#               ayarliysa video_url yoluna duser (varsayilan)
+# resumable   : yalniz dogrudan yukleme; hicbir adres gerekmez
+# public_url  : yalniz video_url yolu
+IG_UPLOAD_MODE=auto
+```
+
+`IG_PUBLIC_MEDIA_BASE_URL` artık Reels için ön şart değil. Yalnız
+`IG_UPLOAD_MODE=public_url` seçtiyseniz gerekir, ve ayarlı değilse istek
+sebebini söyleyerek reddedilir. **Ücretli CDN alınmadı ve gerekmiyor.**
+
+> ### Doğrulama boşluğu — okumadan geçmeyin
+>
+> `resumable` yolu **güncel resmî dokümana karşı doğrulanamadı.** Bu
+> geliştirme konteynerinin ağ ayarları `developers.facebook.com`,
+> `graph.facebook.com` ve `rupload.facebook.com` adreslerinin üçünü de
+> engelliyor (proxy'de 403). Yani protokolü dokümandan okuyamadım ve gerçek
+> bir istekle deneyemedim.
+>
+> Kod, akışın bilinen biçimine göre yazıldı ve testleri var; ama testler
+> benim yazdığım taklit sunucuya karşı çalışıyor, Meta'ya karşı değil.
+> Modülün başında, testlerde ve burada **UNVERIFIED** olarak işaretli.
+> Hazırlanmış bir adaptör, çalışan bir hesap bağlantısı değildir. İlk gerçek
+> denemede hata çıkarsa bu beklenen bir sonuçtur; hatayı bana gönderin.
+
+### Facebook Login mi, Instagram Login mi
+
+İki ayrı giriş yöntemi var ve gereksinimleri farklı:
+
+| | **Facebook Login for Business** | **Instagram Login** |
+|---|---|---|
+| Uç nokta | `graph.facebook.com` | `graph.instagram.com` |
+| Facebook Sayfası | **gerekir** | gerekmez |
+| Hesap türü | Business veya Creator | Business veya Creator |
+| Facebook hesabı | gerekir | gerekmez |
+| `.env` | `IG_LOGIN_TYPE=facebook` | `IG_LOGIN_TYPE=instagram` |
+
+Facebook Sayfanız yoksa `instagram` daha az adım ister. Sayfanız varsa
+`facebook` yolu daha yaygın belgelenmiştir. İkisi de ücretsizdir.
+
+Bu tabloyu da aynı sebeple resmî dokümana karşı doğrulayamadım; bilinen
+yapıyı yansıtıyor. Hangisini seçeceğinize karar verirken
+`developers.facebook.com` üzerindeki güncel sayfaya bir bakın.
+
+### Her iki yolda da ortak şartlar
+
+1. Instagram hesabınız **Business** veya **Creator** olmalı (kişisel hesap olmaz).
 2. developers.facebook.com'da bir uygulama ve **uzun ömürlü erişim token'ı**.
-3. **Herkese açık bir video URL'si.**
-
-Üçüncüsü çoğu rehberin atladığı asıl engeldir: **Instagram dosya yüklemesi
-kabul etmez.** Konteyner oluştururken bir `video_url` verirsiniz ve videoyu
-Instagram'ın sunucuları kendisi indirir. Yani render edilmiş dosyanın,
-indirme süresince internetten erişilebilir bir adreste durması gerekir.
-
-Bu proje o adresi sizin için uydurmaz ve dosyayı kendiliğinden herkese açık
-yapmaz. `IG_PUBLIC_MEDIA_BASE_URL` boşsa Reels yayını en baştan, sebebini
-söyleyerek reddedilir. YouTube bundan etkilenmez.
 
 ### Bağlama
 

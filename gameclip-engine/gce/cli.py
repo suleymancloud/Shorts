@@ -8,7 +8,6 @@ import sys
 from pathlib import Path
 
 from . import config, db, games, ingest, permissions, pipeline, publish, scan, storage
-from .timeutil import to_display
 
 
 def _conn(cfg):
@@ -489,6 +488,136 @@ def cmd_drive_connect(cfg, args) -> int:
     return 0
 
 
+def cmd_selftest(cfg, args) -> int:
+    """Bir makinede kurulumun gercekten calistigini olcer.
+
+    Her satir ya OK ya EKSIK ya da ENGELLI. Hicbir satir tahmine dayanmaz:
+    ya calistirilir ya baglanilir. Yayin cagrisi yapilmaz; bu bir kurulum
+    testi, yayin testi degil.
+    """
+    import shutil
+    import socket
+    import subprocess
+
+    from .discovery.base import preflight
+    from .scan import PROVIDERS
+
+    fails: list[str] = []
+    warns: list[str] = []
+
+    def line(name: str, ok: bool, detail: str = "", critical: bool = True) -> None:
+        tag = "OK     " if ok else ("EKSIK  " if critical else "UYARI  ")
+        print(f"  [{tag}] {name:<34} {detail}")
+        if not ok:
+            (fails if critical else warns).append(name)
+
+    print("GameClip Engine kurulum testi\n")
+    print(" 1) Yerel araclar")
+    for tool in ("ffmpeg", "ffprobe"):
+        path = shutil.which(tool)
+        ver = ""
+        if path:
+            try:
+                out = subprocess.run([path, "-version"], capture_output=True,
+                                     text=True, timeout=20).stdout
+                ver = out.splitlines()[0][:60] if out else ""
+            except Exception as e:                            # noqa: BLE001
+                ver = f"calistirilamadi: {type(e).__name__}"
+                path = None
+        line(tool, bool(path), ver or "bulunamadi")
+
+    print(f" 2) Veritabani ({cfg.db_path})")
+    try:
+        conn = _conn(cfg)
+        n = conn.execute("SELECT COUNT(*) c FROM games").fetchone()["c"]
+        bad = conn.execute("PRAGMA foreign_key_check").fetchall()
+        line("acilis ve goc", True, f"{n} oyun kayitli")
+        line("foreign key butunlugu", not bad,
+             "temiz" if not bad else f"{len(bad)} kirik baglanti")
+        stopped, why = db.is_stopped(conn)
+        line("durdurma anahtari", not stopped,
+             "kapali" if not stopped else f"ACIK - {why}", critical=False)
+    except Exception as e:                                    # noqa: BLE001
+        line("acilis ve goc", False, f"{type(e).__name__}: {e}")
+
+    print(" 3) Guvenlik kilitleri")
+    line("onay kapisi", cfg.approval_gate_active,
+         "ACIK - onaysiz yayin yok" if cfg.approval_gate_active
+         else "KAPALI - acilmali")
+    paid = config.detect_paid_llm_keys()
+    line("ucretli API anahtari yok", not paid,
+         "temiz" if not paid else f"ayarli: {', '.join(paid)}")
+    line("ucretli servisler kapali", not cfg.paid_services_enabled,
+         f"PAID_SERVICES_ENABLED={cfg.paid_services_enabled}")
+
+    print(" 4) Panel")
+    have_pw = bool(cfg.panel_password_hash)
+    line("panel sifresi ayarli", have_pw,
+         "ayarli" if have_pw else "gce panel-set-password ile ayarlayin")
+    try:
+        with socket.socket() as sk:
+            sk.settimeout(1)
+            busy = sk.connect_ex((cfg.panel_host, cfg.panel_port)) == 0
+        line(f"port {cfg.panel_port}", True,
+             "panel zaten calisiyor" if busy else "bos, panel baslatilabilir",
+             critical=False)
+    except Exception as e:                                    # noqa: BLE001
+        line(f"port {cfg.panel_port}", False, f"{type(e).__name__}", critical=False)
+
+    print(" 5) Kaynak saglayicilari (gercek baglanti denemesi)")
+    for name in PROVIDERS:
+        mod = __import__(f"gce.discovery.{name}", fromlist=["HOST"])
+        host = getattr(mod, "HOST", None)
+        if not host:
+            line(name, True, "host bu saglayici icin sabit degil", critical=False)
+            continue
+        ok, why = preflight(host)
+        line(name, ok, f"{host}: {'erisilebilir' if ok else why}", critical=False)
+
+    print(" 6) Yayin hesaplari")
+    from .platforms import oauth
+    try:
+        tok = oauth.load(cfg.youtube_token_path)
+        line("youtube", True, tok.account_hint or "bagli", critical=False)
+    except Exception:                                         # noqa: BLE001
+        line("youtube", False, "bagli degil - gce yt-connect", critical=False)
+    ig_ok = Path(cfg.ig_token_path).is_file() and bool(cfg.ig_user_id)
+    line("instagram", ig_ok,
+         f"mod={cfg.ig_upload_mode} giris={cfg.ig_login_type}" if ig_ok
+         else "bagli degil - gce ig-connect", critical=False)
+    line("google drive", Path(cfg.drive_token_path).is_file(),
+         "bagli" if Path(cfg.drive_token_path).is_file()
+         else "bagli degil - gce drive-connect", critical=False)
+    print(f"  [       ] {'DRY_RUN':<34} {cfg.dry_run} "
+          f"{'(acikken hicbir yayin cagrisi yapilmaz)' if cfg.dry_run else ''}")
+
+    print()
+    if fails:
+        print(f"SONUC: {len(fails)} zorunlu madde eksik -> {', '.join(fails)}")
+        print("Bunlar duzelmeden otomasyon calistirilmamali.")
+        return 1
+    if warns:
+        print(f"SONUC: zorunlu her madde tamam. {len(warns)} uyari: "
+              f"{', '.join(warns)}")
+    else:
+        print("SONUC: her madde tamam.")
+    print("Not: bu test hicbir yayin cagrisi yapmadi.")
+    return 0
+
+
+def cmd_eligibility(cfg, args) -> int:
+    """Hak durumu ve para kazanma uygunlugunu AYRI raporlar."""
+    from . import eligibility
+    conn = _conn(cfg)
+    text = eligibility.to_text(eligibility.survey(conn))
+    print(text)
+    if args.out:
+        with open(args.out, "w", encoding="utf-8") as fh:
+            fh.write(text + "\n")
+        print(f"\n   rapor yazildi: {args.out}")
+    return 0
+
+
 def cmd_accounts(cfg, args) -> int:
     """What is actually connected. Never prints a token."""
     from .platforms import oauth
@@ -515,12 +644,21 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("doctor").set_defaults(fn=cmd_doctor)
+    sub.add_parser("selftest",
+                   help="kurulumu uctan uca olc; yayin yapmaz"
+                   ).set_defaults(fn=cmd_selftest)
 
     p = sub.add_parser("scan", help="real source discovery")
     p.add_argument("--game", action="append", help="game slug; repeatable")
-    p.add_argument("--provider", action="append", help="wikimedia|archiveorg|youtube_cc")
+    p.add_argument("--provider", action="append",
+                   help="repeatable: " + "|".join(scan.PROVIDERS))
     p.add_argument("--out", help="write the JSON report here")
     p.set_defaults(fn=cmd_scan)
+
+    p = sub.add_parser("eligibility",
+                       help="hak durumu ve para kazanma uygunlugu, ayri ayri")
+    p.add_argument("--out", help="raporu bu dosyaya da yaz")
+    p.set_defaults(fn=cmd_eligibility)
 
     p = sub.add_parser("sources")
     p.add_argument("--limit", type=int, default=30)

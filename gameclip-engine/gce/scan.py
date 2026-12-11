@@ -7,7 +7,8 @@ from dataclasses import asdict, dataclass, field
 
 from . import db
 from .config import Config
-from .discovery import archiveorg, peertube, wikimedia, youtube_cc
+from .discovery import (archiveorg, dailymotion, peertube, rutube, wikimedia,
+                        youtube_cc)
 from .discovery.base import Candidate, ProviderResult
 from .games import SEED
 from .rights import SourceFacts, evaluate
@@ -18,6 +19,8 @@ DEFAULT_QUERIES = {
     "archiveorg": ["{game} gameplay"],
     "peertube": ["{game} gameplay", "{game}"],
     "youtube_cc": ["{game} gameplay"],
+    "dailymotion": ["{game} gameplay", "{game} montage"],
+    "rutube": ["{game} gameplay", "{game}"],
 }
 
 # One place that knows every provider. Adding a source means adding a module and
@@ -47,6 +50,16 @@ PROVIDERS: dict[str, dict] = {
         "search": lambda q, cfg: youtube_cc.search(q, cfg.youtube_api_key),
         "enabled": lambda cfg: cfg.enable_youtube_cc_discovery,
         "note": "YouTube CC filter: DISCOVERY ONLY, no download route from here",
+    },
+    "dailymotion": {
+        "search": lambda q, cfg: dailymotion.search(q),
+        "enabled": lambda cfg: cfg.enable_dailymotion_discovery,
+        "note": "Dailymotion keyless search: DISCOVERY ONLY, no download route",
+    },
+    "rutube": {
+        "search": lambda q, cfg: rutube.search(q),
+        "enabled": lambda cfg: cfg.enable_rutube_discovery,
+        "note": "RUTUBE keyless search: DISCOVERY ONLY, no download route",
     },
 }
 

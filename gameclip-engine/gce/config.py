@@ -100,6 +100,8 @@ class Config:
     enable_archiveorg_discovery: bool = True
     enable_peertube_discovery: bool = True
     enable_youtube_cc_discovery: bool = False
+    enable_dailymotion_discovery: bool = True
+    enable_rutube_discovery: bool = True
 
     youtube_channel_id: str = ""
     youtube_default_privacy: str = "private"
@@ -112,6 +114,12 @@ class Config:
     # Instagram fetches the video over HTTP; it accepts no upload. Without a
     # public URL for the rendered file, Reels publishing cannot run at all.
     ig_public_media_base_url: str = ""
+    # "facebook" (Page-linked) or "instagram" (Instagram Login). Decides the
+    # Graph host only.
+    ig_login_type: str = "facebook"
+    # auto | resumable | public_url. auto prefers the local upload, which
+    # needs no hosting at all.
+    ig_upload_mode: str = "auto"
     drive_token_path: Path = Path("./var/secrets/drive_token.json")
     drive_folder_id: str = ""
 
@@ -187,12 +195,16 @@ def load(dotenv_path: str | Path = ".env") -> Config:
         enable_archiveorg_discovery=_bool("ENABLE_ARCHIVEORG_DISCOVERY", True),
         enable_peertube_discovery=_bool("ENABLE_PEERTUBE_DISCOVERY", True),
         enable_youtube_cc_discovery=_bool("ENABLE_YOUTUBE_CC_DISCOVERY", False),
+        enable_dailymotion_discovery=_bool("ENABLE_DAILYMOTION_DISCOVERY", True),
+        enable_rutube_discovery=_bool("ENABLE_RUTUBE_DISCOVERY", True),
         youtube_channel_id=os.environ.get("YOUTUBE_CHANNEL_ID", ""),
         youtube_token_path=Path(os.environ.get(
             "YOUTUBE_TOKEN_PATH", "./var/secrets/youtube_token.json")),
         ig_token_path=Path(os.environ.get(
             "IG_TOKEN_PATH", "./var/secrets/instagram_token.txt")),
         ig_public_media_base_url=os.environ.get("IG_PUBLIC_MEDIA_BASE_URL", ""),
+        ig_login_type=os.environ.get("IG_LOGIN_TYPE", "facebook"),
+        ig_upload_mode=os.environ.get("IG_UPLOAD_MODE", "auto"),
         drive_token_path=Path(os.environ.get(
             "DRIVE_TOKEN_PATH", "./var/secrets/drive_token.json")),
         drive_folder_id=os.environ.get("DRIVE_FOLDER_ID", ""),

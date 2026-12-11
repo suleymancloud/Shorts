@@ -206,7 +206,9 @@ class InstagramAdapter(PublishAdapter):
         if not cfg.ig_user_id:
             raise NotImplementedAdapter("IG_USER_ID is not set: no account to publish to")
         self.client = InstagramClient(cfg.ig_user_id, token,
-                                      cfg.ig_public_media_base_url)
+                                      cfg.ig_public_media_base_url,
+                                      login_type=cfg.ig_login_type,
+                                      upload_mode=cfg.ig_upload_mode)
 
     def begin(self, video_path: Path, meta: dict, account_id: str) -> str:
         from .platforms.instagram import PublicUrlMissing

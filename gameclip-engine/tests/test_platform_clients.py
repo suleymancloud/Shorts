@@ -213,11 +213,17 @@ def test_whoami_names_the_connected_channel(stub, tmp_path, monkeypatch):
 
 # ------------------------------------------------------------- instagram
 def test_instagram_refuses_without_a_public_url_before_any_call(tmp_path):
-    c = ig.InstagramClient("17841400000000000", "tok", public_media_base_url="")
+    c = ig.InstagramClient("17841400000000000", "tok", public_media_base_url="",
+                           upload_mode="public_url")
     video = tmp_path / "v.mp4"; video.write_bytes(b"x")
     with pytest.raises(ig.PublicUrlMissing) as e:
         c.begin(video, {"caption": "x"})
-    assert "public URL" in str(e.value)
+    msg = str(e.value)
+    assert "public-URL upload mode" in msg
+    assert "IG_UPLOAD_MODE=resumable" in msg, (
+        "the message must point at the direct-upload mode, not claim a "
+        "public URL is always mandatory"
+    )
 
 
 def test_the_container_flow_ends_in_a_media_id_and_permalink(stub, tmp_path, monkeypatch):
@@ -238,7 +244,8 @@ def test_the_container_flow_ends_in_a_media_id_and_permalink(stub, tmp_path, mon
         200, {"permalink": "https://www.instagram.com/reel/abc/"}, None)
 
     c = ig.InstagramClient("17841400000000000", "tok",
-                           public_media_base_url="https://media.example.net/r")
+                           public_media_base_url="https://media.example.net/r",
+                           upload_mode="public_url")
     video = tmp_path / "v.mp4"; video.write_bytes(b"x")
 
     handle = c.begin(video, {"caption": "Mobile Legends Miya Gameplay",
@@ -280,3 +287,108 @@ def test_the_caption_carries_the_hashtags_and_is_capped():
     assert "#MLBB" in out and "#Miya" in out
     long = c.caption_for({"caption": "x" * 3000, "hashtags": ["#a"]})
     assert len(long) <= ig.CAPTION_MAX
+
+
+# ------------------------------------------------- instagram upload modes
+# WHAT THESE PROVE AND WHAT THEY DO NOT.
+# The stub below was built from the same unverified understanding of Meta's
+# resumable upload as the client itself (developers.facebook.com is refused by
+# this session's network, so the documentation could not be read). So these
+# tests prove the client is internally consistent - it sends the parameters it
+# means to, uploads the bytes, fails loudly on an unexpected answer. They do
+# NOT prove Meta accepts any of it. The public-URL mode is the long-standing
+# path and is unaffected.
+
+def _ig_client(base, monkeypatch, **kw):
+    monkeypatch.setattr(ig, "GRAPH", base)
+    monkeypatch.setattr(ig, "RUPLOAD", f"{base}/rupload")
+    return ig.InstagramClient("17841400000000000", "tok", **kw)
+
+
+def test_a_local_file_is_uploaded_without_any_public_url(stub, tmp_path, monkeypatch):
+    """The correction that matters: no hosting, no CDN, no public URL."""
+    base, S = stub
+    S.routes[("POST", "/17841400000000000/media")] = lambda h, b: (
+        200, {"id": "container-9", "uri": f"{base}/rupload/container-9"}, None)
+    S.routes[("POST", "/rupload/container-9")] = lambda h, b: (
+        200, {"success": True}, None)
+
+    c = _ig_client(base, monkeypatch, upload_mode="resumable")   # no public base
+    video = tmp_path / "v.mp4"; video.write_bytes(b"VIDEOBYTES" * 10)
+
+    assert c.begin(video, {"caption": "Mobile Legends Miya Penta Kill"}) == "container-9"
+
+    create = next(s for s in S.seen if s["path"].endswith("/media"))
+    assert b"upload_type=resumable" in create["body"]
+    assert b"media_type=REELS" in create["body"]
+    assert b"video_url" not in create["body"], "no URL may be sent in this mode"
+
+    put = next(s for s in S.seen if "/rupload/" in s["path"])
+    assert put["body"] == b"VIDEOBYTES" * 10, "the real bytes must be sent"
+    # urllib capitalises header names on the way out; HTTP treats them as
+    # case-insensitive, so compare that way rather than pinning the casing.
+    h = {k.lower(): v for k, v in put["headers"].items()}
+    assert h["authorization"] == "OAuth tok"
+    assert h["offset"] == "0"
+    assert h["file_size"] == str(len(b"VIDEOBYTES" * 10))
+
+
+def test_an_unconfirmed_resumable_upload_raises_instead_of_looking_successful(
+        stub, tmp_path, monkeypatch):
+    base, S = stub
+    S.routes[("POST", "/17841400000000000/media")] = lambda h, b: (
+        200, {"id": "c1", "uri": f"{base}/rupload/c1"}, None)
+    # 200, but nothing that confirms the bytes landed.
+    S.routes[("POST", "/rupload/c1")] = lambda h, b: (200, {"note": "hmm"}, None)
+
+    c = _ig_client(base, monkeypatch, upload_mode="resumable")
+    video = tmp_path / "v.mp4"; video.write_bytes(b"x")
+    with pytest.raises(gh.TransientError) as e:
+        c.begin(video, {"caption": "x"})
+    assert "did not confirm" in str(e.value)
+
+
+def test_auto_falls_back_to_the_url_mode_only_when_one_is_configured(
+        stub, tmp_path, monkeypatch):
+    base, S = stub
+    calls = {"n": 0}
+
+    def create(h, b):
+        calls["n"] += 1
+        if b"upload_type=resumable" in b:
+            return 400, {"error": "resumable not available for this account"}, None
+        return 200, {"id": "url-container"}, None
+
+    S.routes[("POST", "/17841400000000000/media")] = create
+    video = tmp_path / "v.mp4"; video.write_bytes(b"x")
+
+    # with a public base: it falls back, and records why
+    c = _ig_client(base, monkeypatch, upload_mode="auto",
+                   public_media_base_url="https://media.example.net/r")
+    assert c.begin(video, {"caption": "x"}) == "url-container"
+    assert c.last_fallback_reason and "resumable" in c.last_fallback_reason
+
+    # without one: it raises rather than inventing somewhere to host the file
+    c2 = _ig_client(base, monkeypatch, upload_mode="auto")
+    with pytest.raises(gh.PermanentError):
+        c2.begin(video, {"caption": "x"})
+
+
+def test_the_public_url_mode_says_what_is_missing_and_names_the_alternative(tmp_path):
+    c = ig.InstagramClient("1", "t", upload_mode="public_url")
+    video = tmp_path / "v.mp4"; video.write_bytes(b"x")
+    with pytest.raises(ig.PublicUrlMissing) as e:
+        c.begin(video, {"caption": "x"})
+    assert "IG_UPLOAD_MODE=resumable" in str(e.value)
+
+
+def test_the_login_type_picks_the_graph_host():
+    assert ig.InstagramClient("1", "t", login_type="facebook").graph \
+        == ig.GRAPH_FACEBOOK
+    assert ig.InstagramClient("1", "t", login_type="instagram").graph \
+        == ig.GRAPH_INSTAGRAM
+
+
+def test_an_unknown_upload_mode_is_refused_at_construction():
+    with pytest.raises(ValueError):
+        ig.InstagramClient("1", "t", upload_mode="whatever")

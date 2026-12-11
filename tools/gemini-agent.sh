@@ -26,19 +26,39 @@ if [ "${GOOGLE_GENAI_USE_VERTEXAI:-}" = "true" ] || [ -n "${GOOGLE_APPLICATION_C
   exit 4
 fi
 
-if [ -z "${GEMINI_API_KEY:-}" ]; then
+# Kimlik dogrulama: iki ucretsiz yol kabul edilir.
+#   1) Google oturumu (OAuth / Code Assist) - ~/.gemini/oauth_creds.json varsa
+#      ya da GOOGLE_GENAI_USE_GCA=true verilmisse.
+#   2) AI Studio ucretsiz katman API anahtari - GEMINI_API_KEY.
+OAUTH_CREDS="${GEMINI_DIR:-$HOME/.gemini}/oauth_creds.json"
+AUTH=""
+if [ "${GOOGLE_GENAI_USE_GCA:-}" = "true" ] || [ -s "$OAUTH_CREDS" ]; then
+  AUTH="oauth"
+  export GOOGLE_GENAI_USE_GCA=true
+elif [ -n "${GEMINI_API_KEY:-}" ]; then
+  AUTH="apikey"
+fi
+
+if [ -z "$AUTH" ]; then
   cat >&2 <<'MSG'
-gemini-agent: GEMINI_API_KEY ayarli degil.
+gemini-agent: kimlik dogrulamasi yok. Iki ucretsiz yoldan biri gerekir.
 
-Bu oturumda anahtar, ortamin network secret'i olarak tutulur ve proxy
-generativelanguage.googleapis.com'a giden isteklere ekler. Gemini CLI yine de
-baslayabilmek icin ortamda bir deger gormek ister; o yuzden yer tutucu verin:
+A) Google oturumu (tercih edilen, API anahtari gerekmez)
+   Interaktif bir terminal ve kendi tarayiciniz gerekir:
+       gemini            # acilan ekranda "Login with Google"
+   Giris bir kez yapilir, kimlik ~/.gemini/oauth_creds.json icinde kalir ve
+   bu betik onu kendiliginden bulur. Basliksiz/otomatik bir bulut oturumunda
+   bu giris YAPILAMAZ: tarayici yok ve konteyner kapaninca kimlik silinir.
+   Kalici kullanim icin kendi bilgisayarinizda giris yapin.
 
-  GEMINI_API_KEY=placeholder tools/gemini-agent.sh "soru"
+B) AI Studio ucretsiz katman API anahtari
+   https://aistudio.google.com/apikey -> ucretsiz katman anahtari.
+   Faturalandirmasi acik bir Google Cloud / Vertex anahtari KULLANMAYIN.
+   Oturum basligindaki bulut ortami menusu -> Edit -> environment variable
+   olarak GEMINI_API_KEY ekleyin. Yeni bir oturum bu degeri alir.
+   Uyari: ortam degiskeni duz metindir; o ortami kullanan herkes okuyabilir.
 
-Anahtar yoksa: https://aistudio.google.com/apikey adresinden UCRETSIZ katman
-anahtari alin. Faturalandirmasi acik bir Google Cloud anahtari KULLANMAYIN.
-Anahtari asla sohbete veya git'e yazmayin.
+Anahtari veya yetkilendirme kodunu asla sohbete ya da git'e yazmayin.
 MSG
   exit 3
 fi

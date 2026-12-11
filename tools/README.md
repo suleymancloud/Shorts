@@ -23,20 +23,46 @@ istek gerçekten ulaşıyor ve gerçek API yanıtı dönüyor. Sahte anahtarla
 
 Doğrulanmayan: **hiçbir gerçek Gemini yanıtı üretilmedi.** Geçerli anahtar yok.
 
-### Anahtar nasıl verilir
+### Kimlik doğrulama: iki ücretsiz yol
 
-Gemini API anahtarı `x-goog-api-key` başlığıyla gider; oturumun network secret
-mekanizması yalnızca `Authorization: Bearer` tutabildiği için anahtar o yoldan
-verilemiyor. Anahtarı ortam değişkeni olarak eklemek gerekiyor:
+Betik ikisini de kabul eder. Hangisi varsa onu kullanır.
 
-1. https://aistudio.google.com/apikey — **ücretsiz katman** anahtarı alın.
-   Faturalandırması açık bir Google Cloud / Vertex anahtarı kullanmayın.
-2. Oturum başlığındaki bulut ortamı menüsü → `shorts-instagram` → Edit →
-   environment variable olarak `GEMINI_API_KEY` ekleyin.
-3. Yeni bir oturum bu değeri alır.
+**A) Google oturumu (tercih edilen, API anahtarı gerekmez)**
 
-Uyarı: ortam değişkeni olarak saklanan değer düz metindir; o ortamı kullanan
-herkes ve oturumlarındaki komutlar okuyabilir. Anahtarı sohbete veya git'e yazmayın.
+`~/.gemini/oauth_creds.json` varsa ya da `GOOGLE_GENAI_USE_GCA=true` verilmişse
+betik OAuth yolunu kullanır. Giriş şöyle yapılır:
+
+```bash
+gemini          # açılan ekranda "Login with Google"
+```
+
+**Bu bulut oturumunda yapılamaz, ölçülmüş olarak:** CLI manuel yetkilendirme için
+gerçek bir interaktif terminal istiyor ve bu oturumda yok —
+`GOOGLE_GENAI_USE_GCA=true NO_BROWSER=true` ile çalıştırıldığında
+"Manual authorization is required but the current session is non-interactive"
+diyip çıkış 41 veriyor. Ayrıca `/root/.gemini/` kalıcı değil: konteyner
+kapanınca kimlik silinir, her oturumda baştan giriş gerekir.
+
+Kalıcı yol: kendi bilgisayarınızda bir kez `gemini` ile Google girişi yapın.
+Bu konteynerden o kimliği kullanabilmem için bilgisayarınızın Remote Control ile
+bağlı olması gerekir (Claude masaüstü uygulaması → Settings → Claude Code →
+Remote Control → bir klasör paylaşın). Şu an bağlı değil: paylaşılan klasör
+listesi boş döndü.
+
+**B) AI Studio ücretsiz katman API anahtarı**
+
+https://aistudio.google.com/apikey → **ücretsiz katman** anahtarı. Faturalandırması
+açık bir Google Cloud / Vertex anahtarı kullanmayın.
+
+Anahtar `x-goog-api-key` başlığıyla gider; oturumun network secret mekanizması
+yalnızca `Authorization: Bearer` tutabildiği için güvenli form yoluyla verilemiyor
+(denendi, reddedildi). Bu yüzden ortam değişkeni olarak eklenir: oturum
+başlığındaki bulut ortamı menüsü → `shorts-instagram` → Edit → environment
+variable `GEMINI_API_KEY`. Yeni bir oturum değeri alır.
+
+Uyarı: ortam değişkeni düz metindir; o ortamı kullanan herkes ve oturumlarındaki
+komutlar okuyabilir. Anahtarı veya yetkilendirme kodunu asla sohbete ya da git'e
+yazmayın.
 
 ### Kullanım
 

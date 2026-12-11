@@ -92,3 +92,34 @@ def cfg(tmp_path):
     from dataclasses import replace
     from gce.config import Config
     return replace(Config(), data_dir=tmp_path / "var", db_path=tmp_path / "var" / "t.db")
+
+
+# ---------------------- the production database is off limits ----------------
+# Every fixture above builds its own SQLite file under tmp_path, so a test
+# should never touch var/gameclip.db. "Should" is not good enough for a file
+# that holds real approvals, so this watches it and fails the test that writes
+# to it, naming the test rather than leaving a silent corruption to find later.
+PROD_DB = Path(__file__).resolve().parents[1] / "var" / "gameclip.db"
+
+
+def _fingerprint():
+    if not PROD_DB.exists():
+        return None
+    st = PROD_DB.stat()
+    return (st.st_size, st.st_mtime_ns)
+
+
+@pytest.fixture(autouse=True)
+def _production_db_is_untouched():
+    before = _fingerprint()
+    yield
+    after = _fingerprint()
+    assert after == before, (
+        f"this test wrote to the production database at {PROD_DB}. Tests must use "
+        f"the tmp_path fixtures; nothing under var/ may be opened by the suite.")
+
+
+@pytest.fixture()
+def test_db_path(tmp_path):
+    """An explicit per-test database path, for code that takes one."""
+    return tmp_path / "gameclip-test.db"

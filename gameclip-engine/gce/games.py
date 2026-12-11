@@ -54,6 +54,16 @@ EVENTS: list[dict] = [
                       "five kills alone do NOT establish 1v5"},
     {"game": "brawl-stars", "code": "clutch_win", "label": "Clutch Win",
      "evidence_rule": "victory screen visible at the end of the same continuous take"},
+    {"game": "brawl-stars", "code": "team_wipe", "label": "Team Wipe",
+     "evidence_rule": "every member of the opposing team defeated inside ONE continuous "
+                      "uncut take, with each defeat visible on screen; a scoreboard "
+                      "shown afterwards is not enough on its own"},
+    {"game": "roblox", "code": "epic_escape", "label": "Epic Escape",
+     "evidence_rule": "the tracked player is caught or cornered and then gets away "
+                      "within one continuous take; both the danger and the getaway "
+                      "must be visible, not inferred from the aftermath"},
+    {"game": "roblox", "code": "close_call", "label": "Close Call",
+     "evidence_rule": "a near-failure the player survives, visible in one take"},
 ]
 
 

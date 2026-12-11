@@ -104,3 +104,40 @@ and demonetised - which defeats the point.
 
 `docs/PLAN.md` · `docs/SETUP.md` · `docs/RUNBOOK.md` · `docs/SOURCES.md` ·
 `docs/ACCEPTANCE.md` · `TASKS.md` · `CLAUDE.md`
+
+
+---
+
+## Şu an gerçekten ne çalışıyor (2026-12-11)
+
+Bu bölüm "yazıldı" ile "çalıştığı görüldü"yü ayırır.
+
+### Çalıştığı canlı olarak görülen
+
+- Yerel dosya → aday seçimi → 9:16 render → QA → önizleme → taslak
+- Türkçe, mobil uyumlu onay paneli: giriş, pano, taslak sayfası, karar verme
+- Onay paketini hash'e bağlama: metin değişirse onay düşer
+- DRY_RUN kuyruğu: bütün kapılar gerçekten kontrol edilir, ağ sınırında durur
+- Teknik test kapısı: DRY_RUN kapalıyken canlı yayın **reddedilir**
+- Simülasyon/gerçek ayrımı: `yt-simulated-1` işaretlendi, niyet PENDING'e döndü
+- Sağlayıcı başına tarama raporu: bir engel diğerlerini durdurmuyor
+
+### Yazıldı, yerel sahte sunucuya karşı test edildi, canlı DENENMEDİ
+
+- YouTube Data API v3 yükleme (devam ettirilebilir, parçalı, işlenme kontrolü)
+- Instagram Graph API Reels konteyner akışı
+- Google Drive yedekleme (kota koruması dahil)
+- OAuth token yenileme
+
+Bunların hiçbiri gerçek bir hesaba bağlanmadı. Hiçbir video hiçbir platforma
+yüklenmedi. Testler protokolün doğru konuşulduğunu kanıtlar, platformların
+öyle davrandığını kanıtlamaz.
+
+### Çalışmayan
+
+- Açık lisanslı medya arşivleri bu oturumun ağında kapalı (403)
+- YouTube keşfi: ücretsiz API anahtarı eksik
+- Hiçbir platform hesabı bağlı değil
+
+Kurulum: [docs/WINDOWS.md](docs/WINDOWS.md) · Hesap bağlama:
+[docs/OAUTH.md](docs/OAUTH.md) · Kaynaklar: [docs/SOURCES.md](docs/SOURCES.md)

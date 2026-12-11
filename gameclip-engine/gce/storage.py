@@ -1,8 +1,9 @@
-"""Storage backends. The local one is real; the Drive one reports honestly.
+"""Storage backends: a local filesystem one and a real Google Drive one.
 
-The engine only ever reads and writes through this interface, so switching to
-Drive later changes configuration rather than code. Drive is NOT implemented
-yet: `DriveBackend` raises with a clear reason rather than pretending to sync.
+The engine only ever reads and writes through this interface, so choosing
+between them is configuration, not code. The Drive backend uploads to the
+account's existing free space, checks the remaining room first, and refuses
+rather than fill the account up - there is no paid upgrade path here.
 """
 from __future__ import annotations
 
@@ -56,28 +57,59 @@ class LocalBackend(Backend):
 
 
 class DriveBackend(Backend):
-    """Placeholder with an honest failure. Nothing here talks to Drive."""
+    """Real Google Drive, on the account's existing free capacity.
 
-    def __init__(self, root_folder: str):
-        self.root_folder = root_folder
+    `put` mirrors the local folder layout into Drive and returns a handle of
+    the form `drive:<file id>`, so a caller can always tell the two backends'
+    handles apart. Before any upload the client checks the remaining space and
+    refuses rather than let the account fill up.
+    """
 
-    def _unavailable(self):
-        raise StorageUnavailable(
-            "the Google Drive backend is not implemented yet; no credentials are "
-            "configured and nothing has been synced. Keep STORAGE_BACKEND=local."
-        )
+    def __init__(self, token_path, root_folder_id: str = ""):
+        from .platforms.drive import DriveClient
+        self.client = DriveClient(token_path, root_folder_id)
+        self.root_folder_id = root_folder_id
+        self._folders: dict[str, str] = {}
+
+    def _folder_id(self, folder: str) -> str:
+        if folder not in FOLDERS:
+            raise ValueError(f"folder must be one of {FOLDERS}")
+        if folder not in self._folders:
+            self._folders[folder] = self.client.ensure_folder(folder,
+                                                              self.root_folder_id)
+        return self._folders[folder]
 
     def put(self, local_path: Path, folder: str, name: str | None = None) -> str:
-        self._unavailable()
+        from .platforms.drive import DriveFull
+        from .platforms.oauth import OAuthNotConfigured
+        try:
+            fid = self.client.upload(Path(local_path), self._folder_id(folder),
+                                     name or Path(local_path).name)
+        except OAuthNotConfigured as e:
+            raise StorageUnavailable(
+                f"Drive is not connected: {e}. Run `python3 -m gce.cli drive-connect`."
+            ) from e
+        except DriveFull as e:
+            raise StorageUnavailable(str(e)) from e
+        return f"drive:{fid}"
 
     def get(self, handle: str, dest: Path) -> Path:
-        self._unavailable()
+        if not str(handle).startswith("drive:"):
+            raise StorageUnavailable(f"not a Drive handle: {handle}")
+        return self.client.download(str(handle)[len("drive:"):], Path(dest))
 
     def describe(self) -> str:
-        return f"Google Drive folder {self.root_folder!r} - NOT IMPLEMENTED"
+        try:
+            q = self.client.quota()
+        except Exception as e:                               # noqa: BLE001
+            return f"Google Drive - not reachable ({type(e).__name__}: {e})"
+        if q["free"] is None:
+            return f"Google Drive ({q['user']}) - no storage limit reported"
+        return (f"Google Drive ({q['user']}) - {q['free'] / 1e9:.1f} GB free of "
+                f"{q['limit'] / 1e9:.1f} GB")
 
 
 def backend_for(cfg) -> Backend:
     if cfg.storage_backend == "drive":
-        return DriveBackend(getattr(cfg, "drive_root_folder", "GameClip"))
+        return DriveBackend(cfg.drive_token_path, cfg.drive_folder_id)
     return LocalBackend(cfg.data_dir / "media")

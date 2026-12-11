@@ -94,3 +94,55 @@ def test_mode_and_experience_are_separate_fields():
                         mode="Classic"))
     assert m.youtube_title == "Roblox Gameplay"
     assert "Natural Disaster Survival" in m.youtube_description
+
+
+# ---------------- the owner's own example titles, end to end ----------------
+# These four are the titles the owner asked for by name. Each must be
+# producible when the evidence supports it, and each must fall back to
+# "Gameplay" when it does not.
+
+def _title(**kw):
+    from gce.metadata import ClipFacts, build
+    base = dict(event_verified=True, continuous_take=True)
+    return build(ClipFacts(**{**base, **kw})).youtube_title
+
+
+def test_the_four_example_titles_are_producible():
+    assert _title(game="Mobile Legends", character="Miya", event_code="1v5",
+                  event_label="1v5",
+                  event_evidence="Miya tek basina bes kisiye karsi kaldi") \
+        == "Mobile Legends Miya 1v5"
+    assert _title(game="Mobile Legends", character="Miya", event_code="penta_kill",
+                  event_label="Penta Kill") == "Mobile Legends Miya Penta Kill"
+    assert _title(game="Brawl Stars", character="Mortis", event_code="team_wipe",
+                  event_label="Team Wipe") == "Brawl Stars Mortis Team Wipe"
+    assert _title(game="Roblox", event_code="epic_escape",
+                  event_label="Epic Escape") == "Roblox Epic Escape"
+
+
+def test_turkish_evidence_counts_for_1v5_just_as_english_does():
+    for ev in ("tek basina bes kisiye karsi", "tek başına 5 kişiye karşı",
+               "alone against five living enemies"):
+        assert _title(game="Mobile Legends", character="Miya", event_code="1v5",
+                      event_label="1v5", event_evidence=ev).endswith("1v5"), ev
+
+
+def test_a_kill_count_is_still_not_evidence_of_being_alone():
+    assert _title(game="Mobile Legends", character="Miya", event_code="1v5",
+                  event_label="1v5", event_evidence="bes kill aldi") \
+        == "Mobile Legends Miya Gameplay"
+
+
+def test_the_new_events_also_need_one_continuous_take():
+    for code, label in (("team_wipe", "Team Wipe"), ("epic_escape", "Epic Escape")):
+        out = _title(game="Brawl Stars", event_code=code, event_label=label,
+                     continuous_take=False)
+        assert out == "Brawl Stars Gameplay", code
+
+
+def test_the_new_events_are_in_the_seeded_vocabulary(conn):
+    codes = {r["code"] for r in conn.execute("SELECT code FROM events_vocab")}
+    assert {"team_wipe", "epic_escape", "close_call"} <= codes
+    rule = conn.execute(
+        "SELECT evidence_rule FROM events_vocab WHERE code='team_wipe'").fetchone()
+    assert "continuous" in rule["evidence_rule"]

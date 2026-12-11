@@ -383,6 +383,15 @@ def process_intent(conn: sqlite3.Connection, cfg: Config, intent: sqlite3.Row) -
                      (str(e), utc_iso(), intent["id"]))
         return Outcome(intent["id"], intent["platform"], intent["account_id"],
                        "skipped", str(e))
+    except Exception as e:                                   # noqa: BLE001
+        # Nothing was published: begin() only opens a session. A bad moment on
+        # the network must cost this one intent a turn, not kill the queue and
+        # leave every other approved package unprocessed.
+        why = f"could not start the upload, will try again: {type(e).__name__}: {e}"
+        conn.execute("UPDATE publish_intents SET last_error=?, updated_at=? WHERE id=?",
+                     (why, utc_iso(), intent["id"]))
+        return Outcome(intent["id"], intent["platform"], intent["account_id"],
+                       "skipped", why)
 
     # The handle is on record BEFORE the publish call, so a lost response can be
     # reconciled by asking the platform instead of uploading a second time.

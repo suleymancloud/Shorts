@@ -241,3 +241,35 @@ def test_with_dry_run_off_the_queue_still_publishes_nothing(conn, cfg, queued):
                 or "IG_USER_ID" in o.detail) for o in report.outcomes), \
         [o.detail for o in report.outcomes]
     assert conn.execute("SELECT COUNT(*) c FROM publications").fetchone()["c"] == 0
+
+
+def test_a_network_blip_while_starting_an_upload_does_not_kill_the_queue(conn, cfg,
+                                                                         queued):
+    """begin() has published nothing yet, so a failure there costs one intent a
+    turn. The other approved packages in the queue must still be processed."""
+    from dataclasses import replace
+
+    class Exploding(publish.PublishAdapter):
+        platform, produced_by = "youtube", "test"
+
+        def begin(self, *a, **k):
+            raise ConnectionResetError("connection reset by peer")
+
+        def finish(self, *a, **k):
+            raise AssertionError("must never be reached")
+
+        def lookup(self, *a, **k):
+            return None
+
+    live = replace(cfg, dry_run=False)
+    monkey = publish.adapter_for
+    publish.adapter_for = lambda platform, c: Exploding()
+    try:
+        report = publish.run_queue(conn, live)
+    finally:
+        publish.adapter_for = monkey
+
+    assert report.outcomes, "the queue must still have run"
+    assert {o.result for o in report.outcomes} == {"skipped"}
+    assert all("try again" in o.detail for o in report.outcomes)
+    assert conn.execute("SELECT COUNT(*) c FROM publications").fetchone()["c"] == 0

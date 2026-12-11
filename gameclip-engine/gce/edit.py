@@ -20,7 +20,6 @@ audio is kept when it is present.
 from __future__ import annotations
 
 import json
-import shutil
 import subprocess
 from dataclasses import asdict, dataclass, field
 from pathlib import Path

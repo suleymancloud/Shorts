@@ -170,9 +170,11 @@ def test_queue_and_draft_render(panel):
     assert code == 200 and "Mobile Legends Miya Gameplay" in html_
     code, html_, _ = c.req(f"/draft/{did}")
     assert code == 200
-    for needed in ("Approve and queue", "Request changes", "Reject",
-                   "Mobile Legends Miya Gameplay", "CC-BY-4.0", "USABLE",
-                   "source page", f"/media/{did}", "window start"):
+    # The panel is Turkish. The data (title, licence) stays as stored; only the
+    # chrome is translated, and KULLANILABİLİR is how USABLE is shown.
+    for needed in ("Onayla ve kuyruğa al", "Düzenleme iste", "Reddet",
+                   "Mobile Legends Miya Gameplay", "CC-BY-4.0", "KULLANILABİLİR",
+                   "kaynak sayfası", f"/media/{did}", "pencere başlangıcı"):
         assert needed in html_, needed
 
 
@@ -304,7 +306,7 @@ def test_local_only_asset_can_be_previewed_but_not_approved(panel):
     # the preview and the texts are still fully available
     code, html_, _ = c.req(f"/draft/{did}")
     assert code == 200
-    assert "Publishing is blocked for this draft" in html_
+    assert "Bu taslak için yayın kapalı" in html_
     assert f"/media/{did}" in html_
     req = urllib.request.Request(base + f"/media/{did}")
     req.add_header("Cookie", c.cookie)
@@ -348,6 +350,6 @@ def test_technical_test_label_is_shown(panel):
     conn.close()
     c, _ = login(base)
     code, html_, _ = c.req(f"/draft/{did}")
-    assert "TECHNICAL TEST VIDEO" in html_ and "not real game footage" in html_
+    assert "TECHNICAL TEST VIDEO" in html_ and "gerçek oyun görüntüsü DEĞİLDİR" in html_
     code, html_, _ = c.req("/")
     assert "TECHNICAL TEST VIDEO" in html_

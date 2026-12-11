@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import getpass
 import secrets
 import sys
 from pathlib import Path
@@ -381,6 +382,133 @@ def cmd_intents(cfg, args) -> int:
     return 0
 
 
+
+# ------------------------------------------------------- account connection
+def cmd_yt_connect(cfg, args) -> int:
+    """Link the YouTube channel. Needs a browser, so it runs on YOUR machine."""
+    import webbrowser
+    from .platforms import oauth
+    from .platforms.youtube import YouTubeClient
+
+    client_id = args.client_id or input("OAuth client id: ").strip()
+    client_secret = args.client_secret or getpass.getpass("OAuth client secret: ").strip()
+    if not client_id or not client_secret:
+        print("refused: both the client id and the secret are required", file=sys.stderr)
+        return 2
+    redirect = f"http://127.0.0.1:{args.port}/"
+    state = oauth.new_state()
+    scopes = (oauth.YOUTUBE_UPLOAD_SCOPE, oauth.YOUTUBE_READONLY_SCOPE)
+    url = oauth.authorize_url(client_id, redirect, scopes, state)
+
+    print("\nTarayicida su adresi acin ve kanal sahibi hesapla giris yapin:\n")
+    print(f"  {url}\n")
+    if not args.no_browser:
+        try:
+            webbrowser.open(url)
+        except Exception:                                    # noqa: BLE001
+            pass
+    print(f"Yanit {redirect} adresinde bekleniyor...")
+    try:
+        code = oauth.wait_for_code(args.port, state)
+    except Exception as e:                                   # noqa: BLE001
+        print(f"baglanti kurulamadi: {e}", file=sys.stderr)
+        return 1
+
+    token = oauth.exchange_code(client_id, client_secret, code, redirect, scopes)
+    oauth.save(cfg.youtube_token_path, token)
+    who = YouTubeClient(cfg.youtube_token_path).whoami()
+    token.account_hint = who["title"]
+    oauth.save(cfg.youtube_token_path, token)
+    print(f"\nBagli kanal: {who['title']}  ({who['channel_id']})")
+    print(f"Token: {cfg.youtube_token_path}  (git disinda, kimseye gosterilmez)")
+    print(f"\n.env dosyaniza ekleyin:\n  YOUTUBE_CHANNEL_ID={who['channel_id']}")
+    return 0
+
+
+def cmd_ig_connect(cfg, args) -> int:
+    """Store a long-lived Instagram token. Meta issues it; this only files it."""
+    from .platforms.instagram import InstagramClient
+
+    token = args.token or getpass.getpass("Instagram long-lived access token: ").strip()
+    if not token:
+        print("refused: no token given", file=sys.stderr)
+        return 2
+    ig_user = args.ig_user_id or cfg.ig_user_id
+    if not ig_user:
+        print("refused: pass --ig-user-id or set IG_USER_ID", file=sys.stderr)
+        return 2
+    who = InstagramClient(ig_user, token).whoami()
+    path = Path(cfg.ig_token_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(token, encoding="utf-8")
+    try:
+        import stat as _stat
+        path.chmod(_stat.S_IRUSR | _stat.S_IWUSR)
+    except OSError:
+        pass
+    print(f"Bagli hesap: @{who['username']}  ({who.get('account_type')})")
+    print(f"Token: {path}  (git disinda)")
+    if not cfg.ig_public_media_base_url:
+        print("\nUYARI: IG_PUBLIC_MEDIA_BASE_URL bos. Instagram videoyu HTTP ile ceker,")
+        print("dosya yuklemesi kabul etmez. Bu ayar olmadan Reels yayini yapilamaz.")
+    return 0
+
+
+def cmd_drive_connect(cfg, args) -> int:
+    """Link Google Drive for backup. Same browser step as yt-connect."""
+    import webbrowser
+    from .platforms import oauth
+    from .platforms.drive import DriveClient
+
+    client_id = args.client_id or input("OAuth client id: ").strip()
+    client_secret = args.client_secret or getpass.getpass("OAuth client secret: ").strip()
+    if not client_id or not client_secret:
+        print("refused: both the client id and the secret are required", file=sys.stderr)
+        return 2
+    redirect = f"http://127.0.0.1:{args.port}/"
+    state = oauth.new_state()
+    scopes = (oauth.DRIVE_FILE_SCOPE,)
+    url = oauth.authorize_url(client_id, redirect, scopes, state)
+    print(f"\nTarayicida acin:\n\n  {url}\n")
+    if not args.no_browser:
+        try:
+            webbrowser.open(url)
+        except Exception:                                    # noqa: BLE001
+            pass
+    code = oauth.wait_for_code(args.port, state)
+    token = oauth.exchange_code(client_id, client_secret, code, redirect, scopes)
+    oauth.save(cfg.drive_token_path, token)
+    q = DriveClient(cfg.drive_token_path, cfg.drive_folder_id).quota()
+    if q["free"] is None:
+        print(f"Bagli: {q['user']} - depolama siniri bildirilmedi")
+    else:
+        print(f"Bagli: {q['user']} - {q['free'] / 1e9:.1f} GB bos / "
+              f"{q['limit'] / 1e9:.1f} GB")
+    print(f"Token: {cfg.drive_token_path}  (git disinda)")
+    print("Kullanmak icin .env: STORAGE_BACKEND=drive")
+    return 0
+
+
+def cmd_accounts(cfg, args) -> int:
+    """What is actually connected. Never prints a token."""
+    from .platforms import oauth
+    print("Hesap baglantilari")
+    try:
+        tok = oauth.load(cfg.youtube_token_path)
+        print(f"  youtube   : BAGLI    {tok.account_hint or '(kanal adi kayitli degil)'}"
+              f"  son gecerlilik {tok.expires_at}")
+    except Exception as e:                                   # noqa: BLE001
+        print(f"  youtube   : BAGLI DEGIL  ({type(e).__name__})")
+    ig = Path(cfg.ig_token_path)
+    print(f"  instagram : {'BAGLI' if ig.is_file() and ig.read_text().strip() else 'BAGLI DEGIL'}"
+          f"  user id {cfg.ig_user_id or '-'}")
+    print(f"  ig public url : {cfg.ig_public_media_base_url or 'AYARLANMADI (Reels kapali)'}")
+    print(f"  drive     : {'BAGLI' if Path(cfg.drive_token_path).is_file() else 'BAGLI DEGIL'}"
+          f"  klasor {cfg.drive_folder_id or '-'}")
+    print(f"\n  DRY_RUN   : {cfg.dry_run}  (acikken hicbir yayin cagrisi yapilmaz)")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     cfg = config.load()
     ap = argparse.ArgumentParser(prog="gce", description="GameClip Engine")
@@ -492,6 +620,28 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(fn=cmd_drafts)
 
     sub.add_parser("storage").set_defaults(fn=cmd_storage)
+
+    p = sub.add_parser("yt-connect", help="link the YouTube channel (needs a browser)")
+    p.add_argument("--client-id", default="")
+    p.add_argument("--client-secret", default="")
+    p.add_argument("--port", type=int, default=8766)
+    p.add_argument("--no-browser", action="store_true")
+    p.set_defaults(fn=cmd_yt_connect)
+
+    p = sub.add_parser("ig-connect", help="store the Instagram long-lived token")
+    p.add_argument("--token", default="")
+    p.add_argument("--ig-user-id", default="")
+    p.set_defaults(fn=cmd_ig_connect)
+
+    p = sub.add_parser("drive-connect", help="link Google Drive for backup")
+    p.add_argument("--client-id", default="")
+    p.add_argument("--client-secret", default="")
+    p.add_argument("--port", type=int, default=8767)
+    p.add_argument("--no-browser", action="store_true")
+    p.set_defaults(fn=cmd_drive_connect)
+
+    sub.add_parser("accounts", help="what is connected (never prints a token)"
+                   ).set_defaults(fn=cmd_accounts)
 
     p = sub.add_parser("queue", help="work the publish queue (DRY_RUN honoured)")
     p.add_argument("--platform", help="youtube|instagram")

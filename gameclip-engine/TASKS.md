@@ -65,3 +65,44 @@
 - [ ] OS scheduler wiring (cron / launchd / Task Scheduler) honouring windows and caps
 - [ ] Temp-file cleaner for TMP_MAX_BYTES / TMP_MAX_AGE_HOURS
 - [ ] Metrics snapshots, only what the APIs actually expose
+
+
+---
+
+## 2026-12-11 teslimatı
+
+### Tamamlandı ve canlı doğrulandı
+
+- [x] Gerçek/simülasyon ayrımı (migration 5, üç ayrı koruma)
+- [x] `yt-simulated-1` işaretlendi, niyeti PENDING'e döndü
+- [x] Teknik test asset'i canlı yayına yetki vermiyor (DRY_RUN kapalıyken reddedildi)
+- [x] Yalnızca GERÇEK yayın bir niyeti kapatıyor (simülasyon tekrar denemeyi engellemiyor)
+- [x] Sağlayıcı kaydı; bir engel diğerlerini durdurmuyor (gerçek tarama ile ölçüldü)
+- [x] Türkçe, mobil uyumlu panel (640px altında tablolar etiketli satıra dönüyor)
+- [x] Panelde: bulunan videolar, editler, önizleme, metinler, kararlar, takvim, sonuçlar
+- [x] Testler üretim veritabanına dokunamaz (koruma kasıtlı ihlalle sınandı)
+- [x] `Team Wipe`, `Epic Escape`, `Close Call` olayları + Türkçe kanıt eşleşmesi
+
+### Tamamlandı, yerel sahte sunucuya karşı test edildi, CANLI DENENMEDİ
+
+- [x] YouTube Data API v3: devam ettirilebilir yükleme, işlenme kontrolü, reddi ayırma
+- [x] Instagram Graph API: REELS konteyner akışı, durum beklemesi, yayın
+- [x] OAuth: loopback akışı, sessiz token yenileme, git dışı saklama
+- [x] Google Drive: kota korumalı yedekleme (256 MB pay)
+- [x] `yt-connect`, `ig-connect`, `drive-connect`, `accounts` komutları
+
+### Gerçek kullanıcı erişimi bekleyen (kod tarafında yapılacak bir şey yok)
+
+- [ ] **YouTube API anahtarı** — keşif için. Ücretsiz, kart istemez.
+      `youtube.googleapis.com` erişilebilir olduğu ölçüldü; tek eksik anahtar.
+- [ ] **YouTube OAuth** — yükleme için. Tarayıcı gerekir → `docs/OAUTH.md`
+- [ ] **Instagram Business hesabı + token + herkese açık medya URL'si**
+- [ ] **Açık lisanslı arşivlere ağ erişimi** — Wikimedia / Archive.org /
+      SepiaSearch bu oturumun proxy'sinde 403. Kod hazır, erişim kapalı.
+
+### Sıradaki geliştirme
+
+- [ ] Gerçek oyun kaydı üzerinde klip seçimi kalitesini ölçmek
+- [ ] `TMP_MAX_BYTES` için geçici dosya temizleyici
+- [ ] Yayın sonrası metrik anlık görüntüleri
+- [ ] YouTube yükleme devam ettirme (`resume_offset` yazıldı, akışa bağlanmadı)

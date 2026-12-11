@@ -26,7 +26,20 @@ IG_HASHTAG_MAX = 30
 
 # Events that are only true inside ONE continuous uncut take. A montage that
 # stitches separate moments can never be labelled with these.
-CONTINUITY_REQUIRED = {"penta_kill", "1v5", "clutch_win"}
+CONTINUITY_REQUIRED = {"penta_kill", "1v5", "clutch_win", "team_wipe",
+                       "epic_escape", "close_call"}
+
+# The owner writes the evidence note in the panel, and the panel is Turkish.
+# Accepting only English phrases here would quietly downgrade a correctly
+# evidenced clip, so both languages are recognised. Matching a phrase is not
+# proof - it only means the note is ABOUT being alone against five, which is
+# the distinction this check exists to draw.
+ONE_V_FIVE_MARKERS = (
+    "alone", "1v5", "1 v 5", "five living", "five alive",
+    "tek başına", "tek basina", "tek kişi", "tek kisi",
+    "beşine karşı", "besine karsi", "beş kişiye karşı", "bes kisiye karsi",
+    "5 kişiye karşı", "5 kisiye karsi", "5'e karşı", "5e karsi",
+)
 
 # Claims refused outright: footage cannot establish them.
 UNSUPPORTABLE_CLAIM = re.compile(
@@ -106,7 +119,7 @@ def build(facts: ClipFacts) -> Metadata:
     # 1v5 and "five kills" are different facts.
     if event_code == "1v5" and verified:
         ev = (facts.event_evidence or "").lower()
-        if "alone" not in ev and "1v5" not in ev and "five living" not in ev:
+        if not any(m in ev for m in ONE_V_FIVE_MARKERS):
             verified = False
             downgrades.append(
                 "1v5 not confirmed: a kill count is not evidence of being alone against five"

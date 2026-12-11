@@ -108,3 +108,82 @@ checked against the platforms' own current documentation before a real publish.
 Zero candidates here means "could not connect", not "nothing exists". The
 provider code distinguishes the two and reports the reason verbatim; the raw
 report is `var/scan_report.json` (not committed).
+
+
+---
+
+# Kaynak keşfi: genişletilmiş sağlayıcılar ve 2026-12-11 ölçümü
+
+## Dört bağımsız eksen
+
+Bir kaynağın kullanılabilmesi dört ayrı sorunun ayrı ayrı cevaplanmasına
+bağlı. Biri "evet" diye diğerleri varsayılmaz:
+
+1. **Keşif** — videoyu bulabiliyor muyuz?
+2. **Yükleyenin hakkı** — yükleyen kişi yeniden kullanıma izin veriyor mu
+   (açık lisans, ya da bireysel izin)?
+3. **Edinim** — dosyayı almanın izinli bir yolu var mı? Açık lisans tek
+   başına indirme hakkı vermez; platformun şartları ayrı bir sorudur.
+4. **Yayın kapsamı** — PUBLISHABLE mı, yoksa yalnızca yerel önizleme mi?
+
+Bu yüzden `youtube_cc` sağlayıcısı CC-BY video bulur ama `file_url=None` ve
+`acquisition_method=UNKNOWN` döndürür. CC-BY bulmak, YouTube'dan indirme
+hakkı vermez. Bu bir eksiklik değil, bilinçli bir sınır.
+
+## Kayıtlı sağlayıcılar
+
+`gce/scan.py` içindeki `PROVIDERS` sözlüğü tek kayıt yeridir. Yeni kaynak
+eklemek bir modül ve bir satır demektir.
+
+| sağlayıcı | ne verir | edinim |
+|---|---|---|
+| `wikimedia` | Commons, makine okunur lisans | doğrudan dosya |
+| `archiveorg` | Internet Archive, öğe başına lisans | doğrudan dosya |
+| `peertube` | SepiaSearch, PeerTube lisans enum'u | doğrudan dosya |
+| `youtube_cc` | YouTube CC filtresi | **yok** — yalnızca keşif |
+
+PeerTube bu listeye özellikle eklendi: YouTube'un aksine dosyayı kendisi
+sunar ve şartları indirmeye izin verir, yani CC-BY bir sonuç kimsenin
+bireysel izni olmadan asset'e dönüşebilir. YouTube'un dolduramadığı boşluk
+tam olarak budur.
+
+## 2026-12-11 taraması: gerçek sonuçlar
+
+Her sağlayıcı ayrı ayrı denendi. Bir engelin diğerlerini durdurmadığı
+mimaride ölçüm şu:
+
+```
+wikimedia  : BLOCKED - commons.wikimedia.org 403 (oturumun ağ ayarları)
+archiveorg : BLOCKED - archive.org 403 (oturumun ağ ayarları)
+peertube   : BLOCKED - sepiasearch.org 403 (oturumun ağ ayarları)
+youtube_cc : anahtar yok
+```
+
+Üç 403'ün kaynağı bu oturumun proxy'si, sağlayıcılar değil. Kod doğru,
+erişim kapalı.
+
+**Önemli olan bulgu:** `youtube.googleapis.com` **erişilebilir**. Sahte bir
+anahtarla denendiğinde proxy değil, YouTube'un kendisi cevap verdi:
+
+```
+HTTP 400 from youtube.googleapis.com:
+  "API key not valid. Please pass a valid API key."
+```
+
+Yani YouTube keşfi için tek eksik ücretsiz bir API anahtarı. Alınması:
+Google Cloud Console → YouTube Data API v3 → Enable → Credentials → API key.
+Kart istemez. Sonra `.env` içine:
+
+```
+YOUTUBE_API_KEY=...
+ENABLE_YOUTUBE_CC_DISCOVERY=true
+```
+
+Ancak yukarıdaki dördüncü eksen hatırlansın: bu anahtar videoları **bulur**,
+indirme hakkı vermez. İndirme izni ayrı kurulmalıdır.
+
+## Kendi kayıtlarınız
+
+Kendi oyun kaydınız alternatif bir kaynaktır, önkoşul değil.
+`rights_basis=own_recording` olduğu için yükleyen hakkı sorusu doğmaz ve
+doğrudan PUBLISHABLE olur. `gce import-file` ile alınır.

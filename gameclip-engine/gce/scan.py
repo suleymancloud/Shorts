@@ -7,7 +7,7 @@ from dataclasses import asdict, dataclass, field
 
 from . import db
 from .config import Config
-from .discovery import archiveorg, wikimedia, youtube_cc
+from .discovery import archiveorg, peertube, wikimedia, youtube_cc
 from .discovery.base import Candidate, ProviderResult
 from .games import SEED
 from .rights import SourceFacts, evaluate
@@ -16,7 +16,38 @@ from .timeutil import utc_iso
 DEFAULT_QUERIES = {
     "wikimedia": ["{game} gameplay", "{game} video game"],
     "archiveorg": ["{game} gameplay"],
+    "peertube": ["{game} gameplay", "{game}"],
     "youtube_cc": ["{game} gameplay"],
+}
+
+# One place that knows every provider. Adding a source means adding a module and
+# one line here, not editing a chain of branches inside the scan loop.
+#
+# A provider is a callable (query, cfg) -> ProviderResult. It reports what the
+# source says about itself; gce.rights decides whether that is usable, and the
+# acquisition route is a separate question again. A provider that cannot be
+# reached sets .error, and that blocks THAT provider only - never the scan.
+PROVIDERS: dict[str, dict] = {
+    "wikimedia": {
+        "search": lambda q, cfg: wikimedia.search(q),
+        "enabled": lambda cfg: cfg.enable_wikimedia_discovery,
+        "note": "Commons: machine-readable licence, file served directly",
+    },
+    "archiveorg": {
+        "search": lambda q, cfg: archiveorg.search(q),
+        "enabled": lambda cfg: cfg.enable_archiveorg_discovery,
+        "note": "Internet Archive: licence per item, file served directly",
+    },
+    "peertube": {
+        "search": lambda q, cfg: peertube.search(q),
+        "enabled": lambda cfg: cfg.enable_peertube_discovery,
+        "note": "SepiaSearch over PeerTube: CC licence enum, file served directly",
+    },
+    "youtube_cc": {
+        "search": lambda q, cfg: youtube_cc.search(q, cfg.youtube_api_key),
+        "enabled": lambda cfg: cfg.enable_youtube_cc_discovery,
+        "note": "YouTube CC filter: DISCOVERY ONLY, no download route from here",
+    },
 }
 
 
@@ -119,17 +150,16 @@ def run(conn: sqlite3.Connection, cfg: Config, *, games: list[str] | None = None
 
     slugs = games or [g["slug"] for g in SEED]
     names = {g["slug"]: g["name"] for g in SEED}
-    wanted = providers or ["wikimedia", "archiveorg", "youtube_cc"]
-    enabled = {
-        "wikimedia": cfg.enable_wikimedia_discovery,
-        "archiveorg": cfg.enable_archiveorg_discovery,
-        "youtube_cc": cfg.enable_youtube_cc_discovery,
-    }
+    wanted = providers or list(PROVIDERS)
+    unknown = [p for p in wanted if p not in PROVIDERS]
+    if unknown:
+        raise ValueError(f"no such provider: {', '.join(unknown)}")
 
     for provider in wanted:
         rep = ProviderReport(provider=provider)
         report.providers.append(rep)
-        if not enabled.get(provider, False):
+        spec = PROVIDERS[provider]
+        if not spec["enabled"](cfg):
             rep.blocked_reason = "disabled in configuration"
             continue
 
@@ -150,12 +180,13 @@ def run(conn: sqlite3.Connection, cfg: Config, *, games: list[str] | None = None
                     break
 
                 query = template.format(game=names[slug])
-                if provider == "wikimedia":
-                    res: ProviderResult = wikimedia.search(query)
-                elif provider == "archiveorg":
-                    res = archiveorg.search(query)
-                else:
-                    res = youtube_cc.search(query, cfg.youtube_api_key)
+                try:
+                    res: ProviderResult = spec["search"](query, cfg)
+                except Exception as e:              # noqa: BLE001
+                    # A provider that throws is a broken provider, not a broken
+                    # scan. Record it and carry on with the others.
+                    res = ProviderResult(provider=provider)
+                    res.error = f"{type(e).__name__}: {e}"
 
                 db.count_request(conn, provider, max(1, res.requests_made))
                 rep.requests_made += res.requests_made

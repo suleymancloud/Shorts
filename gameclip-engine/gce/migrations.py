@@ -93,7 +93,52 @@ def _rebuild_assets_nullable_source(conn: sqlite3.Connection) -> None:
 
 
 # version -> callable, for changes plain SQL cannot express
+def _separate_simulated_from_real(conn: sqlite3.Connection) -> None:
+    """Backfill the real/simulated split onto rows that predate it.
+
+    Two things went wrong before this migration existed and are corrected here,
+    without deleting anything:
+
+      * the synthetic test clip sat in `assets` with nothing but a free-text
+        label to distinguish it, so every gate had to parse prose;
+      * a DRY_RUN exercise wrote a `publications` row carrying the invented id
+        `yt-simulated-1`, which is indistinguishable from a real YouTube video
+        id to anything that only reads the column.
+    """
+    cols = _columns(conn, "assets")
+    if "is_technical_test" in cols:
+        conn.execute(
+            "UPDATE assets SET is_technical_test=1 "
+            "WHERE is_technical_test=0 AND ("
+            "  UPPER(COALESCE(label,'')) LIKE '%TECHNICAL TEST%'"
+            "  OR UPPER(COALESCE(label,'')) LIKE '%TECHNICAL_TEST%')")
+
+    cols = _columns(conn, "publications")
+    if "is_simulated" in cols:
+        conn.execute(
+            "UPDATE publications SET is_simulated=1 "
+            "WHERE is_simulated=0 AND ("
+            "  remote_media_id LIKE 'yt-simulated%'"
+            "  OR remote_media_id LIKE 'ig-simulated%'"
+            "  OR remote_media_id LIKE 'dryrun://%'"
+            "  OR remote_media_id LIKE '%simulated%'"
+            "  OR remote_media_id LIKE '%-test-%')")
+        # An intent whose only publication is simulated has not really been
+        # published. Send it back to PENDING so the truth is in the state too.
+        conn.execute(
+            "UPDATE publish_intents SET state='PENDING', "
+            "last_error='reset by migration 5: its only publication was a DRY_RUN "
+            "simulation, so this intent was never really published' "
+            "WHERE state='PUBLISHED' AND id IN ("
+            "  SELECT intent_id FROM publications WHERE is_simulated=1) "
+            "AND id NOT IN (SELECT intent_id FROM publications WHERE is_simulated=0)")
+
+
+# Run BEFORE the migration's statements.
 CALLABLE_MIGRATIONS = {4: _rebuild_assets_nullable_source}
+
+# Run AFTER them, for backfills that need the new columns to exist.
+POST_MIGRATIONS = {5: _separate_simulated_from_real}
 
 
 MIGRATIONS: list[tuple[int, str, list[str]]] = [
@@ -148,6 +193,21 @@ MIGRATIONS: list[tuple[int, str, list[str]]] = [
         "assets.source_id becomes nullable so local imports and own recordings work",
         [],   # done by CALLABLE_MIGRATIONS[4]
     ),
+    (
+        5,
+        "keep a simulation from ever reading as a real publication",
+        [
+            # A synthetic clip is marked in a column, not in prose. Gates read this.
+            "ALTER TABLE assets ADD COLUMN is_technical_test INTEGER NOT NULL DEFAULT 0",
+            # 1 = written by DRY_RUN or a test. Such a row is never evidence that
+            # anything reached a platform.
+            "ALTER TABLE publications ADD COLUMN is_simulated INTEGER NOT NULL DEFAULT 0",
+            # which code path produced it: dry_run | test | youtube_api | instagram_graph
+            "ALTER TABLE publications ADD COLUMN produced_by TEXT NOT NULL DEFAULT 'unknown'",
+            "CREATE INDEX IF NOT EXISTS idx_pub_simulated ON publications(is_simulated)",
+            "CREATE INDEX IF NOT EXISTS idx_assets_testflag ON assets(is_technical_test)",
+        ],
+    ),
 ]
 
 
@@ -179,6 +239,9 @@ def run(conn: sqlite3.Connection) -> list[int]:
                 if "duplicate column name" in str(e).lower():
                     continue
                 raise
+        post = POST_MIGRATIONS.get(version)
+        if post is not None:
+            post(conn)
         conn.execute(
             "INSERT INTO meta(key,value) VALUES('migration_version',?) "
             "ON CONFLICT(key) DO UPDATE SET value=excluded.value",

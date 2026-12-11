@@ -2,6 +2,8 @@
 import json
 from datetime import timedelta
 
+from pathlib import Path
+
 import pytest
 
 from gce import approval as ap
@@ -199,14 +201,33 @@ def test_publish_unknown_without_a_handle_is_left_for_a_human(conn, cfg, queued)
 
 # ---------------- no real client exists ----------------
 @pytest.mark.parametrize("adapter_cls", [publish.YouTubeAdapter, publish.InstagramAdapter])
-def test_real_adapters_are_honest_about_being_unimplemented(adapter_cls):
-    a = adapter_cls()
-    for call in (lambda: a.begin("x", {}, "acct"),
-                 lambda: a.finish("h", {}, "acct"),
-                 lambda: a.lookup("h", "acct")):
-        with pytest.raises(publish.NotImplementedAdapter) as e:
-            call()
-        assert "not implemented" in str(e.value)
+def test_real_adapters_refuse_when_no_account_is_connected(adapter_cls):
+    """The adapters are implemented now. What they are not is *connected*.
+
+    Constructing one with no token on disk must fail with a message that says
+    the account is missing - never with a crash, and never by silently
+    behaving as if a channel were attached.
+    """
+    from dataclasses import replace
+    from gce.config import Config
+    from gce.platforms.oauth import OAuthNotConfigured
+
+    import tempfile
+    cfg = replace(Config(), dry_run=False,
+                  youtube_token_path=Path("/nonexistent/yt.json"),
+                  ig_token_path=Path("/nonexistent/ig.txt"))
+    try:
+        a = adapter_cls(cfg)
+    except (publish.NotImplementedAdapter, OAuthNotConfigured) as e:
+        assert "connect" in str(e).lower()
+        return
+    # YouTube builds lazily, so the refusal lands on the first real call. Give it
+    # a file that exists, so it fails on the missing account and not on the file.
+    with tempfile.NamedTemporaryFile(suffix=".mp4") as fh:
+        fh.write(b"0" * 32); fh.flush()
+        with pytest.raises((publish.NotImplementedAdapter, OAuthNotConfigured)) as e:
+            a.begin(Path(fh.name), {"title": "t"}, "acct")
+    assert "connect" in str(e.value).lower()
 
 
 def test_with_dry_run_off_the_queue_still_publishes_nothing(conn, cfg, queued):
@@ -215,5 +236,8 @@ def test_with_dry_run_off_the_queue_still_publishes_nothing(conn, cfg, queued):
     live = replace(cfg, dry_run=False)
     report = publish.run_queue(conn, live)
     assert {o.result for o in report.outcomes} == {"skipped"}
-    assert all("not implemented" in o.detail for o in report.outcomes)
+    # The reason is now "no account is connected", not "no code exists".
+    assert all(("connect" in o.detail.lower() or "token" in o.detail.lower()
+                or "IG_USER_ID" in o.detail) for o in report.outcomes), \
+        [o.detail for o in report.outcomes]
     assert conn.execute("SELECT COUNT(*) c FROM publications").fetchone()["c"] == 0

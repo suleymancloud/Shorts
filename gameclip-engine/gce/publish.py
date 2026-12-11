@@ -29,13 +29,69 @@ from . import db
 from .config import Config
 from .timeutil import now_utc, parse_utc, utc_iso
 
+try:                       # the platform clients are stdlib-only and always importable
+    from .platforms.http import AuthError as _AuthError
+    from .platforms.http import PermanentError as _PermanentPlatformError
+    from .platforms.oauth import OAuthNotConfigured as _OAuthNotConfigured
+except Exception:          # pragma: no cover - defensive only
+    class _PermanentPlatformError(RuntimeError):   # type: ignore[no-redef]
+        pass
+
+    class _AuthError(RuntimeError):                # type: ignore[no-redef]
+        pass
+
+    class _OAuthNotConfigured(RuntimeError):       # type: ignore[no-redef]
+        pass
+
+
 
 class PublishRefused(RuntimeError):
     pass
 
 
+class SimulatedResultRejected(RuntimeError):
+    """Raised when something tries to file a made-up id as a real publication."""
+
+
+# A real YouTube video id is 11 chars of [A-Za-z0-9_-]; a real Instagram media id
+# is digits. Anything carrying these markers came from a simulation, and must
+# never be written to `publications` as real.
+SIMULATED_MARKERS = ("simulated", "dryrun://", "dry-run", "fake", "example",
+                     "placeholder", "-test-", "test-not-connected")
+
+
+def looks_simulated(remote_media_id: str) -> bool:
+    low = (remote_media_id or "").lower()
+    return not low or any(m in low for m in SIMULATED_MARKERS)
+
+
+def record_publication(conn: sqlite3.Connection, *, intent_id: int, platform: str,
+                       remote_media_id: str, permalink: str | None, privacy: str | None,
+                       produced_by: str, is_simulated: bool) -> None:
+    """The ONLY way a publications row is written.
+
+    A real row may not carry a simulated id, and a simulated row is flagged, so
+    no reader anywhere has to guess which it is looking at.
+    """
+    if not is_simulated and looks_simulated(remote_media_id):
+        raise SimulatedResultRejected(
+            f"refusing to file {remote_media_id!r} as a real publication on "
+            f"{platform}: it carries a simulation marker. Nothing was published.")
+    conn.execute(
+        "INSERT INTO publications(intent_id,platform,remote_media_id,permalink,privacy,"
+        "published_at,verified_at,is_simulated,produced_by) "
+        "VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(intent_id) DO NOTHING",
+        (intent_id, platform, remote_media_id, permalink, privacy,
+         utc_iso(), utc_iso(), 1 if is_simulated else 0, produced_by))
+
+
 class NotImplementedAdapter(RuntimeError):
     pass
+
+
+# An account that is not connected, or whose token no longer works, is not an
+# upload failure: nothing was attempted. The queue reports it and moves on.
+NOT_CONNECTED = (NotImplementedAdapter, _OAuthNotConfigured, _AuthError)
 
 
 @dataclass
@@ -66,6 +122,7 @@ class QueueReport:
 # ---------------------------------------------------------------- adapters
 class PublishAdapter(ABC):
     platform: str
+    produced_by: str = "unknown"
 
     @abstractmethod
     def begin(self, video_path: Path, meta: dict, account_id: str) -> str:
@@ -82,6 +139,7 @@ class PublishAdapter(ABC):
 
 class DryRunAdapter(PublishAdapter):
     """Makes no network call. Used to verify the gate chain end to end."""
+    produced_by = "dry_run"
 
     def __init__(self, platform: str):
         self.platform = platform
@@ -100,37 +158,81 @@ class DryRunAdapter(PublishAdapter):
 
 
 class YouTubeAdapter(PublishAdapter):
-    """Placeholder. No OAuth client, no upload code, nothing connected."""
+    """Real uploads through the YouTube Data API v3.
+
+    Constructed only when DRY_RUN is off. It refuses before any network call if
+    the account is not connected, so a missing token reads as "not connected"
+    rather than as an upload failure.
+    """
     platform = "youtube"
+    produced_by = "youtube_api"
 
-    def _todo(self):
-        raise NotImplementedAdapter(
-            "the YouTube adapter is not implemented: no OAuth client is configured and "
-            "no upload code exists. Keep DRY_RUN=true.")
+    def __init__(self, cfg: Config):
+        from .platforms.youtube import YouTubeClient
+        self.cfg = cfg
+        self.client = YouTubeClient(cfg.youtube_token_path, cfg.youtube_channel_id)
+        self._paths: dict[str, Path] = {}
 
-    def begin(self, *a, **k): self._todo()
-    def finish(self, *a, **k): self._todo()
-    def lookup(self, *a, **k): self._todo()
+    def begin(self, video_path: Path, meta: dict, account_id: str) -> str:
+        handle = self.client.begin(Path(video_path), meta)
+        self._paths[handle] = Path(video_path)
+        return handle
+
+    def finish(self, handle: str, meta: dict, account_id: str):
+        path = self._paths.get(handle)
+        if path is None:
+            raise PublishRefused(
+                "the upload session is not from this run, so the file behind it is "
+                "unknown; reconcile it instead of uploading again")
+        return self.client.finish(handle, meta, path)
+
+    def lookup(self, handle: str, account_id: str):
+        return self.client.lookup(handle)
 
 
 class InstagramAdapter(PublishAdapter):
-    """Placeholder. No Graph API client, no container code, nothing connected."""
+    """Real Reels publishing through the Instagram Graph API."""
     platform = "instagram"
+    produced_by = "instagram_graph"
 
-    def _todo(self):
-        raise NotImplementedAdapter(
-            "the Instagram adapter is not implemented: no professional account is "
-            "connected and no container code exists. Keep DRY_RUN=true.")
+    def __init__(self, cfg: Config):
+        from .platforms.instagram import InstagramClient
+        self.cfg = cfg
+        token = _read_secret_file(cfg.ig_token_path)
+        if not token:
+            raise NotImplementedAdapter(
+                f"no Instagram token at {cfg.ig_token_path}: the account is not "
+                f"connected. Run `python3 -m gce.cli ig-connect`.")
+        if not cfg.ig_user_id:
+            raise NotImplementedAdapter("IG_USER_ID is not set: no account to publish to")
+        self.client = InstagramClient(cfg.ig_user_id, token,
+                                      cfg.ig_public_media_base_url)
 
-    def begin(self, *a, **k): self._todo()
-    def finish(self, *a, **k): self._todo()
-    def lookup(self, *a, **k): self._todo()
+    def begin(self, video_path: Path, meta: dict, account_id: str) -> str:
+        from .platforms.instagram import PublicUrlMissing
+        try:
+            return self.client.begin(Path(video_path), meta)
+        except PublicUrlMissing as e:
+            raise NotImplementedAdapter(str(e)) from e
+
+    def finish(self, handle: str, meta: dict, account_id: str):
+        return self.client.finish(handle, meta)
+
+    def lookup(self, handle: str, account_id: str):
+        return self.client.lookup(handle)
+
+
+def _read_secret_file(path) -> str:
+    p = Path(path)
+    if not p.is_file():
+        return ""
+    return p.read_text(encoding="utf-8").strip()
 
 
 def adapter_for(platform: str, cfg: Config) -> PublishAdapter:
     if cfg.dry_run:
         return DryRunAdapter(platform)
-    return {"youtube": YouTubeAdapter, "instagram": InstagramAdapter}[platform]()
+    return {"youtube": YouTubeAdapter, "instagram": InstagramAdapter}[platform](cfg)
 
 
 # ---------------------------------------------------------------- gates
@@ -186,14 +288,24 @@ def check_gates(conn: sqlite3.Connection, cfg: Config, intent: sqlite3.Row
                        "before anything is published"), None
 
     scope = conn.execute(
-        "SELECT a.publish_scope, a.publish_scope_reason FROM drafts d "
-        "JOIN assets a ON a.id=d.asset_id WHERE d.id=?", (pkg.draft_id,)).fetchone()
+        "SELECT a.publish_scope, a.publish_scope_reason, a.is_technical_test "
+        "FROM drafts d JOIN assets a ON a.id=d.asset_id WHERE d.id=?",
+        (pkg.draft_id,)).fetchone()
     if scope and scope["publish_scope"] != "PUBLISHABLE":
         return False, (f"the asset's publish scope is {scope['publish_scope']}: "
                        f"{scope['publish_scope_reason']}"), None
+    # An approval given to a synthetic clip is an approval of a test, not of
+    # content. It walks the whole chain under DRY_RUN and stops dead here when a
+    # real call would otherwise be made.
+    if scope and scope["is_technical_test"] and not cfg.dry_run:
+        return False, ("this is a technical test asset: its approval exercises the "
+                       "pipeline and never authorises a live publish"), None
 
-    already = conn.execute("SELECT id FROM publications WHERE intent_id=?",
-                           (intent["id"],)).fetchone()
+    # Only a REAL publication closes an intent. A simulated row records that a
+    # dry run walked the chain, and must never masquerade as a delivered post.
+    already = conn.execute(
+        "SELECT id FROM publications WHERE intent_id=? AND is_simulated=0",
+        (intent["id"],)).fetchone()
     if already:
         return False, "already published; the worker never posts the same intent twice", None
 
@@ -219,7 +331,7 @@ def reconcile(conn: sqlite3.Connection, cfg: Config, intent: sqlite3.Row) -> Out
     try:
         found = adapter_for(intent["platform"], cfg).lookup(
             row["remote_handle"], intent["account_id"])
-    except NotImplementedAdapter as e:
+    except Exception as e:                                   # noqa: BLE001
         return Outcome(intent["id"], intent["platform"], intent["account_id"],
                        "skipped", str(e), row["remote_handle"])
     if found is None:
@@ -228,10 +340,10 @@ def reconcile(conn: sqlite3.Connection, cfg: Config, intent: sqlite3.Row) -> Out
                        "the platform has no record of the handle; still not re-uploaded "
                        "automatically", row["remote_handle"])
     media_id, permalink = found
-    conn.execute(
-        "INSERT INTO publications(intent_id,platform,remote_media_id,permalink,"
-        "published_at,verified_at) VALUES(?,?,?,?,?,?) ON CONFLICT(intent_id) DO NOTHING",
-        (intent["id"], intent["platform"], media_id, permalink, utc_iso(), utc_iso()))
+    record_publication(
+        conn, intent_id=intent["id"], platform=intent["platform"],
+        remote_media_id=media_id, permalink=permalink, privacy=None,
+        produced_by=f"{intent['platform']}_reconcile", is_simulated=False)
     conn.execute("UPDATE publish_intents SET state='PUBLISHED', updated_at=? WHERE id=?",
                  (utc_iso(), intent["id"]))
     return Outcome(intent["id"], intent["platform"], intent["account_id"], "published",
@@ -254,12 +366,19 @@ def process_intent(conn: sqlite3.Connection, cfg: Config, intent: sqlite3.Row) -
     meta = {"title": pkg.youtube_title, "description": pkg.youtube_description,
             "caption": pkg.instagram_caption, "hashtags": list(pkg.hashtags),
             "privacy": cfg.youtube_default_privacy}
-    adapter = adapter_for(intent["platform"], cfg)
+    try:
+        adapter = adapter_for(intent["platform"], cfg)
+    except Exception as e:                                   # noqa: BLE001
+        why = f"{type(e).__name__}: {e}"
+        conn.execute("UPDATE publish_intents SET last_error=?, updated_at=? WHERE id=?",
+                     (why, utc_iso(), intent["id"]))
+        return Outcome(intent["id"], intent["platform"], intent["account_id"],
+                       "skipped", why)
     attempt_no = int(intent["attempts"]) + 1
 
     try:
         handle = adapter.begin(Path(d["video_path"]), meta, intent["account_id"])
-    except (NotImplementedAdapter, PublishRefused) as e:
+    except (*NOT_CONNECTED, PublishRefused, _PermanentPlatformError) as e:
         conn.execute("UPDATE publish_intents SET last_error=?, updated_at=? WHERE id=?",
                      (str(e), utc_iso(), intent["id"]))
         return Outcome(intent["id"], intent["platform"], intent["account_id"],
@@ -291,11 +410,18 @@ def process_intent(conn: sqlite3.Connection, cfg: Config, intent: sqlite3.Row) -
 
     try:
         media_id, permalink = adapter.finish(handle, meta, intent["account_id"])
-    except NotImplementedAdapter as e:
+    except NOT_CONNECTED as e:
         conn.execute("UPDATE publish_intents SET last_error=?, updated_at=? WHERE id=?",
                      (str(e), utc_iso(), intent["id"]))
         return Outcome(intent["id"], intent["platform"], intent["account_id"],
                        "skipped", str(e), handle)
+    except _PermanentPlatformError as e:
+        # The platform rejected it outright. Retrying the same bytes changes nothing.
+        conn.execute("UPDATE publish_intents SET state='REFUSED_BY_PLATFORM', "
+                     "last_error=?, updated_at=? WHERE id=?",
+                     (str(e), utc_iso(), intent["id"]))
+        return Outcome(intent["id"], intent["platform"], intent["account_id"],
+                       "refused", f"the platform refused it: {e}", handle)
     except Exception as e:                                   # noqa: BLE001
         # The result is not known. Park it; do not try again blind.
         conn.execute(
@@ -305,11 +431,17 @@ def process_intent(conn: sqlite3.Connection, cfg: Config, intent: sqlite3.Row) -
         return Outcome(intent["id"], intent["platform"], intent["account_id"],
                        "unknown", f"result not confirmed, parked: {e}", handle)
 
-    conn.execute(
-        "INSERT INTO publications(intent_id,platform,remote_media_id,permalink,privacy,"
-        "published_at,verified_at) VALUES(?,?,?,?,?,?,?)",
-        (intent["id"], intent["platform"], media_id, permalink,
-         cfg.youtube_default_privacy, utc_iso(), utc_iso()))
+    try:
+        record_publication(
+            conn, intent_id=intent["id"], platform=intent["platform"],
+            remote_media_id=media_id, permalink=permalink,
+            privacy=cfg.youtube_default_privacy,
+            produced_by=adapter.produced_by, is_simulated=False)
+    except SimulatedResultRejected as e:
+        conn.execute("UPDATE publish_intents SET state='PUBLISH_UNKNOWN', last_error=?, "
+                     "updated_at=? WHERE id=?", (str(e), utc_iso(), intent["id"]))
+        return Outcome(intent["id"], intent["platform"], intent["account_id"],
+                       "refused", str(e), handle)
     conn.execute("UPDATE publish_intents SET state='PUBLISHED', updated_at=? WHERE id=?",
                  (utc_iso(), intent["id"]))
     return Outcome(intent["id"], intent["platform"], intent["account_id"], "published",

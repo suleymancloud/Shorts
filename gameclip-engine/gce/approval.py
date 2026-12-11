@@ -165,7 +165,9 @@ def claimable_intents(conn: sqlite3.Connection, platform: str | None = None) -> 
     sql = (
         "SELECT i.* FROM publish_intents i JOIN approvals a ON a.id = i.approval_id "
         "WHERE a.revoked_at IS NULL AND i.state IN ('PENDING','PUBLISH_UNKNOWN') "
-        "AND NOT EXISTS (SELECT 1 FROM publications p WHERE p.intent_id = i.id)"
+        # A simulated row is not a publication. Only a real one blocks a retry.
+        "AND NOT EXISTS (SELECT 1 FROM publications p WHERE p.intent_id = i.id "
+        "                AND p.is_simulated = 0)"
     )
     params: tuple = ()
     if platform:

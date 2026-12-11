@@ -98,11 +98,22 @@ class Config:
     youtube_api_key: str = ""
     enable_wikimedia_discovery: bool = True
     enable_archiveorg_discovery: bool = True
+    enable_peertube_discovery: bool = True
     enable_youtube_cc_discovery: bool = False
 
     youtube_channel_id: str = ""
     youtube_default_privacy: str = "private"
     ig_user_id: str = ""
+
+    # Account credentials live in files, never in the database and never in git.
+    # .gitignore already excludes var/.
+    youtube_token_path: Path = Path("./var/secrets/youtube_token.json")
+    ig_token_path: Path = Path("./var/secrets/instagram_token.txt")
+    # Instagram fetches the video over HTTP; it accepts no upload. Without a
+    # public URL for the rendered file, Reels publishing cannot run at all.
+    ig_public_media_base_url: str = ""
+    drive_token_path: Path = Path("./var/secrets/drive_token.json")
+    drive_folder_id: str = ""
 
     warnings: tuple[str, ...] = field(default=())
 
@@ -174,8 +185,17 @@ def load(dotenv_path: str | Path = ".env") -> Config:
         youtube_api_key=os.environ.get("YOUTUBE_API_KEY", ""),
         enable_wikimedia_discovery=_bool("ENABLE_WIKIMEDIA_DISCOVERY", True),
         enable_archiveorg_discovery=_bool("ENABLE_ARCHIVEORG_DISCOVERY", True),
+        enable_peertube_discovery=_bool("ENABLE_PEERTUBE_DISCOVERY", True),
         enable_youtube_cc_discovery=_bool("ENABLE_YOUTUBE_CC_DISCOVERY", False),
         youtube_channel_id=os.environ.get("YOUTUBE_CHANNEL_ID", ""),
+        youtube_token_path=Path(os.environ.get(
+            "YOUTUBE_TOKEN_PATH", "./var/secrets/youtube_token.json")),
+        ig_token_path=Path(os.environ.get(
+            "IG_TOKEN_PATH", "./var/secrets/instagram_token.txt")),
+        ig_public_media_base_url=os.environ.get("IG_PUBLIC_MEDIA_BASE_URL", ""),
+        drive_token_path=Path(os.environ.get(
+            "DRIVE_TOKEN_PATH", "./var/secrets/drive_token.json")),
+        drive_folder_id=os.environ.get("DRIVE_FOLDER_ID", ""),
         youtube_default_privacy=os.environ.get("YOUTUBE_DEFAULT_PRIVACY", "private"),
         ig_user_id=os.environ.get("IG_USER_ID", ""),
         warnings=tuple(warnings),

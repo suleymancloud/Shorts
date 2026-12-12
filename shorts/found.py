@@ -178,6 +178,9 @@ def render_plain(src: clips.Source, start: float, length: float, channel: Channe
     return layout
 
 
+MOD_RE = re.compile(r"\b(mod|modded|moddato|modlu|mods|private server|özel sunucu|null'?s|hack|hile)\b", re.I)
+
+
 def build_metadata(c: Candidate, channel: Channel, start: int, end: int,
                    check: dict | None = None) -> Metadata:
     g = (channel.games or {}).get(c.game) or {}
@@ -227,6 +230,9 @@ def edit_first(channel: Channel, history: History, discovery: dict, out_dir: Pat
         if _norm(d.get("title", "")) in skip_titles or d.get("provider", "") + ":" + d.get("id", "") in skip_keys:
             continue
         c = Candidate(**d)
+        if MOD_RE.search(c.title or ""):
+            tried.append({"key": c.key, "reason": "beklet: modlu ya da özel sunucu oyunu (yayıncı kuralına aykırı olabilir)"})
+            continue
         work = Path(tempfile.mkdtemp(prefix="found-"))
         try:
             ext = Path(c.download_url.split("?")[0]).suffix or ".mp4"

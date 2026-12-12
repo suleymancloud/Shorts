@@ -28,3 +28,11 @@ def test_hook_title_rejects_unseen_claims():
 def test_hook_none_without_check():
     assert hooks.hook_title(None, "Roblox", "x") is None
     assert hooks.hook_line({}, "x") is None
+
+
+def test_mod_titles_held():
+    from shorts.found import MOD_RE
+    assert MOD_RE.search("BRAWL STARS MODDATO - VinciTeo00 YT")
+    assert MOD_RE.search("Nulls Brawl private server")
+    assert not MOD_RE.search("Brawl Stars Mortis Team Wipe")
+    assert not MOD_RE.search("Roblox Escape The Hospital Obby (Gameplay)")

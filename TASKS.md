@@ -37,7 +37,7 @@ Kapsam CLAUDE.md'deki kesin şartlarla sınırlıdır. Durum: [x] bitti, [~] sü
 - [x] Dikkat çekici Türkçe başlık ve ilk satır: karelerde görünen karakter/mod/anlardan, kanıtsız iddia yok
 - [x] "Part 1" / "Bölüm" / "#1" seri etiketleri başlıktan silinir
 - [ ] Kaynak açıklama ve etiketlerinden karakter/mod çıkarma ("Mobile Legends Miya 1v5"), uydurmadan
-- [ ] Yarım biten anlar (`ends_mid_action`): seri yapılacak mı, Süleyman'ın kararı bekleniyor
+- [x] Yarım biten anlar (`ends_mid_action`): Part 1 + aynı kaynaktan Part 2 (Süleyman, 12.12.2026)
 
 ## 5. Onay ve yayın
 - [ ] Onay paneli: hazır videolar, kaynak ve lisans bilgisi, Onayla / Reddet (telefondan)

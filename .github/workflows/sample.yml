@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: sample-${{ github.ref }}
+  group: sample-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:

@@ -51,3 +51,9 @@ def hook_line(check: dict | None, src_title: str) -> str | None:
     if any(c.lower().replace(" ", "") not in ev.replace(" ", "") for c in CLAIM_RE.findall(t)):
         return None
     return t[:140]
+
+
+def with_part(title: str, part: int, max_len: int = 88) -> str:
+    """Seri etiketi: yarım biten video "Part 1", devamı "Part 2" (Süleyman, 12.12.2026)."""
+    tag = f" | Part {part}"
+    return strip_parts(title)[: max_len - len(tag)].rstrip(" |-:") + tag

@@ -182,7 +182,7 @@ MOD_RE = re.compile(r"\b(mod|modded|moddato|modlu|mods|private server|özel sunu
 
 
 def build_metadata(c: Candidate, channel: Channel, start: int, end: int,
-                   check: dict | None = None) -> Metadata:
+                   check: dict | None = None, part: int | None = None) -> Metadata:
     g = (channel.games or {}).get(c.game) or {}
     label = g.get("label", c.game)
     src_title = re.sub(r"\s+", " ", re.sub(r"[_]+", " ", c.title)).strip()
@@ -192,6 +192,8 @@ def build_metadata(c: Candidate, channel: Channel, start: int, end: int,
     if not title:
         clean = hooks.strip_parts(src_title) or src_title
         title = clean if _norm(label) in _norm(clean) else f"{label} | {clean}"
+    if part:
+        title = hooks.with_part(title, part)
     title = title[:88].rstrip(" |-") + " #shorts"
     hashtags = []
     for h in [*g.get("hashtags", []), *channel.hashtags]:
@@ -207,6 +209,10 @@ def build_metadata(c: Candidate, channel: Channel, start: int, end: int,
         "Seslendirme, altyazı ve müzik eklenmedi.",
     ]
     first = hooks.hook_line(check, src_title) or f"{label} oyun anı."
+    if part == 1:
+        first += " Devamı Part 2'de."
+    elif part == 2:
+        first = f"Part 1'in devamı. {first}"
     parts = [first, "\n".join(credit), " ".join(hashtags[:5]), str(g.get("disclaimer", "")).strip()]
     tags: list[str] = []
     for t in [*g.get("tags", []), *channel.tags]:
@@ -249,10 +255,20 @@ def edit_first(channel: Channel, history: History, discovery: dict, out_dir: Pat
             chk = check_gameplay(src.path, start, length, label, c.title, work)
             if chk.ok is not True:
                 raise ProviderError(("ret: " if chk.ok is False else "beklet: ") + chk.reason)
+            # Sonuç gösterilmeden bitiyorsa seri: devamı aynı kaynaktan Part 2 (doğrulanırsa)
+            chk2 = None
+            start2 = start + length
+            length2 = min(length, int(src.duration - start2))
+            if chk.data.get("ends_mid_action") and length2 >= 10:
+                chk2 = check_gameplay(src.path, start2, length2, label, c.title, work)
+                if chk2.ok is not True:
+                    tried.append({"key": c.key + "#part2", "reason": "Part 2 hazırlanmadı: " + chk2.reason})
+                    chk2 = None
+            series = bool(chk2)
             stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
             target = out_dir / f"{stamp}-found-{c.game}-{c.provider}"
             layout = render_plain(src, start, length, channel, target / "video.mp4")
-            meta = build_metadata(c, channel, start, start + length, chk.data)
+            meta = build_metadata(c, channel, start, start + length, chk.data, part=1 if series else None)
             g = (channel.games or {}).get(c.game) or {}
             report = {
                 "status": "onay bekliyor",
@@ -271,7 +287,21 @@ def edit_first(channel: Channel, history: History, discovery: dict, out_dir: Pat
                 "video": str(target / "video.mp4"),
                 "tried_before": tried,
             }
-            (target / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+            if series:
+                t2 = out_dir / f"{stamp}-found-{c.game}-{c.provider}-part2"
+                layout2 = render_plain(src, start2, length2, channel, t2 / "video.mp4")
+                meta2 = build_metadata(c, channel, start2, start2 + length2, chk.data, part=2)
+                rep2 = dict(report, start=start2, end=start2 + length2, layout=layout2,
+                            peak_score=round(max(scores[start2:start2 + length2] or [0]), 3),
+                            duration=round(ffmpeg.duration(t2 / "video.mp4"), 2), metadata=asdict(meta2),
+                            content_check=chk2.data, video=str(t2 / "video.mp4"), series_part=2,
+                            series_of=str(target.name), tried_before=[])
+                (t2 / "report.json").write_text(json.dumps(rep2, ensure_ascii=False, indent=2), encoding="utf-8")
+                report["series_part"] = 1
+                report["series_next"] = rep2
+            (target / "report.json").write_text(
+                json.dumps({k: v for k, v in report.items() if k != "series_next"}, ensure_ascii=False, indent=2),
+                encoding="utf-8")
             log.info("Hazır (onay bekliyor): %s", target / "video.mp4")
             return report
         except (ProviderError, ffmpeg.FFmpegError, requests.RequestException) as exc:
@@ -301,7 +331,10 @@ def edit_many(channel: Channel, history: History, discovery: dict, out_dir: Path
             tried.append(t)
         if rep.get("status") != "onay bekliyor":
             break
+        nxt = rep.pop("series_next", None)
         ready.append(rep)
+        if nxt:
+            ready.append(nxt)
         skip_keys.add(rep["source"]["provider"] + ":" + rep["source"]["id"])
         skip_titles.add(_norm(rep["source"]["title"]))
     return {"status": f"{len(ready)} video onay bekliyor" if ready else "uygun video düzenlenemedi",

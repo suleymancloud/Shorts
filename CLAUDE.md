@@ -32,7 +32,9 @@ Başarı ölçütü: sistemin kendi bulduğu uygun internet videosundan otomatik
 - Başlık, açıklama ve etiketler yalnızca kaynağın kendi bilgisinden ve videoda görünenlerden gelir; olay uydurulmaz.
 - Başlık merak uyandırır (soru, şaşırtıcı kelime, bir emoji olabilir) ama yalnızca karelerde görünen gerçeklere dayanır;
   kanıtı olmayan sayı, "1v5", galibiyet iddiası kabul edilmez (Süleyman, 12.12.2026).
-- "Part 1", "Bölüm 2" gibi seri etiketleri başlığa yazılmaz (Süleyman, 12.12.2026).
+- Video sonucu göstermeden bitiyorsa (`ends_mid_action`) başlığa "Part 1" yazılır ve devamı aynı kaynaktan
+  "Part 2" olarak hazırlanır; Part 2 de görüntü kontrolünden geçmezse seri yapılmaz (Süleyman, 12.12.2026).
+  Kaynağın kendi "Part/Bölüm/#N" etiketleri silinir.
   Açıklamada kaynak, yazar, lisans ve yapılan değişiklik belirtilir (CC BY atıf şartı).
 - Kullanıcı onayı olmadan yayın yapılmaz. Zamanlanmış işler yalnızca bulur, düzenler, onaya sunar.
 

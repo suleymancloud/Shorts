@@ -18,7 +18,7 @@ from pathlib import Path
 
 import requests
 
-from . import clips, ffmpeg
+from . import clips, ffmpeg, hooks
 from .clip_render import video_filter
 from .config import ROOT, Channel, env
 from .metadata import Metadata
@@ -178,12 +178,17 @@ def render_plain(src: clips.Source, start: float, length: float, channel: Channe
     return layout
 
 
-def build_metadata(c: Candidate, channel: Channel, start: int, end: int) -> Metadata:
+def build_metadata(c: Candidate, channel: Channel, start: int, end: int,
+                   check: dict | None = None) -> Metadata:
     g = (channel.games or {}).get(c.game) or {}
     label = g.get("label", c.game)
     src_title = re.sub(r"\s+", " ", re.sub(r"[_]+", " ", c.title)).strip()
-    # Başlık yalnızca kaynak başlığın kendi sözcüklerinden; olay uydurulmaz
-    title = src_title if _norm(label) in _norm(src_title) else f"{label} | {src_title}"
+    # Önce karelerde görünenlere dayanan dikkat çekici başlık; yoksa kaynak başlık. Olay uydurulmaz,
+    # "Part 1" gibi seri etiketleri yazılmaz.
+    title = hooks.hook_title(check, label, src_title)
+    if not title:
+        clean = hooks.strip_parts(src_title) or src_title
+        title = clean if _norm(label) in _norm(clean) else f"{label} | {clean}"
     title = title[:88].rstrip(" |-") + " #shorts"
     hashtags = []
     for h in [*g.get("hashtags", []), *channel.hashtags]:
@@ -198,7 +203,8 @@ def build_metadata(c: Candidate, channel: Channel, start: int, end: int) -> Meta
         f"Değişiklik: kaynağın {start}-{end}. saniyeleri kesildi ve dikey 9:16 formata getirildi. "
         "Seslendirme, altyazı ve müzik eklenmedi.",
     ]
-    parts = [f"{label} oyun anı.", "\n".join(credit), " ".join(hashtags[:5]), str(g.get("disclaimer", "")).strip()]
+    first = hooks.hook_line(check, src_title) or f"{label} oyun anı."
+    parts = [first, "\n".join(credit), " ".join(hashtags[:5]), str(g.get("disclaimer", "")).strip()]
     tags: list[str] = []
     for t in [*g.get("tags", []), *channel.tags]:
         if t and t.lower() not in {x.lower() for x in tags}:
@@ -240,7 +246,7 @@ def edit_first(channel: Channel, history: History, discovery: dict, out_dir: Pat
             stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
             target = out_dir / f"{stamp}-found-{c.game}-{c.provider}"
             layout = render_plain(src, start, length, channel, target / "video.mp4")
-            meta = build_metadata(c, channel, start, start + length)
+            meta = build_metadata(c, channel, start, start + length, chk.data)
             g = (channel.games or {}).get(c.game) or {}
             report = {
                 "status": "onay bekliyor",

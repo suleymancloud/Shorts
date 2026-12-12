@@ -29,7 +29,10 @@ Başarı ölçütü: sistemin kendi bulduğu uygun internet videosundan otomatik
   vermeyen platformlarda (YouTube, Dailymotion, RUTUBE) yalnızca keşif yapılır.
 - Uygun video bulunamadığında bulunmuş gibi davranılmaz; engeller, eksik API kimlikleri ve denenen
   alternatifler raporlanır.
-- Başlık, açıklama ve etiketler yalnızca kaynağın kendi bilgisinden gelir; olay uydurulmaz.
+- Başlık, açıklama ve etiketler yalnızca kaynağın kendi bilgisinden ve videoda görünenlerden gelir; olay uydurulmaz.
+- Başlık merak uyandırır (soru, şaşırtıcı kelime, bir emoji olabilir) ama yalnızca karelerde görünen gerçeklere dayanır;
+  kanıtı olmayan sayı, "1v5", galibiyet iddiası kabul edilmez (Süleyman, 12.12.2026).
+- "Part 1", "Bölüm 2" gibi seri etiketleri başlığa yazılmaz (Süleyman, 12.12.2026).
   Açıklamada kaynak, yazar, lisans ve yapılan değişiklik belirtilir (CC BY atıf şartı).
 - Kullanıcı onayı olmadan yayın yapılmaz. Zamanlanmış işler yalnızca bulur, düzenler, onaya sunar.
 

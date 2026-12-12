@@ -30,6 +30,15 @@ Return JSON with keys:
 "real_people_visible": true if real human faces or bodies (camera footage, webcam) appear in any frame,
 "overlay_text_or_watermark": true if a channel logo, watermark or large added text covers the picture,
 "visible_summary": max 12 words describing only what is visible (characters/mode if clearly readable),
+"characters_seen": list of character/hero/brawler names you can clearly read or recognise, else [],
+"mode_seen": game mode if clearly readable on screen (e.g. "Duo Showdown"), else "",
+"notable_moments": list of short English phrases for moments that are clearly visible
+  (e.g. "eliminates an enemy", "final showdown starts", "wins the round"); never guess outcomes you can't see,
+"ends_mid_action": true if the last frame is in the middle of a fight/jump and the result is not shown,
+"hook_title_tr": a catchy Turkish YouTube Shorts title, max 55 characters, that makes viewers curious
+  (a question, a surprise word or one emoji is fine) but states ONLY facts visible in the frames: no invented
+  kill counts, ranks, "1v5", wins or records unless clearly visible, and never "part", "bölüm" or episode numbers,
+"hook_line_tr": one Turkish sentence (max 100 characters) for the first line of the description, same rules,
 "confidence": 0..1"""
 
 

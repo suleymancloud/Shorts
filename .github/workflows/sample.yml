@@ -1,0 +1,60 @@
+name: Test ve örnek video
+
+on:
+  push:
+    branches-ignore: [main, samples]
+  workflow_dispatch:
+
+concurrency:
+  group: sample-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  sample:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: ffmpeg kur
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Bağımlılıklar
+        run: pip install -r requirements-dev.txt
+
+      - name: Testler
+        run: python -m pytest -q
+
+      - name: Örnek videolar (yüklemesiz, gerçek ses ve görsellerle)
+        run: |
+          python -m shorts check
+          python -m shorts run --script content/queue/001-odunpazari.yaml --upload no --seed 1
+          python -m shorts run --script content/queue/004-sazova-masal-satosu.yaml --upload no --seed 2
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ornek-videolar
+          path: output/
+          retention-days: 14
+
+      - name: Örnekleri 'samples' dalına koy
+        run: |
+          mkdir -p /tmp/samples
+          for d in output/*/; do n=$(basename "$d"); cp "$d/video.mp4" "/tmp/samples/$n.mp4"; cp "$d/report.json" "/tmp/samples/$n.json"; done
+          git config user.name "shorts-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan samples-tmp
+          git rm -rq --cached .
+          git clean -fdq -e output
+          cp /tmp/samples/* .
+          git add -f *.mp4 *.json
+          git commit -qm "Örnek videolar (${GITHUB_SHA::7})"
+          git push -f origin HEAD:samples

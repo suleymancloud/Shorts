@@ -1,0 +1,80 @@
+"""OpenAI uyumlu sohbet API istemcisi.
+
+Ücretsiz katmanı olan sağlayıcılar (hepsi OpenAI uyumlu uç nokta sunar):
+  gemini  -> Google AI Studio anahtarı (GEMINI_API_KEY)
+  nvidia  -> NVIDIA NIM / build.nvidia.com anahtarı (NVIDIA_API_KEY)
+  groq    -> Groq anahtarı (GROQ_API_KEY)
+  custom  -> LLM_BASE_URL + LLM_API_KEY + LLM_MODEL
+
+LLM_PROVIDER verilmezse anahtarı bulunan ilk sağlayıcı kullanılır.
+"""
+
+from __future__ import annotations
+
+import time
+from dataclasses import dataclass
+
+import requests
+
+from .config import env
+
+PRESETS = {
+    "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai", "GEMINI_API_KEY", "gemini-2.5-flash"),
+    "nvidia": ("https://integrate.api.nvidia.com/v1", "NVIDIA_API_KEY", "meta/llama-3.3-70b-instruct"),
+    "groq": ("https://api.groq.com/openai/v1", "GROQ_API_KEY", "llama-3.3-70b-versatile"),
+}
+
+
+class LLMUnavailable(RuntimeError):
+    pass
+
+
+@dataclass
+class LLMClient:
+    name: str
+    base_url: str
+    api_key: str
+    model: str
+    timeout: int = 90
+
+    def chat(self, system: str, user: str, *, temperature: float = 0.9, retries: int = 3) -> str:
+        url = self.base_url.rstrip("/") + "/chat/completions"
+        payload = {
+            "model": self.model,
+            "temperature": temperature,
+            "messages": [
+                {"role": "system", "content": system},
+                {"role": "user", "content": user},
+            ],
+        }
+        headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
+        last: Exception | None = None
+        for attempt in range(retries):
+            try:
+                r = requests.post(url, json=payload, headers=headers, timeout=self.timeout)
+                if r.status_code in (429, 500, 502, 503, 504):
+                    raise RuntimeError(f"{self.name} HTTP {r.status_code}: {r.text[:200]}")
+                r.raise_for_status()
+                return r.json()["choices"][0]["message"]["content"]
+            except Exception as exc:  # noqa: BLE001
+                last = exc
+                time.sleep(2 * (attempt + 1))
+        raise LLMUnavailable(f"{self.name} cevap vermedi: {last}")
+
+
+def available_clients() -> list[LLMClient]:
+    """Anahtarı tanımlı sağlayıcıları tercih sırasıyla döndürür."""
+    clients: list[LLMClient] = []
+    custom_url = env("LLM_BASE_URL")
+    if custom_url and env("LLM_API_KEY"):
+        clients.append(LLMClient("custom", custom_url, env("LLM_API_KEY") or "", env("LLM_MODEL", "gpt-4o-mini") or ""))
+    order = [p for p in (env("LLM_PROVIDER") or "").split(",") if p] or list(PRESETS)
+    for name in order:
+        if name not in PRESETS:
+            continue
+        base, key_env, model = PRESETS[name]
+        key = env(key_env)
+        if key:
+            model = env(f"{name.upper()}_MODEL", model) or model
+            clients.append(LLMClient(name, base, key, model))
+    return clients

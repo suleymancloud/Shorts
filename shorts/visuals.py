@@ -1,0 +1,199 @@
+"""Sahne görselleri: Pexels stok video, Wikimedia Commons fotoğrafı, yerel marka görselleri
+ya da (hiçbiri yoksa) üretilmiş renk geçişli arka plan.
+
+Pexels için ücretsiz PEXELS_API_KEY gerekir. Wikimedia ve yerel görseller anahtarsız çalışır.
+Wikimedia görsellerinin lisans/yazar bilgisi video açıklamasına otomatik eklenir.
+"""
+
+from __future__ import annotations
+
+import html
+import logging
+import random
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+import requests
+
+from .config import Channel, env
+from .script import Scene
+
+log = logging.getLogger(__name__)
+
+UA = env("HTTP_USER_AGENT", "shorts-pipeline/0.1 (automated YouTube Shorts renderer; python-requests)")
+WIKI_API = "https://commons.wikimedia.org/w/api.php"
+PEXELS_API = "https://api.pexels.com/videos/search"
+OK_LICENSE = re.compile(r"^(cc0|public domain|pd\b|cc[- ]by(-sa)?[- ]\d)", re.I)
+IMG_EXT = {".jpg", ".jpeg", ".png", ".webp"}
+VID_EXT = {".mp4", ".mov", ".webm"}
+
+
+@dataclass
+class Visual:
+    kind: str                 # video | image | gradient
+    path: Path | None = None
+    credit: str = ""          # açıklamaya eklenecek atıf
+    source: str = ""
+    key: str = ""             # aynı videoda tekrar kullanmamak için
+
+
+def _get(url: str, **kw) -> requests.Response:
+    headers = kw.pop("headers", {})
+    headers.setdefault("User-Agent", UA)
+    r = requests.get(url, headers=headers, timeout=kw.pop("timeout", 30), **kw)
+    r.raise_for_status()
+    return r
+
+
+def _download(url: str, dest: Path, headers: dict | None = None) -> Path:
+    with requests.get(url, headers={"User-Agent": UA, **(headers or {})}, timeout=90, stream=True) as r:
+        r.raise_for_status()
+        with dest.open("wb") as fh:
+            for chunk in r.iter_content(1 << 16):
+                fh.write(chunk)
+    if dest.stat().st_size < 10_000:
+        raise RuntimeError(f"İndirilen dosya çok küçük: {url}")
+    return dest
+
+
+def _strip_html(s: str) -> str:
+    return html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
+
+
+# ---------------------------------------------------------------- Wikimedia
+def wikimedia_candidates(query: str, limit: int = 20) -> list[dict]:
+    params = {
+        "action": "query",
+        "format": "json",
+        "generator": "search",
+        "gsrsearch": f"{query} filetype:bitmap",
+        "gsrnamespace": 6,
+        "gsrlimit": limit,
+        "prop": "imageinfo",
+        "iiprop": "url|size|mime|extmetadata",
+        "iiurlwidth": 1440,
+    }
+    data = _get(WIKI_API, params=params).json()
+    pages = sorted((data.get("query", {}).get("pages") or {}).values(), key=lambda p: p.get("index", 0))
+    out = []
+    for p in pages:
+        info = (p.get("imageinfo") or [{}])[0]
+        meta = info.get("extmetadata") or {}
+        lic = _strip_html((meta.get("LicenseShortName") or {}).get("value", ""))
+        if not OK_LICENSE.search(lic):
+            continue
+        if info.get("mime") not in ("image/jpeg", "image/png"):
+            continue
+        if min(info.get("width", 0), info.get("height", 0)) < 700:
+            continue
+        artist = _strip_html((meta.get("Artist") or {}).get("value", ""))[:80] or "Wikimedia Commons"
+        out.append(
+            {
+                "url": info.get("thumburl") or info.get("url"),
+                "credit": f"{p.get('title', '').replace('File:', '')} — {artist} ({lic}), {info.get('descriptionurl', '')}",
+                "key": p.get("title", ""),
+            }
+        )
+    return out
+
+
+def from_wikimedia(scene: Scene, channel: Channel, work: Path, used: set[str], idx: int) -> Visual | None:
+    queries = [q for q in (scene.image_query, f"{scene.image_query} {channel.location_hint}".strip()) if q]
+    for q in dict.fromkeys(queries):
+        for cand in wikimedia_candidates(q):
+            if cand["key"] in used:
+                continue
+            dest = work / f"scene{idx:02d}_wiki{Path(cand['url']).suffix.split('?')[0] or '.jpg'}"
+            try:
+                _download(cand["url"], dest)
+            except Exception as exc:  # noqa: BLE001
+                log.debug("Wikimedia indirme hatası: %s", exc)
+                continue
+            return Visual("image", dest, cand["credit"], "wikimedia", cand["key"])
+    return None
+
+
+# ---------------------------------------------------------------- Pexels
+def from_pexels(scene: Scene, channel: Channel, work: Path, used: set[str], idx: int) -> Visual | None:
+    key = env("PEXELS_API_KEY")
+    if not key or not scene.stock_query:
+        return None
+    r = _get(
+        PEXELS_API,
+        params={"query": scene.stock_query, "orientation": "portrait", "size": "medium", "per_page": 15},
+        headers={"Authorization": key},
+    )
+    for video in r.json().get("videos", []):
+        vkey = f"pexels:{video.get('id')}"
+        if vkey in used or video.get("duration", 0) < 4:
+            continue
+        files = [
+            f for f in video.get("video_files", [])
+            if f.get("height") and f.get("width") and f["height"] > f["width"] and f["height"] >= 1280
+        ]
+        if not files:
+            continue
+        best = min(files, key=lambda f: f["height"])
+        dest = work / f"scene{idx:02d}_pexels.mp4"
+        try:
+            _download(best["link"], dest)
+        except Exception as exc:  # noqa: BLE001
+            log.debug("Pexels indirme hatası: %s", exc)
+            continue
+        user = (video.get("user") or {}).get("name", "Pexels")
+        return Visual("video", dest, f"Video: {user} / Pexels", "pexels", vkey)
+    return None
+
+
+# ---------------------------------------------------------------- Yerel
+def from_local(scene: Scene, channel: Channel, work: Path, used: set[str], idx: int) -> Visual | None:
+    folder = channel.brand_path
+    if not folder.exists():
+        return None
+    files = sorted(p for p in folder.iterdir() if p.suffix.lower() in IMG_EXT | VID_EXT)
+    words = set(re.findall(r"\w+", (scene.image_query + " " + scene.stock_query).lower()))
+    scored = sorted(files, key=lambda p: -len(words & set(re.findall(r"\w+", p.stem.lower()))))
+    for p in scored:
+        if str(p) in used:
+            continue
+        kind = "video" if p.suffix.lower() in VID_EXT else "image"
+        return Visual(kind, p, "", "local", str(p))
+    return None
+
+
+SOURCES = {"wikimedia": from_wikimedia, "pexels": from_pexels, "local": from_local}
+
+
+def pick_visuals(scenes: list[Scene], channel: Channel, work: Path, rng: random.Random) -> list[Visual]:
+    used: set[str] = set()
+    dead: set[str] = set()  # ağ hatası veren kaynakları bu videoda tekrar deneme
+    visuals: list[Visual] = []
+    order = [s for s in channel.visual_sources if s != "gradient"]
+    for idx, scene in enumerate(scenes):
+        chosen: Visual | None = None
+        names = order
+        if idx == len(scenes) - 1 and "local" in order:
+            # Son sahne (çağrı): varsa uygulama ekran görüntüleri / marka görselleri öncelikli
+            names = ["local", *[n for n in order if n != "local"]]
+        for name in names:
+            fn = SOURCES.get(name)
+            if not fn or name in dead:
+                continue
+            try:
+                chosen = fn(scene, channel, work, used, idx)
+            except requests.ConnectionError as exc:
+                log.warning("%s kaynağına ulaşılamıyor, bu video için atlanıyor: %s", name, str(exc)[:160])
+                dead.add(name)
+                chosen = None
+            except Exception as exc:  # noqa: BLE001
+                log.warning("%s görsel kaynağı hata verdi (sahne %d): %s", name, idx + 1, str(exc)[:160])
+                chosen = None
+            if chosen:
+                break
+        if not chosen:
+            chosen = Visual("gradient", None, "", "gradient", f"gradient{idx}")
+        used.add(chosen.key)
+        log.info("Sahne %d görseli: %s", idx + 1, chosen.source)
+        visuals.append(chosen)
+    return visuals

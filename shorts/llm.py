@@ -21,6 +21,7 @@ import requests
 from .config import env
 
 log = logging.getLogger(__name__)
+_CHOSEN: dict = {}  # (base_url, istenen model) -> bu süreçte seçilen güncel model
 
 PRESETS = {
     "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai", "GEMINI_API_KEY", "gemini-2.5-flash"),
@@ -45,6 +46,9 @@ class LLMClient:
     def chat(self, system: str, user: str | list, *, temperature: float = 0.9, retries: int = 3) -> str:
         """`user` düz metin ya da OpenAI biçiminde içerik listesi (metin + image_url) olabilir."""
         url = self.base_url.rstrip("/") + "/chat/completions"
+        cached = _CHOSEN.get((self.base_url, self.model))
+        if cached:
+            self.model, self._switched = cached, True
         payload = {
             "model": self.model,
             "temperature": temperature,
@@ -63,16 +67,18 @@ class LLMClient:
                     newer = self.pick_model()
                     if newer and newer != self.model:
                         log.warning("%s: %s modeli bulunamadı, %s kullanılıyor", self.name, self.model, newer)
+                        _CHOSEN[(self.base_url, self.model)] = newer
                         self.model = payload["model"] = newer
                         self._switched = True
                         r = requests.post(url, json=payload, headers=headers, timeout=self.timeout)
                 if r.status_code in (429, 500, 502, 503, 504):
                     raise RuntimeError(f"{self.name} HTTP {r.status_code}: {r.text[:200]}")
                 r.raise_for_status()
-                return r.json()["choices"][0]["message"]["content"]
+                return r.json()["choices"][0]["message"].get("content") or ""
             except Exception as exc:  # noqa: BLE001
                 last = exc
-                time.sleep(2 * (attempt + 1))
+                log.warning("%s deneme %d başarısız: %s", self.name, attempt + 1, str(exc)[:200])
+                time.sleep(min(60, 8 * (attempt + 1)) if "429" in str(exc) else 2 * (attempt + 1))
         raise LLMUnavailable(f"{self.name} cevap vermedi: {last}")
 
     def pick_model(self) -> str | None:

@@ -62,8 +62,11 @@ def sample_frames(video: Path, start: float, length: float, work: Path, n: int =
 
 
 def _parse(text: str) -> dict:
-    m = re.search(r"\{.*\}", text, re.S)
-    return json.loads(m.group(0)) if m else {}
+    m = re.search(r"\{.*\}", text or "", re.S)
+    if not m:
+        log.warning("Görüntü doğrulaması cevabı JSON değil: %r", (text or "")[:200])
+        return {}
+    return json.loads(m.group(0))
 
 
 def check_gameplay(video: Path, start: float, length: float, game_label: str, title: str, work: Path) -> Check:
@@ -79,11 +82,12 @@ def check_gameplay(video: Path, start: float, length: float, game_label: str, ti
         content.append({"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}})
     for c in clients:
         try:
-            data = _parse(c.chat(SYSTEM, content, temperature=0.0, retries=2))
+            data = _parse(c.chat(SYSTEM, content, temperature=0.0, retries=4) or "")
         except (LLMUnavailable, ValueError) as exc:
             log.warning("Görüntü doğrulaması (%s) cevap vermedi: %s", c.name, exc)
             continue
         if not data:
+            log.warning("Görüntü doğrulaması (%s) JSON döndürmedi", c.name)
             continue
         if data.get("real_people_visible"):
             return Check(False, "videoda gerçek insanlar görünüyor", data)

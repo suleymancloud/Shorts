@@ -14,7 +14,7 @@ from __future__ import annotations
 import logging
 import re
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import requests
 
@@ -42,6 +42,7 @@ class LLMClient:
     model: str
     timeout: int = 180
     _switched: bool = False
+    _quota_tried: set = field(default_factory=set)
 
     def chat(self, system: str, user: str | list, *, temperature: float = 0.9, retries: int = 3) -> str:
         """`user` düz metin ya da OpenAI biçiminde içerik listesi (metin + image_url) olabilir."""
@@ -71,6 +72,15 @@ class LLMClient:
                         self.model = payload["model"] = newer
                         self._switched = True
                         r = requests.post(url, json=payload, headers=headers, timeout=self.timeout)
+                if r.status_code == 429 and "quota" in r.text.lower():
+                    # Ücretsiz kota modele göre ayrı: bu modelin kotası bittiyse sıradaki ücretsiz modele geç
+                    self._quota_tried.add(self.model)
+                    nxt = self.next_free_model()
+                    if nxt:
+                        log.warning("%s: %s kotası bitti, %s deneniyor", self.name, self.model, nxt)
+                        _CHOSEN[(self.base_url, self.model)] = nxt
+                        self.model = payload["model"] = nxt
+                        continue
                 if r.status_code in (429, 500, 502, 503, 504):
                     raise RuntimeError(f"{self.name} HTTP {r.status_code}: {r.text[:200]}")
                 r.raise_for_status()
@@ -80,6 +90,20 @@ class LLMClient:
                 log.warning("%s deneme %d başarısız: %s", self.name, attempt + 1, str(exc)[:200])
                 time.sleep(min(60, 8 * (attempt + 1)) if "429" in str(exc) else 2 * (attempt + 1))
         raise LLMUnavailable(f"{self.name} cevap vermedi: {last}")
+
+    def next_free_model(self) -> str | None:
+        options = fallback_models(self.model, self._model_ids(), self._quota_tried)
+        return options[0] if options else None
+
+    def _model_ids(self) -> list[str]:
+        try:
+            r = requests.get(self.base_url.rstrip("/") + "/models",
+                             headers={"Authorization": f"Bearer {self.api_key}"}, timeout=30)
+            r.raise_for_status()
+            return [str(m.get("id", "")).removeprefix("models/") for m in r.json().get("data", [])]
+        except Exception as exc:  # noqa: BLE001
+            log.warning("%s model listesi alınamadı: %s", self.name, exc)
+            return []
 
     def pick_model(self) -> str | None:
         """Sağlayıcının model listesinden ayarlı modele en yakın güncel sohbet modelini seçer."""
@@ -109,6 +133,16 @@ def choose_model(wanted: str, ids: list[str]) -> str | None:
         return None
     stable = [i for i in cands if "preview" not in i and "exp" not in i] or cands
     return max(stable, key=lambda i: (_version(i), -len(i)))
+
+
+def fallback_models(current: str, ids: list[str], tried: set) -> list[str]:
+    """Kotası biten modelden sonra denenecek modeller: aynı ailenin kararlı sürümleri (yeniden eskiye),
+    sonra aynı ailenin lite sürümleri."""
+    family = next((f for f in ("flash", "pro") if f in current), "flash")
+    skip = tuple(s for s in _SKIP if s != "lite")
+    cands = [i for i in ids if i and family in i and not any(s in i for s in skip)
+             and "preview" not in i and "exp" not in i and i not in tried and i != current]
+    return sorted(cands, key=lambda i: ("lite" in i, tuple(-n for n in _version(i)), len(i)))
 
 
 def available_clients() -> list[LLMClient]:

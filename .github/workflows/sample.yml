@@ -33,7 +33,9 @@ jobs:
       - name: Testler
         run: python -m pytest -q
 
+      # Kaynak taraması ve edit, ücretsiz Gemini kotasını harcar: her push'ta değil, elle başlatınca çalışır.
       - name: İnternetten yeniden kullanım hakkı uygun oyun videosu bul ve ilkini düzenle (yüklemesiz)
+        if: github.event_name == 'workflow_dispatch'
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           VIMEO_TOKEN: ${{ secrets.VIMEO_TOKEN }}
@@ -41,12 +43,14 @@ jobs:
         run: python -m shorts discover --channel channels/bulunan.yaml --edit --count 5 --report output/discovery.json
 
       - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
         with:
           name: ornek-videolar
           path: output/
           retention-days: 14
 
       - name: Örnekleri 'samples' dalına koy
+        if: github.event_name == 'workflow_dispatch'
         run: |
           mkdir -p /tmp/samples
           cp output/discovery.json output/hazir.md /tmp/samples/ 2>/dev/null || true

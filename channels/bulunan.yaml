@@ -20,7 +20,8 @@ games:
     match: ["brawl stars", "brawlstars"]
     hashtags: ["brawlstars"]
     tags: ["Brawl Stars", "Supercell"]
-    publisher_policy: "Supercell Hayran İçeriği Politikası: oyun videoları serbest, reklam geliri serbest, resmi değildir notu zorunlu"
+    publisher_ok: true
+    publisher_policy: "Supercell Hayran İçeriği Politikası: oyun videoları serbest, reklam geliri serbest, resmi değildir notu zorunlu (12.12.2026 okundu)"
     disclaimer: "Bu ürün resmi değildir ve Supercell tarafından onaylanmamıştır. Daha fazla bilgi için Supercell'in Hayran İçeriği Politikası: www.supercell.com/fan-content-policy"
   mlbb:
     label: "Mobile Legends"
@@ -28,7 +29,8 @@ games:
     match: ["mobile legends", "mlbb", "mobilelegends"]
     hashtags: ["mlbb", "mobilelegends"]
     tags: ["Mobile Legends", "MLBB"]
-    publisher_policy: "doğrulanacak (Moonton)"
+    publisher_ok: false
+    publisher_policy: "Moonton için yayımlanmış bir hayran içeriği politikası bulunamadı (12.12.2026); belirsiz, beklet"
     disclaimer: "Bu video bağımsız bir hayran içeriğidir; Moonton ile bağlantılı değildir ve Moonton tarafından onaylanmamıştır."
   roblox:
     label: "Roblox"
@@ -36,7 +38,8 @@ games:
     match: ["roblox"]
     hashtags: ["roblox"]
     tags: ["Roblox"]
-    publisher_policy: "doğrulanacak (Roblox Corporation)"
+    publisher_ok: false
+    publisher_policy: "Roblox Kullanım Koşulları Roblox içeriğinin platform dışında kullanımını açık izne bağlıyor; video için açık lisans bulunamadı (12.12.2026); belirsiz, beklet"
     disclaimer: "Bu video bağımsız bir hayran içeriğidir; Roblox Corporation ile bağlantılı değildir ve Roblox tarafından onaylanmamıştır."
   minecraft:
     label: "Minecraft"
@@ -44,7 +47,8 @@ games:
     match: ["minecraft"]
     hashtags: ["minecraft"]
     tags: ["Minecraft"]
-    publisher_policy: "doğrulanacak (Mojang kullanım kuralları)"
+    publisher_ok: false
+    publisher_policy: "Minecraft kuralları videonun kendi oynanışın olmasını ve yorum gibi özgün katkı eklenmesini istiyor; başkasının yorumsuz kaydı bu şartı karşılamıyor (12.12.2026)"
     disclaimer: "Resmi bir Minecraft ürünü değildir. Mojang veya Microsoft tarafından onaylanmamıştır ve onlarla bağlantılı değildir."
   fortnite:
     label: "Fortnite"
@@ -52,5 +56,6 @@ games:
     match: ["fortnite"]
     hashtags: ["fortnite"]
     tags: ["Fortnite"]
-    publisher_policy: "doğrulanacak (Epic Games hayran içeriği politikası)"
-    disclaimer: "Bu video bağımsız bir hayran içeriğidir; Epic Games ile bağlantılı değildir ve Epic Games tarafından onaylanmamıştır."
+    publisher_ok: true
+    publisher_policy: "Epic Hayran İçeriği Politikası: hayranların web videolarında reklam geliri serbest, resmi değildir notu zorunlu, izin geri alınabilir (12.12.2026 okundu)"
+    disclaimer: "Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic. Bu içerik resmi değildir ve Epic Games tarafından onaylanmamıştır."

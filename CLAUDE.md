@@ -21,6 +21,9 @@ Başarı ölçütü: sistemin kendi bulduğu uygun internet videosundan otomatik
   NC ya da ND lisanslar reddedilir.
 - Lisans uygun olsa da görüntü doğrulanmadan (gerçekten o oyunun oyun içi görüntüsü mü, gerçek insan
   görünüyor mu) onaya sunulmaz; gerçek insan görünen videolar reddedilir (`shorts/verify.py`).
+- Yayıncı kuralı da kontrol edilir (`channels/bulunan.yaml` → `publisher_ok`): yalnızca oyun yayıncısının
+  hayran videosuna ve reklam gelirine izin verdiği oyunlar "paylaşıma hazır" olur (12.12.2026: Brawl Stars,
+  Fortnite evet; Roblox, Mobile Legends belirsiz; Minecraft yorumsuz başkası kaydına izin vermiyor).
 - İzin belirsizse o kaynak bekletilir (`beklet`); geliştirme durmaz.
 - Platform korumaları aşılmaz (CAPTCHA, giriş duvarı, indirme yasağı, istek sınırı). İndirme izni
   vermeyen platformlarda (YouTube, Dailymotion, RUTUBE) yalnızca keşif yapılır.

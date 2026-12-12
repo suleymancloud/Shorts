@@ -20,8 +20,9 @@ Kapsam CLAUDE.md'deki kesin şartlarla sınırlıdır. Durum: [x] bitti, [~] sü
 - [x] Platform indirme izni yoksa beklet
 - [x] Görüntü doğrulaması: oyun içi görüntü mü, gerçek insan var mı (Gemini ücretsiz katman; anahtar yoksa beklet).
       İlk gerçek testte "Brawl_Stars_Simulator" adlı CC0 video bir sınıf sunumu çıktı; bu yüzden eklendi.
-- [ ] Yayıncı politikası kontrolü (Supercell doğrulandı; Moonton, Roblox, Mojang, Epic doğrulanacak);
-      belirsizse yayın aşamasında beklet
+- [x] Yayıncı politikası kontrolü (12.12.2026): Supercell ve Epic izin veriyor; Roblox ve Moonton belirsiz;
+      Minecraft başkasının yorumsuz kaydına izin vermiyor. Belirsizse yayın aşamasında beklet.
+- [ ] Brawl Stars ve Fortnite için daha çok izinli kaynak bulmak (şu an PeerTube'da az)
 - [ ] Bekleyen adayların listesi ve tekrar kontrol
 
 ## 3. Edinme ve düzenleme

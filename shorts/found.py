@@ -241,8 +241,11 @@ def edit_first(channel: Channel, history: History, discovery: dict, out_dir: Pat
             target = out_dir / f"{stamp}-found-{c.game}-{c.provider}"
             layout = render_plain(src, start, length, channel, target / "video.mp4")
             meta = build_metadata(c, channel, start, start + length)
+            g = (channel.games or {}).get(c.game) or {}
             report = {
                 "status": "onay bekliyor",
+                "publish_ready": bool(g.get("publisher_ok")),
+                "publisher_policy": g.get("publisher_policy", "bilinmiyor"),
                 "mode": "found",
                 "game": c.game,
                 "source": c.to_dict(),
@@ -277,7 +280,8 @@ def edit_many(channel: Channel, history: History, discovery: dict, out_dir: Path
     elig = list(discovery.get("eligible", []))
     for _ in range(count):
         used_games = [r["game"] for r in ready]
-        pool = sorted(elig, key=lambda d: used_games.count(d.get("game")))
+        okg = {k for k, g in (channel.games or {}).items() if (g or {}).get("publisher_ok")}
+        pool = sorted(elig, key=lambda d: (d.get("game") not in okg, used_games.count(d.get("game"))))
         rep = edit_first(channel, history, {"eligible": pool}, out_dir, clip_seconds=clip_seconds,
                          max_tries=12, skip_titles=skip_titles, skip_keys=skip_keys)
         for t in rep.get("tried_before", []) + rep.get("tried", []):
@@ -300,6 +304,8 @@ def ready_list_md(edit: dict) -> str:
         lines += [f"## {i}. {m['title']}", "", f"- Dosya: `{folder}.mp4`",
                   f"- Oyun: {r['game']}, süre {r['duration']} sn, kaynağın {r['start']}-{r['end']}. saniyeleri",
                   f"- Görüntü kontrolü: {r.get('content_check', {}).get('visible_summary', '')}",
+                  "- Yayın durumu: " + ("paylaşıma hazır" if r.get("publish_ready") else "beklet (yayıncı izni belirsiz)"),
+                  f"- Yayıncı kuralı: {r.get('publisher_policy', '')}",
                   "", "Açıklama:", "", "```", m["description"], "```", "",
                   "Etiketler: " + ", ".join(m.get("tags", [])), ""]
     if edit.get("tried"):

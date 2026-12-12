@@ -37,7 +37,7 @@ class InternetArchive:
         files.sort(key=lambda f: (str(f.get("source")) != "derivative", int(f.get("size") or 0)))
         if files:
             f = files[0]
-            c.download_url = f"https://archive.org/download/{c.id}/{f['name']}"
+            c.download_url = f"https://archive.org/download/{quote(c.id)}/{quote(f['name'])}"
             c.download_size = int(f.get("size") or 0)
             c.duration = float(f.get("length") or 0) if str(f.get("length", "")).replace(".", "").isdigit() else 0.0
         lic = (meta.get("metadata") or {}).get("licenseurl")

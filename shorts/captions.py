@@ -16,6 +16,8 @@ LATIN_NAMES = ("mobile", "legends", "bang", "brawl", "stars", "roblox", "obby", 
 
 
 def _upper_word(w: str, lang: str) -> str:
+    if re.fullmatch(r"\d+v\d+\W*", w, re.I):  # 1v5 gibi oyuncu yazımı olduğu gibi kalır
+        return w.lower()
     if lang.startswith(("tr", "az")) and not w.lower().startswith(LATIN_NAMES):
         w = w.replace("i", "İ").replace("ı", "I")
     return w.upper()

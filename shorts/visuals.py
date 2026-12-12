@@ -228,7 +228,7 @@ def make_card(path: Path, keyword: str, *, label: str, palette: list[str], accen
     cy = int(h * 0.37)
     if keyword:
         text = tr_upper(keyword, lang)
-        font, lines = _fit_lines(draw, text, FONT_BLACK, int(w * 0.86), 330, 150)
+        font, lines = _fit_lines(draw, text, FONT_BLACK, int(w * 0.8), 330, 140)
         lh = int(font.size * 1.08)
         y = cy - lh * len(lines) // 2
         for ln in lines:

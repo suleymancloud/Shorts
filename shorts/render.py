@@ -160,7 +160,9 @@ def render(
     cta_start = total - durations[-1]
     ass = work / "captions.ass"
     ass.write_text(
-        build_ass(words, Overlay(hook, channel.cta_text, cta_start, total, channel.brand_color, channel.language)),
+        build_ass(words, Overlay(hook, channel.cta_text, cta_start, total, channel.brand_color, channel.language,
+                                 # kartın ortasındaki büyük yazıyla çakışmasın
+                                 cta_y=1460 if visuals[-1].source == "card" else 780)),
         encoding="utf-8",
     )
 

@@ -40,6 +40,17 @@ jobs:
           python -m shorts run --channel channels/oyun-rehber.yaml --script content/rehber/004-brawl-gem-grab.yaml --upload no --seed 2
           python -m shorts run --channel channels/oyun-rehber.yaml --script content/rehber/003-roblox-bedava-robux.yaml --upload no --seed 3
 
+      - name: LLM ile yazılmış örnek (Gemini anahtarı varsa, yüklemesiz)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY$NVIDIA_API_KEY$GROQ_API_KEY" ]; then
+            echo "LLM anahtarı yok, bu adım atlandı"; exit 0
+          fi
+          python -m shorts run --channel channels/oyun-rehber.yaml --source llm --upload no --seed 4
+
       - name: Örnek klip (yüklemesiz, sahte oyun kaydıyla)
         run: |
           mkdir -p /tmp/inbox/mlbb

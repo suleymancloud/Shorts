@@ -64,6 +64,7 @@ def cmd_run(a: argparse.Namespace) -> int:
             record=a.record,
             seed=a.seed,
             keep_work=a.keep_work,
+            source=a.source,
         )
     except NoContent as exc:
         logging.error("%s", exc)
@@ -122,6 +123,8 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--record", action="store_true", help="Yüklenmese de geçmişe kaydet")
     r.add_argument("--out", default=str(ROOT / "output"))
     r.add_argument("--seed", type=int)
+    r.add_argument("--source", choices=["queue", "llm"], default="queue",
+                   help="queue: önce hazır senaryolar; llm: senaryoyu doğrudan LLM yazar")
     r.add_argument("--keep-work", action="store_true")
     r.set_defaults(fn=cmd_run)
     c = sub.add_parser("check", help="Ayarları ve kuyruğu doğrula")

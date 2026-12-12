@@ -41,9 +41,10 @@ def produce(
     record: bool = False,
     seed: int | None = None,
     keep_work: bool = False,
+    source: str = "queue",   # queue | llm
 ) -> dict:
     rng = random.Random(seed)
-    script = script or next_script(channel, history)
+    script = script or next_script(channel, history, prefer=source)
     log.info("Senaryo: %s (%s, %d sahne)", script.title, script.source, len(script.scenes))
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M")
     target = out_dir / f"{stamp}-{script.id}"

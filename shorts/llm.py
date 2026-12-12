@@ -39,10 +39,11 @@ class LLMClient:
     base_url: str
     api_key: str
     model: str
-    timeout: int = 90
+    timeout: int = 180
     _switched: bool = False
 
-    def chat(self, system: str, user: str, *, temperature: float = 0.9, retries: int = 3) -> str:
+    def chat(self, system: str, user: str | list, *, temperature: float = 0.9, retries: int = 3) -> str:
+        """`user` düz metin ya da OpenAI biçiminde içerik listesi (metin + image_url) olabilir."""
         url = self.base_url.rstrip("/") + "/chat/completions"
         payload = {
             "model": self.model,

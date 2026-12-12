@@ -19,6 +19,8 @@ Başarı ölçütü: sistemin kendi bulduğu uygun internet videosundan otomatik
 - Yalnızca ticari kullanım VE düzenleme izni olan videolar (CC0/kamu malı, CC BY, CC BY-SA),
   platformun izin verdiği yöntemle (resmi API / platformun sunduğu indirme dosyası) edinilir.
   NC ya da ND lisanslar reddedilir.
+- Lisans uygun olsa da görüntü doğrulanmadan (gerçekten o oyunun oyun içi görüntüsü mü, gerçek insan
+  görünüyor mu) onaya sunulmaz; gerçek insan görünen videolar reddedilir (`shorts/verify.py`).
 - İzin belirsizse o kaynak bekletilir (`beklet`); geliştirme durmaz.
 - Platform korumaları aşılmaz (CAPTCHA, giriş duvarı, indirme yasağı, istek sınırı). İndirme izni
   vermeyen platformlarda (YouTube, Dailymotion, RUTUBE) yalnızca keşif yapılır.

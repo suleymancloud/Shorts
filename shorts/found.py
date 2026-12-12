@@ -27,6 +27,7 @@ from .sources import Candidate, ProviderError, ProviderReport, all_providers
 from .sources.base import UA
 from .sources.rights import HOLD, OK, REJECT, classify_licence, decide
 from .state import History
+from .verify import check_gameplay
 
 log = logging.getLogger(__name__)
 
@@ -180,7 +181,7 @@ def render_plain(src: clips.Source, start: float, length: float, channel: Channe
 def build_metadata(c: Candidate, channel: Channel, start: int, end: int) -> Metadata:
     g = (channel.games or {}).get(c.game) or {}
     label = g.get("label", c.game)
-    src_title = re.sub(r"\s+", " ", c.title).strip()
+    src_title = re.sub(r"\s+", " ", re.sub(r"[_]+", " ", c.title)).strip()
     # Başlık yalnızca kaynak başlığın kendi sözcüklerinden; olay uydurulmaz
     title = src_title if _norm(label) in _norm(src_title) else f"{label} | {src_title}"
     title = title[:88].rstrip(" |-") + " #shorts"
@@ -207,11 +208,13 @@ def build_metadata(c: Candidate, channel: Channel, start: int, end: int) -> Meta
 
 
 def edit_first(channel: Channel, history: History, discovery: dict, out_dir: Path,
-               *, clip_seconds: int | None = None) -> dict:
+               *, clip_seconds: int | None = None, max_tries: int = 8) -> dict:
     """Uygun adaylardan ilk başarıyla edinilip düzenlenebileni işler."""
     tried = []
     target_len = int(clip_seconds or channel.clip_seconds or 30)
-    for d in discovery.get("eligible", []):
+    def rank(d: dict) -> int:
+        return -sum(w in _norm(d.get("title", "")) for w in (" gameplay ", " match ", " win ", " 1v", " kill", " clutch "))
+    for d in sorted(discovery.get("eligible", []), key=rank)[:max_tries]:
         c = Candidate(**d)
         work = Path(tempfile.mkdtemp(prefix="found-"))
         try:
@@ -225,6 +228,10 @@ def edit_first(channel: Channel, history: History, discovery: dict, out_dir: Pat
             start = clips.best_window(scores, length)
             if start is None:
                 raise ProviderError("uygun an bulunamadı")
+            label = ((channel.games or {}).get(c.game) or {}).get("label", c.game)
+            chk = check_gameplay(src.path, start, length, label, c.title, work)
+            if chk.ok is not True:
+                raise ProviderError(("ret: " if chk.ok is False else "beklet: ") + chk.reason)
             stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M")
             target = out_dir / f"{stamp}-found-{c.game}-{c.provider}"
             layout = render_plain(src, start, length, channel, target / "video.mp4")
@@ -240,6 +247,7 @@ def edit_first(channel: Channel, history: History, discovery: dict, out_dir: Pat
                 "layout": layout,
                 "duration": round(ffmpeg.duration(target / "video.mp4"), 2),
                 "metadata": asdict(meta),
+                "content_check": chk.data,
                 "tried_before": tried,
             }
             (target / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

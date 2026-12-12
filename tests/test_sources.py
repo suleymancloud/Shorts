@@ -72,8 +72,27 @@ def test_discover_and_edit(monkeypatch, tmp_path):
     src = tmp_path / "src.mp4"
     _fake_gameplay(src, size="1280x720", secs=(5, 20, 5))
     monkeypatch.setattr(found, "download", lambda c, dest: shutil.copy(src, dest) and dest)
+    from shorts.verify import Check
+    monkeypatch.setattr(found, "check_gameplay", lambda *a, **k: Check(None, "model yok", {}))
+    held = found.edit_first(ch, History(tmp_path / "h.json"), rep, tmp_path / "out", clip_seconds=15)
+    assert held["status"] != "onay bekliyor" and "beklet" in held["tried"][0]["reason"]
+    monkeypatch.setattr(found, "check_gameplay", lambda *a, **k: Check(True, "ok", {"is_in_game_footage": True}))
     out = found.edit_first(ch, History(tmp_path / "h.json"), rep, tmp_path / "out", clip_seconds=15)
     assert out["status"] == "onay bekliyor"
     assert "Kaynak video" in out["metadata"]["description"] and "Lisans: CC BY" in out["metadata"]["description"]
     assert out["metadata"]["title"].startswith("Brawl Stars")
     assert Path(next((tmp_path / "out").glob("*/video.mp4"))).stat().st_size > 10_000
+
+
+def test_verify_without_key(monkeypatch, tmp_path):
+    from shorts import verify
+    for k in ("GEMINI_API_KEY", "LLM_BASE_URL", "LLM_API_KEY"):
+        monkeypatch.delenv(k, raising=False)
+    r = verify.check_gameplay(tmp_path / "x.mp4", 0, 10, "Roblox", "t", tmp_path)
+    assert r.ok is None
+
+
+def test_title_cleans_underscores():
+    ch = load_channel("channels/bulunan.yaml")
+    c = Candidate("peertube", "1", "Brawl_Stars_Simulator", "https://x", licence="Attribution", game="brawl")
+    assert found.build_metadata(c, ch, 0, 30).title.startswith("Brawl Stars Simulator")

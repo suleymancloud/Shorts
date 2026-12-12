@@ -35,6 +35,7 @@ jobs:
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           VIMEO_TOKEN: ${{ secrets.VIMEO_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m shorts discover --channel channels/bulunan.yaml --edit --report output/discovery.json
 
       - name: Videoyu indirilebilir yap

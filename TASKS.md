@@ -18,6 +18,8 @@ Kapsam CLAUDE.md'deki kesin şartlarla sınırlıdır. Durum: [x] bitti, [~] sü
 ## 2. Hak doğrulama
 - [x] Lisans sınıflandırma: uygun (CC0, CC BY, CC BY-SA) / ret (NC, ND) / beklet (belirsiz)
 - [x] Platform indirme izni yoksa beklet
+- [x] Görüntü doğrulaması: oyun içi görüntü mü, gerçek insan var mı (Gemini ücretsiz katman; anahtar yoksa beklet).
+      İlk gerçek testte "Brawl_Stars_Simulator" adlı CC0 video bir sınıf sunumu çıktı; bu yüzden eklendi.
 - [ ] Yayıncı politikası kontrolü (Supercell doğrulandı; Moonton, Roblox, Mojang, Epic doğrulanacak);
       belirsizse yayın aşamasında beklet
 - [ ] Bekleyen adayların listesi ve tekrar kontrol

@@ -14,7 +14,7 @@ from __future__ import annotations
 import logging
 import re
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 import requests
 
@@ -22,6 +22,7 @@ from .config import env
 
 log = logging.getLogger(__name__)
 _CHOSEN: dict = {}  # (base_url, istenen model) -> bu süreçte seçilen güncel model
+_EXHAUSTED: set = set()  # bu süreçte ücretsiz kotası biten modeller
 
 PRESETS = {
     "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai", "GEMINI_API_KEY", "gemini-2.5-flash"),
@@ -42,13 +43,14 @@ class LLMClient:
     model: str
     timeout: int = 180
     _switched: bool = False
-    _quota_tried: set = field(default_factory=set)
 
     def chat(self, system: str, user: str | list, *, temperature: float = 0.9, retries: int = 3) -> str:
         """`user` düz metin ya da OpenAI biçiminde içerik listesi (metin + image_url) olabilir."""
         url = self.base_url.rstrip("/") + "/chat/completions"
-        cached = _CHOSEN.get((self.base_url, self.model))
-        if cached:
+        for _ in range(10):  # zincirin sonundaki modele git
+            cached = _CHOSEN.get((self.base_url, self.model))
+            if not cached or cached == self.model:
+                break
             self.model, self._switched = cached, True
         payload = {
             "model": self.model,
@@ -74,7 +76,7 @@ class LLMClient:
                         r = requests.post(url, json=payload, headers=headers, timeout=self.timeout)
                 if r.status_code == 429 and "quota" in r.text.lower():
                     # Ücretsiz kota modele göre ayrı: bu modelin kotası bittiyse sıradaki ücretsiz modele geç
-                    self._quota_tried.add(self.model)
+                    _EXHAUSTED.add(self.model)
                     nxt = self.next_free_model()
                     if nxt:
                         log.warning("%s: %s kotası bitti, %s deneniyor", self.name, self.model, nxt)
@@ -92,7 +94,7 @@ class LLMClient:
         raise LLMUnavailable(f"{self.name} cevap vermedi: {last}")
 
     def next_free_model(self) -> str | None:
-        options = fallback_models(self.model, self._model_ids(), self._quota_tried)
+        options = fallback_models(self.model, self._model_ids(), _EXHAUSTED)
         return options[0] if options else None
 
     def _model_ids(self) -> list[str]:

@@ -114,14 +114,20 @@ def _parse_metadata(path: Path, key: str) -> list[tuple[float, float]]:
 
 
 def _per_second(rows: list[tuple[float, float]], n: int, floor: float) -> list[float]:
-    sums = [0.0] * n
-    cnt = [0] * n
+    """Saniye başına medyan: tek karelik sahne geçişi (kayıt sonu, uygulama değişimi) puanı şişirmez."""
+    buckets: list[list[float]] = [[] for _ in range(n)]
     for t, v in rows:
         i = int(t)
         if 0 <= i < n:
-            sums[i] += max(v, floor)
-            cnt[i] += 1
-    return [sums[i] / cnt[i] if cnt[i] else floor for i in range(n)]
+            buckets[i].append(max(v, floor))
+    out = []
+    for b in buckets:
+        if not b:
+            out.append(floor)
+            continue
+        b.sort()
+        out.append(b[len(b) // 2] if len(b) % 2 else (b[len(b) // 2 - 1] + b[len(b) // 2]) / 2)
+    return out
 
 
 def _normalize(xs: list[float]) -> list[float]:

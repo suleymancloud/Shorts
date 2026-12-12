@@ -26,7 +26,6 @@ games:
     hashtags: ["mlbb", "mobilelegends"]
     tags: ["Mobile Legends", "MLBB", "Mobile Legends Bang Bang", "MLBB Türkiye"]
     hooks:
-      - "Bu takım savaşını izle"
       - "Sona kadar izle"
       - "Bu ana dikkat et"
       - "Sen olsan ne yapardın?"
@@ -36,7 +35,7 @@ games:
       - "Bu {label} maçında neler oldu?"
       - "{label} günün klibi"
       - "Sen olsan ne yapardın? | {label}"
-      - "{label} takım savaşı"
+      - "{label} oyun anı"
   brawl:
     label: "Brawl Stars"
     keywords: ["brawl", "brawl stars", "brawlstars", "bs"]

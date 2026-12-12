@@ -111,6 +111,34 @@ def cmd_check(a: argparse.Namespace) -> int:
     return 0 if ok else 1
 
 
+def cmd_discover(a: argparse.Namespace) -> int:
+    import json
+
+    from .found import discover, edit_first
+    from .state import History
+
+    channel = load_channel(a.channel)
+    history = History()
+    provs = [x.strip() for x in a.providers.split(",") if x.strip()] if a.providers else None
+    rep = discover(channel, history, providers=provs, per_query=a.per_query)
+    out = Path(a.report)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    print("\nKaynak taraması:")
+    for name, p in rep["providers"].items():
+        print(f"  {name:18} durum={','.join(p['status'])} sorgu={p['ok_queries']}/{p['queries']} sonuç={p['results']}"
+              + (f"  not: {p['messages'][0][:140]}" if p["messages"] else ""))
+    print(f"Oyunla eşleşen aday: {rep['game_matches']}  uygun={rep['counts']['uygun']} "
+          f"beklet={rep['counts']['beklet']} ret={rep['counts']['ret']}")
+    for c in rep["eligible"][:10]:
+        print(f"  ✓ {c['provider']} {c['game']} {c['title'][:70]!r} {c['licence']} {c['page_url']}")
+    if a.edit:
+        rep["edit"] = edit_first(channel, history, rep, Path(a.out))
+        print("Düzenleme:", rep["edit"].get("status"))
+    out.write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Rapor: {out}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     _load_dotenv()
     p = argparse.ArgumentParser(prog="shorts")
@@ -130,6 +158,14 @@ def main(argv: list[str] | None = None) -> int:
     c = sub.add_parser("check", help="Ayarları ve kuyruğu doğrula")
     c.add_argument("--channel", default="channels/oyun-rehber.yaml")
     c.set_defaults(fn=cmd_check)
+    d = sub.add_parser("discover", help="İnternette yeniden kullanım hakkı uygun oyun videosu ara (ve ilkini düzenle)")
+    d.add_argument("--channel", default="channels/bulunan.yaml")
+    d.add_argument("--providers", help="virgülle: peertube,wikimedia_commons,internet_archive,vimeo,youtube,dailymotion,rutube")
+    d.add_argument("--per-query", type=int, default=30)
+    d.add_argument("--report", default=str(ROOT / "output" / "discovery.json"))
+    d.add_argument("--edit", action="store_true", help="İlk uygun videoyu indirip dikey Shorts yap (yüklemez)")
+    d.add_argument("--out", default=str(ROOT / "output"))
+    d.set_defaults(fn=cmd_discover)
     a = p.parse_args(argv)
     logging.basicConfig(
         level=logging.DEBUG if a.verbose else logging.INFO,

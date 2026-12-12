@@ -1,4 +1,44 @@
-# Shorts — otonom oyun rehberi Shorts fabrikası
+# GameClip Engine (Shorts deposu)
+
+İnternette Roblox, Brawl Stars, Mobile Legends ve diğer popüler oyunların **yeniden kullanım hakkı
+uygun** videolarını kendiliğinden bulan, en önemli anı seçip 9:16 Shorts/Reels'e çeviren ve
+**yayından önce onaya sunan** sistem.
+
+## Ürün gereksinimi (kalıcı)
+1. İnternette oyun videolarını otomatik araştır.
+2. PeerTube, Wikimedia Commons, Internet Archive, Vimeo, YouTube, Dailymotion, RUTUBE ve erişilebilir
+   diğer kaynaklar için sağlayıcı adaptörleri; biri sonuç vermezse diğerleri denenir.
+3. Yalnızca ticari düzenleme ve yeniden yayın izni olan videoları (CC0/kamu malı, CC BY, CC BY-SA)
+   platformun izin verdiği yöntemle edin. İzin belirsizse beklet.
+4. Videoyu analiz edip önemli oyun anını bul, 9:16'ya çevir.
+5. Seslendirme, Türkçe anlatım ve altyazı ekleme; yalnızca uygun oyun sesini koru.
+6. Kısa başlık, açıklama, hashtag yalnızca kaynağın kendi bilgisinden; olay uydurma. Kaynak ve lisans
+   açıklamada belirtilir.
+7. Hazır videoyu onaya sun.
+8. Yalnızca onaylanan ve hakkı uygun videoları YouTube Shorts ve Instagram Reels'e gönder.
+9. Performansı izleyip başarılı oyun ve edit biçimlerine öncelik ver.
+
+Kesin şartlar ve geliştirme kuralları: [CLAUDE.md](CLAUDE.md). İş listesi: [TASKS.md](TASKS.md).
+
+```
+sağlayıcılar (shorts/sources/) → oyun ve lisans kontrolü (rights.py) → izinli dosyayı edin
+→ hareket + ses analiziyle en güçlü an → 9:16 kesim (yalnızca oyun sesi) → kaynaklı başlık/açıklama
+→ onay kuyruğu → (onaydan sonra) YouTube Shorts / Instagram Reels
+```
+
+```bash
+python -m shorts discover --channel channels/bulunan.yaml            # sadece tara, raporla
+python -m shorts discover --channel channels/bulunan.yaml --edit     # ilk uygun videoyu düzenle (yüklemez)
+```
+
+İsteğe bağlı ücretsiz anahtarlar (GitHub Secrets): `YOUTUBE_API_KEY` (YouTube keşfi), `VIMEO_TOKEN`
+(Vimeo keşfi ve izinli indirme). Anahtar yoksa o sağlayıcı raporda "missing_credentials" görünür,
+diğerleri çalışmaya devam eder.
+
+---
+
+## Eski mod: senaryo + seslendirmeli rehber (ana akış dışında)
+
 
 Mobile Legends, Brawl Stars ve Roblox için Türkçe anlatımlı taktik ve ipucu Shorts'larını
 her gün kendiliğinden üretip YouTube'a yükleyen hat. Oyun kaydı ya da ücretli servis gerekmez.

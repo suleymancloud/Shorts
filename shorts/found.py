@@ -1,0 +1,253 @@
+"""İnternette bulunan, yeniden kullanım hakkı uygun oyun videosundan otomatik Shorts.
+
+Akış: sağlayıcıları tara → oyunu ve lisansı doğrula → indirilebilir ilk uygun videoyu edin →
+en hareketli anı bul → 9:16 dikey kes (yalnızca oyunun kendi sesi; seslendirme, altyazı, müzik yok)
+→ kaynağı ve lisansı belirten başlık/açıklama → onay kuyruğu. Yayın yalnızca onaydan sonra.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import re
+import shutil
+import tempfile
+from dataclasses import asdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+import requests
+
+from . import clips, ffmpeg
+from .clip_render import video_filter
+from .config import ROOT, Channel, env
+from .metadata import Metadata
+from .render import FPS
+from .sources import Candidate, ProviderError, ProviderReport, all_providers
+from .sources.base import UA
+from .sources.rights import HOLD, OK, REJECT, classify_licence, decide
+from .state import History
+
+log = logging.getLogger(__name__)
+
+MAX_BYTES = int(env("FOUND_MAX_MB", "600") or 600) * 1024 * 1024
+MIN_SECS, MAX_SECS = 15, 3 * 3600
+
+
+def _norm(s: str) -> str:
+    return " " + re.sub(r"[^a-z0-9]+", " ", (s or "").lower()) + " "
+
+
+def match_game(c: Candidate, games: dict) -> str:
+    """Oyun adı başlıkta ya da etiketlerde açıkça geçiyorsa oyunu döndürür (açıklama tek başına yetmez)."""
+    title, tags = _norm(c.title), _norm(" ".join(c.tags))
+    for key, g in games.items():
+        kws = [k for k in g.get("match", [key]) if k]
+        if any(_norm(k).strip() and _norm(k) in title for k in kws):
+            return key
+    for key, g in games.items():
+        if any(_norm(k) in tags for k in g.get("match", [key]) if k):
+            return key
+    return ""
+
+
+def discover(channel: Channel, history: History, *, providers: list[str] | None = None,
+             per_query: int = 30, resolve_limit: int = 12) -> dict:
+    games = channel.games or {}
+    used = {i.get("source_key") for i in history.items if i.get("source_key")}
+    reports: list[ProviderReport] = []
+    for prov in all_providers(providers):
+        resolved = 0
+        for key, g in games.items():
+            for q in g.get("queries", [g.get("label", key)]):
+                rep = ProviderReport(prov.name, q)
+                try:
+                    found = prov.search(q, per_query)
+                except ProviderError as exc:
+                    rep.status, rep.message = exc.kind, str(exc)
+                    reports.append(rep)
+                    log.warning("%s '%s': %s", prov.name, q, exc)
+                    if exc.kind in ("missing_credentials", "blocked"):
+                        break
+                    continue
+                except Exception as exc:  # noqa: BLE001 - bir sağlayıcı hatası diğerlerini durdurmasın
+                    rep.status, rep.message = "error", f"{type(exc).__name__}: {exc}"
+                    reports.append(rep)
+                    continue
+                rep.found = len(found)
+                for c in found:
+                    c.game = match_game(c, games)
+                    if not c.game:
+                        c.verdict, c.reason = REJECT, "başlıkta/etiketlerde oyun adı yok"
+                    elif c.key in used:
+                        c.verdict, c.reason = REJECT, "daha önce kullanıldı"
+                    elif c.duration and not (MIN_SECS <= c.duration <= MAX_SECS):
+                        c.verdict, c.reason = REJECT, f"süre uygun değil ({int(c.duration)} sn)"
+                    else:
+                        pre, why = classify_licence(c.licence or c.licence_url)
+                        if pre != OK or c.download_allowed is False:
+                            c.verdict, c.reason = decide(c.licence or c.licence_url, c.download_allowed, False)
+                        elif resolved < resolve_limit:
+                            try:
+                                prov.resolve(c)
+                                resolved += 1
+                                c.verdict, c.reason = decide(c.licence or c.licence_url, c.download_allowed,
+                                                             bool(c.download_url))
+                                if c.verdict == OK and c.download_size > MAX_BYTES:
+                                    c.verdict, c.reason = HOLD, f"dosya çok büyük ({c.download_size >> 20} MB)"
+                            except ProviderError as exc:
+                                c.verdict, c.reason = HOLD, f"ayrıntı alınamadı: {exc}"
+                        else:
+                            c.verdict, c.reason = HOLD, "bu turda ayrıntısına bakılmadı (sınır)"
+                rep.candidates = found
+                reports.append(rep)
+            else:
+                continue
+            break
+    return summarize(reports)
+
+
+def summarize(reports: list[ProviderReport]) -> dict:
+    by_provider: dict[str, dict] = {}
+    seen: dict[str, Candidate] = {}
+    for r in reports:
+        p = by_provider.setdefault(r.provider, {"queries": 0, "ok_queries": 0, "results": 0, "status": set(),
+                                                "messages": []})
+        p["queries"] += 1
+        p["ok_queries"] += r.status == "ok"
+        p["results"] += r.found
+        p["status"].add(r.status)
+        if r.message and r.message not in p["messages"]:
+            p["messages"].append(r.message)
+        for c in r.candidates:
+            if c.key not in seen or (c.verdict == OK and seen[c.key].verdict != OK):
+                seen[c.key] = c
+    for p in by_provider.values():
+        p["status"] = sorted(p["status"])
+    cands = list(seen.values())
+    order = {OK: 0, HOLD: 1, REJECT: 2}
+    cands.sort(key=lambda c: (order.get(c.verdict, 3), not c.game))
+    counts = {v: sum(c.verdict == v for c in cands) for v in (OK, HOLD, REJECT)}
+    game_cands = [c for c in cands if c.game]
+    return {
+        "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "providers": by_provider,
+        "counts": counts,
+        "game_matches": len(game_cands),
+        "eligible": [c.to_dict() for c in cands if c.verdict == OK],
+        "held": [c.to_dict() for c in game_cands if c.verdict == HOLD][:60],
+        "rejected_sample": [c.to_dict() for c in game_cands if c.verdict == REJECT][:30],
+    }
+
+
+def download(c: Candidate, dest: Path) -> Path:
+    with requests.get(c.download_url, stream=True, timeout=60, headers={"User-Agent": UA}) as r:
+        if r.status_code in (401, 403, 429):
+            raise ProviderError(f"indirme reddedildi: HTTP {r.status_code}", "blocked")
+        r.raise_for_status()
+        ctype = r.headers.get("Content-Type", "")
+        if ctype.startswith(("text/", "application/json")):
+            raise ProviderError(f"dosya yerine {ctype} geldi")
+        total = 0
+        with open(dest, "wb") as f:
+            for chunk in r.iter_content(1 << 20):
+                total += len(chunk)
+                if total > MAX_BYTES:
+                    raise ProviderError("dosya sınırı aşıldı")
+                f.write(chunk)
+    return dest
+
+
+def render_plain(src: clips.Source, start: float, length: float, channel: Channel, out: Path) -> float:
+    """Metin, seslendirme ve müzik eklemeden dikey kesim; yalnızca oyunun kendi sesi."""
+    chain, layout = video_filter(src, float(channel.extra.get("fg_aspect", 1.4)))
+    total = float(length)
+    vchain = f"{chain};[base]fade=t=in:st=0:d=0.25,fade=t=out:st={max(total - 0.35, 0):.3f}:d=0.35,format=yuv420p[v]"
+    if src.has_audio:
+        a = (f"[0:a]aresample=48000,loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:st=0:d=0.2,"
+             f"afade=t=out:st={max(total - 0.6, 0):.3f}:d=0.6[a]")
+    else:
+        a = f"anullsrc=r=48000:cl=stereo,atrim=0:{total:.3f}[a]"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    ffmpeg.run(["-ss", f"{start:.3f}", "-t", f"{total:.3f}", "-i", str(src.path.resolve()),
+                "-filter_complex", vchain + ";" + a, "-map", "[v]", "-map", "[a]",
+                "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p", "-r", str(FPS),
+                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart",
+                "-t", f"{total:.3f}", str(out.resolve())])
+    return layout
+
+
+def build_metadata(c: Candidate, channel: Channel, start: int, end: int) -> Metadata:
+    g = (channel.games or {}).get(c.game) or {}
+    label = g.get("label", c.game)
+    src_title = re.sub(r"\s+", " ", c.title).strip()
+    # Başlık yalnızca kaynak başlığın kendi sözcüklerinden; olay uydurulmaz
+    title = src_title if _norm(label) in _norm(src_title) else f"{label} | {src_title}"
+    title = title[:88].rstrip(" |-") + " #shorts"
+    hashtags = []
+    for h in [*g.get("hashtags", []), *channel.hashtags]:
+        h = h if h.startswith("#") else f"#{h}"
+        if h.lower() not in {x.lower() for x in hashtags}:
+            hashtags.append(h)
+    _, lic_name = classify_licence(c.licence or c.licence_url)
+    credit = [
+        f"Kaynak video: \"{src_title}\"" + (f", {c.author}" if c.author else ""),
+        c.page_url,
+        f"Lisans: {lic_name}" + (f" ({c.licence_url})" if c.licence_url.startswith("http") else ""),
+        f"Değişiklik: kaynağın {start}-{end}. saniyeleri kesildi ve dikey 9:16 formata getirildi. "
+        "Seslendirme, altyazı ve müzik eklenmedi.",
+    ]
+    parts = [f"{label} oyun anı.", "\n".join(credit), " ".join(hashtags[:5]), str(g.get("disclaimer", "")).strip()]
+    tags: list[str] = []
+    for t in [*g.get("tags", []), *channel.tags]:
+        if t and t.lower() not in {x.lower() for x in tags}:
+            tags.append(t)
+    return Metadata(title[:100], "\n\n".join(p for p in parts if p)[:4900], tags,
+                    str(channel.category_id), channel.language)
+
+
+def edit_first(channel: Channel, history: History, discovery: dict, out_dir: Path,
+               *, clip_seconds: int | None = None) -> dict:
+    """Uygun adaylardan ilk başarıyla edinilip düzenlenebileni işler."""
+    tried = []
+    target_len = int(clip_seconds or channel.clip_seconds or 30)
+    for d in discovery.get("eligible", []):
+        c = Candidate(**d)
+        work = Path(tempfile.mkdtemp(prefix="found-"))
+        try:
+            ext = Path(c.download_url.split("?")[0]).suffix or ".mp4"
+            path = download(c, work / f"source{ext}")
+            src = clips.probe_source(clips.Source(path, c.game, c.key.replace(":", "-")[:40]))
+            length = clips.clip_length(src.duration, target_len)
+            if not length:
+                raise ProviderError(f"video çok kısa ({src.duration:.0f} sn)")
+            scores = clips.activity(src, work)
+            start = clips.best_window(scores, length)
+            if start is None:
+                raise ProviderError("uygun an bulunamadı")
+            stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M")
+            target = out_dir / f"{stamp}-found-{c.game}-{c.provider}"
+            layout = render_plain(src, start, length, channel, target / "video.mp4")
+            meta = build_metadata(c, channel, start, start + length)
+            report = {
+                "status": "onay bekliyor",
+                "mode": "found",
+                "game": c.game,
+                "source": c.to_dict(),
+                "source_seconds": round(src.duration, 1),
+                "start": start, "end": start + length,
+                "peak_score": round(max(scores[start:start + length]), 3),
+                "layout": layout,
+                "duration": round(ffmpeg.duration(target / "video.mp4"), 2),
+                "metadata": asdict(meta),
+                "tried_before": tried,
+            }
+            (target / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+            log.info("Hazır (onay bekliyor): %s", target / "video.mp4")
+            return report
+        except (ProviderError, ffmpeg.FFmpegError, requests.RequestException) as exc:
+            log.warning("%s atlandı: %s", c.key, exc)
+            tried.append({"key": c.key, "reason": str(exc)[:300]})
+        finally:
+            shutil.rmtree(work, ignore_errors=True)
+    return {"status": "uygun video düzenlenemedi", "tried": tried}

@@ -1,19 +1,10 @@
-name: Shorts üret ve yükle
+name: İzinli oyun videolarından Shorts hazırla (onaya sunar, yüklemez)
 
 on:
   schedule:
     - cron: "0 6 * * *"    # 09:00 Türkiye saati
     - cron: "0 15 * * *"   # 18:00 Türkiye saati
   workflow_dispatch:
-    inputs:
-      upload:
-        description: "YouTube'a yükle (auto: anahtarlar varsa)"
-        type: choice
-        options: [auto, "no", "yes"]
-        default: auto
-      channel:
-        description: Kanal profili
-        default: channels/oyun-rehber.yaml
 
 concurrency:
   group: shorts-${{ github.ref }}
@@ -40,21 +31,11 @@ jobs:
       - name: Bağımlılıklar
         run: pip install -r requirements.txt
 
-      - name: Video üret
+      - name: Kaynakları tara, ilk uygun videoyu düzenle (yayın yok, onay bekler)
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'private' }}
-          LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
-        run: |
-          python -m shorts check --channel "${{ inputs.channel || 'channels/oyun-rehber.yaml' }}"
-          python -m shorts run --channel "${{ inputs.channel || 'channels/oyun-rehber.yaml' }}" \
-            --upload "${{ inputs.upload || 'auto' }}"
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          VIMEO_TOKEN: ${{ secrets.VIMEO_TOKEN }}
+        run: python -m shorts discover --channel channels/bulunan.yaml --edit --report output/discovery.json
 
       - name: Videoyu indirilebilir yap
         if: always()
@@ -66,6 +47,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Yayın geçmişini kaydet
+        if: false  # yayın yalnızca onaydan sonra; onay paneli gelince açılacak (TASKS.md)
         run: |
           if git diff --quiet -- state/; then echo "Geçmiş değişmedi"; exit 0; fi
           git config user.name "shorts-bot"

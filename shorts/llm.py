@@ -11,12 +11,16 @@ LLM_PROVIDER verilmezse anahtarı bulunan ilk sağlayıcı kullanılır.
 
 from __future__ import annotations
 
+import logging
+import re
 import time
 from dataclasses import dataclass
 
 import requests
 
 from .config import env
+
+log = logging.getLogger(__name__)
 
 PRESETS = {
     "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai", "GEMINI_API_KEY", "gemini-2.5-flash"),
@@ -36,6 +40,7 @@ class LLMClient:
     api_key: str
     model: str
     timeout: int = 90
+    _switched: bool = False
 
     def chat(self, system: str, user: str, *, temperature: float = 0.9, retries: int = 3) -> str:
         url = self.base_url.rstrip("/") + "/chat/completions"
@@ -52,6 +57,14 @@ class LLMClient:
         for attempt in range(retries):
             try:
                 r = requests.post(url, json=payload, headers=headers, timeout=self.timeout)
+                if r.status_code == 404 and not self._switched:
+                    # Model emekliye ayrılmış olabilir: sağlayıcının listesinden güncel olanı seç
+                    newer = self.pick_model()
+                    if newer and newer != self.model:
+                        log.warning("%s: %s modeli bulunamadı, %s kullanılıyor", self.name, self.model, newer)
+                        self.model = payload["model"] = newer
+                        self._switched = True
+                        r = requests.post(url, json=payload, headers=headers, timeout=self.timeout)
                 if r.status_code in (429, 500, 502, 503, 504):
                     raise RuntimeError(f"{self.name} HTTP {r.status_code}: {r.text[:200]}")
                 r.raise_for_status()
@@ -60,6 +73,35 @@ class LLMClient:
                 last = exc
                 time.sleep(2 * (attempt + 1))
         raise LLMUnavailable(f"{self.name} cevap vermedi: {last}")
+
+    def pick_model(self) -> str | None:
+        """Sağlayıcının model listesinden ayarlı modele en yakın güncel sohbet modelini seçer."""
+        try:
+            r = requests.get(self.base_url.rstrip("/") + "/models",
+                             headers={"Authorization": f"Bearer {self.api_key}"}, timeout=30)
+            r.raise_for_status()
+            ids = [str(m.get("id", "")).removeprefix("models/") for m in r.json().get("data", [])]
+        except Exception as exc:  # noqa: BLE001
+            log.warning("%s model listesi alınamadı: %s", self.name, exc)
+            return None
+        return choose_model(self.model, ids)
+
+
+_SKIP = ("embed", "image", "tts", "audio", "live", "vision", "lite", "nano", "guard", "aqa", "learnlm", "gemma")
+
+
+def _version(model_id: str) -> tuple:
+    return tuple(int(n) for n in re.findall(r"\d+", model_id)[:3])
+
+
+def choose_model(wanted: str, ids: list[str]) -> str | None:
+    """`wanted` ailesinden (ör. flash) en yeni kararlı sohbet modelini seçer."""
+    family = next((f for f in ("flash", "pro", "70b", "8b") if f in wanted), "")
+    cands = [i for i in ids if i and not any(s in i for s in _SKIP) and (not family or family in i)]
+    if not cands:
+        return None
+    stable = [i for i in cands if "preview" not in i and "exp" not in i] or cands
+    return max(stable, key=lambda i: (_version(i), -len(i)))
 
 
 def available_clients() -> list[LLMClient]:

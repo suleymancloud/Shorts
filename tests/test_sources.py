@@ -96,3 +96,25 @@ def test_title_cleans_underscores():
     ch = load_channel("channels/bulunan.yaml")
     c = Candidate("peertube", "1", "Brawl_Stars_Simulator", "https://x", licence="Attribution", game="brawl")
     assert found.build_metadata(c, ch, 0, 30).title.startswith("Brawl Stars Simulator")
+
+
+def test_edit_many_distinct(monkeypatch, tmp_path):
+    import sys
+    sys.path.insert(0, str(Path(__file__).parent))
+    from test_clips import _fake_gameplay
+    from shorts.verify import Check
+
+    ch = load_channel("channels/bulunan.yaml")
+    src = tmp_path / "src.mp4"
+    _fake_gameplay(src, size="1280x720", secs=(5, 20, 5))
+    monkeypatch.setattr(found, "download", lambda c, dest: shutil.copy(src, dest) and dest)
+    monkeypatch.setattr(found, "check_gameplay", lambda *a, **k: Check(True, "ok", {"visible_summary": "x"}))
+    elig = [Candidate("p", str(i), t, "https://x", licence="Attribution", game=g, download_url="https://x/f.mp4",
+                      download_allowed=True).to_dict()
+            for i, (t, g) in enumerate([("Roblox A", "roblox"), ("Roblox A", "roblox"), ("Roblox B", "roblox"),
+                                        ("Minecraft C", "minecraft")])]
+    rep = found.edit_many(ch, History(tmp_path / "h.json"), {"eligible": elig}, tmp_path / "out", count=5,
+                          clip_seconds=15)
+    titles = [r["source"]["title"] for r in rep["ready"]]
+    assert len(titles) == 3 and len(set(titles)) == 3 and rep["ready"][1]["game"] == "minecraft"
+    assert "Paylaşıma hazır" in found.ready_list_md(rep)

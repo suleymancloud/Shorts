@@ -208,13 +208,18 @@ def build_metadata(c: Candidate, channel: Channel, start: int, end: int) -> Meta
 
 
 def edit_first(channel: Channel, history: History, discovery: dict, out_dir: Path,
-               *, clip_seconds: int | None = None, max_tries: int = 8) -> dict:
+               *, clip_seconds: int | None = None, max_tries: int = 8,
+               skip_titles: set | None = None, skip_keys: set | None = None) -> dict:
     """Uygun adaylardan ilk başarıyla edinilip düzenlenebileni işler."""
     tried = []
+    skip_titles = skip_titles or set()
+    skip_keys = skip_keys or set()
     target_len = int(clip_seconds or channel.clip_seconds or 30)
     def rank(d: dict) -> int:
         return -sum(w in _norm(d.get("title", "")) for w in (" gameplay ", " match ", " win ", " 1v", " kill", " clutch "))
     for d in sorted(discovery.get("eligible", []), key=rank)[:max_tries]:
+        if _norm(d.get("title", "")) in skip_titles or d.get("provider", "") + ":" + d.get("id", "") in skip_keys:
+            continue
         c = Candidate(**d)
         work = Path(tempfile.mkdtemp(prefix="found-"))
         try:
@@ -232,7 +237,7 @@ def edit_first(channel: Channel, history: History, discovery: dict, out_dir: Pat
             chk = check_gameplay(src.path, start, length, label, c.title, work)
             if chk.ok is not True:
                 raise ProviderError(("ret: " if chk.ok is False else "beklet: ") + chk.reason)
-            stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M")
+            stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
             target = out_dir / f"{stamp}-found-{c.game}-{c.provider}"
             layout = render_plain(src, start, length, channel, target / "video.mp4")
             meta = build_metadata(c, channel, start, start + length)
@@ -248,6 +253,7 @@ def edit_first(channel: Channel, history: History, discovery: dict, out_dir: Pat
                 "duration": round(ffmpeg.duration(target / "video.mp4"), 2),
                 "metadata": asdict(meta),
                 "content_check": chk.data,
+                "video": str(target / "video.mp4"),
                 "tried_before": tried,
             }
             (target / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -259,3 +265,43 @@ def edit_first(channel: Channel, history: History, discovery: dict, out_dir: Pat
         finally:
             shutil.rmtree(work, ignore_errors=True)
     return {"status": "uygun video düzenlenemedi", "tried": tried}
+
+
+def edit_many(channel: Channel, history: History, discovery: dict, out_dir: Path, count: int = 3,
+              *, clip_seconds: int | None = None) -> dict:
+    """Farklı kaynaklardan `count` taneye kadar onaya hazır video; oyunlar sırayla dönsün diye
+    her turda bir önceki oyunun adayları sona alınır."""
+    ready, tried = [], []
+    skip_titles: set = set()
+    skip_keys: set = set()
+    elig = list(discovery.get("eligible", []))
+    for _ in range(count):
+        used_games = [r["game"] for r in ready]
+        pool = sorted(elig, key=lambda d: used_games.count(d.get("game")))
+        rep = edit_first(channel, history, {"eligible": pool}, out_dir, clip_seconds=clip_seconds,
+                         max_tries=12, skip_titles=skip_titles, skip_keys=skip_keys)
+        for t in rep.get("tried_before", []) + rep.get("tried", []):
+            skip_keys.add(t["key"])
+            tried.append(t)
+        if rep.get("status") != "onay bekliyor":
+            break
+        ready.append(rep)
+        skip_keys.add(rep["source"]["provider"] + ":" + rep["source"]["id"])
+        skip_titles.add(_norm(rep["source"]["title"]))
+    return {"status": f"{len(ready)} video onay bekliyor" if ready else "uygun video düzenlenemedi",
+            "ready": ready, "tried": tried}
+
+
+def ready_list_md(edit: dict) -> str:
+    lines = ["# Paylaşıma hazır Shorts", ""]
+    for i, r in enumerate(edit.get("ready", []), 1):
+        m, s = r["metadata"], r["source"]
+        folder = Path(r.get("video", "")).parent.name if r.get("video") else ""
+        lines += [f"## {i}. {m['title']}", "", f"- Dosya: `{folder}.mp4`",
+                  f"- Oyun: {r['game']}, süre {r['duration']} sn, kaynağın {r['start']}-{r['end']}. saniyeleri",
+                  f"- Görüntü kontrolü: {r.get('content_check', {}).get('visible_summary', '')}",
+                  "", "Açıklama:", "", "```", m["description"], "```", "",
+                  "Etiketler: " + ", ".join(m.get("tags", [])), ""]
+    if edit.get("tried"):
+        lines += ["## Elenen adaylar", ""] + [f"- {t['key']}: {t['reason']}" for t in edit["tried"]]
+    return "\n".join(lines) + "\n"

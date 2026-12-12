@@ -114,7 +114,7 @@ def cmd_check(a: argparse.Namespace) -> int:
 def cmd_discover(a: argparse.Namespace) -> int:
     import json
 
-    from .found import discover, edit_first
+    from .found import discover, edit_many, ready_list_md
     from .state import History
 
     channel = load_channel(a.channel)
@@ -132,8 +132,9 @@ def cmd_discover(a: argparse.Namespace) -> int:
     for c in rep["eligible"][:10]:
         print(f"  ✓ {c['provider']} {c['game']} {c['title'][:70]!r} {c['licence']} {c['page_url']}")
     if a.edit:
-        rep["edit"] = edit_first(channel, history, rep, Path(a.out))
+        rep["edit"] = edit_many(channel, history, rep, Path(a.out), count=a.count)
         print("Düzenleme:", rep["edit"].get("status"))
+        (Path(a.out) / "hazir.md").write_text(ready_list_md(rep["edit"]), encoding="utf-8")
     out.write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Rapor: {out}")
     return 0
@@ -165,6 +166,7 @@ def main(argv: list[str] | None = None) -> int:
     d.add_argument("--report", default=str(ROOT / "output" / "discovery.json"))
     d.add_argument("--edit", action="store_true", help="İlk uygun videoyu indirip dikey Shorts yap (yüklemez)")
     d.add_argument("--out", default=str(ROOT / "output"))
+    d.add_argument("--count", type=int, default=3, help="En fazla kaç video düzenlensin")
     d.set_defaults(fn=cmd_discover)
     a = p.parse_args(argv)
     logging.basicConfig(

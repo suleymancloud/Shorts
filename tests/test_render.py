@@ -33,7 +33,7 @@ def test_end_to_end_offline(tmp_path, monkeypatch):
     assert (v["width"], v["height"]) == (1080, 1920)
     assert any(s["codec_type"] == "audio" for s in info["streams"])
     assert 15 < rep["duration"] < 25
-    assert rep["visual_sources"] == ["local", "local", "gradient"]
+    assert rep["visual_sources"] == ["local", "local", "local"]  # son sahne ilk görseli tekrar kullanır
     assert hist.items == []  # yüklenmeyen video geçmişe yazılmaz
 
 

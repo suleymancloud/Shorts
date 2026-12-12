@@ -99,7 +99,10 @@ def wikimedia_candidates(query: str, limit: int = 20) -> list[dict]:
 
 
 def from_wikimedia(scene: Scene, channel: Channel, work: Path, used: set[str], idx: int) -> Visual | None:
-    queries = [q for q in (scene.image_query, f"{scene.image_query} {channel.location_hint}".strip()) if q]
+    base = scene.image_query.strip()
+    loc = channel.location_hint.strip()
+    short = " ".join(base.split()[:1])
+    queries = [q for q in (base, f"{base} {loc}".strip(), f"{short} {loc}".strip() if short and short != loc else "") if q]
     for q in dict.fromkeys(queries):
         for cand in wikimedia_candidates(q):
             if cand["key"] in used:
@@ -165,30 +168,44 @@ def from_local(scene: Scene, channel: Channel, work: Path, used: set[str], idx: 
 SOURCES = {"wikimedia": from_wikimedia, "pexels": from_pexels, "local": from_local}
 
 
+def _try_sources(names, scene, channel, work, used, dead, idx) -> Visual | None:
+    for name in names:
+        fn = SOURCES.get(name)
+        if not fn or name in dead:
+            continue
+        try:
+            found = fn(scene, channel, work, used, idx)
+        except requests.ConnectionError as exc:
+            log.warning("%s kaynağına ulaşılamıyor, bu video için atlanıyor: %s", name, str(exc)[:160])
+            dead.add(name)
+            continue
+        except Exception as exc:  # noqa: BLE001
+            log.warning("%s görsel kaynağı hata verdi (sahne %d): %s", name, idx + 1, str(exc)[:160])
+            continue
+        if found:
+            return found
+    return None
+
+
 def pick_visuals(scenes: list[Scene], channel: Channel, work: Path, rng: random.Random) -> list[Visual]:
     used: set[str] = set()
     dead: set[str] = set()  # ağ hatası veren kaynakları bu videoda tekrar deneme
     visuals: list[Visual] = []
     order = [s for s in channel.visual_sources if s != "gradient"]
     for idx, scene in enumerate(scenes):
+        last = idx == len(scenes) - 1
         chosen: Visual | None = None
-        names = order
-        if idx == len(scenes) - 1 and "local" in order:
-            # Son sahne (çağrı): varsa uygulama ekran görüntüleri / marka görselleri öncelikli
-            names = ["local", *[n for n in order if n != "local"]]
-        for name in names:
-            fn = SOURCES.get(name)
-            if not fn or name in dead:
+        # Son sahne (çağrı): önce uygulama ekran görüntüleri, yoksa ilk sahnenin görseli
+        # (Shorts başa sardığında akış kesintisiz görünür), o da yoksa normal arama.
+        attempts = [["local"] if "local" in order else [], "reuse", order] if last else [order]
+        for names in attempts:
+            if names == "reuse":
+                if visuals and visuals[0].kind != "gradient":
+                    f = visuals[0]
+                    chosen = Visual(f.kind, f.path, "", f.source, f.key + "#end")
+                    break
                 continue
-            try:
-                chosen = fn(scene, channel, work, used, idx)
-            except requests.ConnectionError as exc:
-                log.warning("%s kaynağına ulaşılamıyor, bu video için atlanıyor: %s", name, str(exc)[:160])
-                dead.add(name)
-                chosen = None
-            except Exception as exc:  # noqa: BLE001
-                log.warning("%s görsel kaynağı hata verdi (sahne %d): %s", name, idx + 1, str(exc)[:160])
-                chosen = None
+            chosen = _try_sources(names, scene, channel, work, used, dead, idx)
             if chosen:
                 break
         if not chosen:

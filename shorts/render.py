@@ -42,13 +42,10 @@ def _prep_image(src: Path, dst: Path, rng: random.Random) -> None:
     else:
         bg = ImageOps.fit(img, (cw // 4, ch // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(18))
         bg = ImageEnhance.Brightness(bg.resize((cw, ch), Image.BILINEAR)).enhance(0.55)
-        fg_w = cw
-        fg_h = int(fg_w / ratio)
-        if fg_h > ch * 0.62:  # kare benzeri görselleri biraz daha büyük, kırparak göster
-            fg_h = int(ch * 0.62)
-            fg = ImageOps.fit(img, (fg_w, fg_h), Image.LANCZOS)
-        else:
-            fg = img.resize((fg_w, fg_h), Image.LANCZOS)
+        # Yatay görsel: yanlardan kırpıp ekranın ~%62'sini kaplayacak şekilde ortala
+        fg_h = int(ch * 0.62)
+        fg = ImageOps.fit(img, (cw, fg_h), Image.LANCZOS) if cw / fg_h < ratio else img.resize((cw, int(cw / ratio)), Image.LANCZOS)
+        fg_h = fg.height
         bg.paste(fg, (0, int(ch * 0.47 - fg_h / 2)))
         out = bg
     out.save(dst, quality=92)
@@ -181,7 +178,7 @@ def render(
     try:
         ffmpeg.run([
             "-i", joined.name, "-i", voice.name, "-vf", vf,
-            "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "21",
+            "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-maxrate", "8M", "-bufsize", "16M",
             "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "copy",
             "-movflags", "+faststart", "-t", f"{total:.3f}", str(out.resolve()),
         ])

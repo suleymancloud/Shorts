@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from urllib.parse import quote
+
 from .base import Candidate, get_json
 
 SEARCH = "https://archive.org/advancedsearch.php"

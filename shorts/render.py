@@ -53,7 +53,7 @@ def _prep_image(src: Path, dst: Path, rng: random.Random) -> None:
 
 def _scene_clip(visual: Visual, dur: float, out: Path, idx: int, channel: Channel, rng: random.Random) -> None:
     frames = max(int(round(dur * FPS)), 1)
-    shade = "drawbox=x=0:y=0:w=iw:h=ih:color=black@0.22:t=fill"
+    shade = "drawbox=x=0:y=0:w=iw:h=ih:color=black@0.22:t=fill" if visual.source != "card" else "null"
     if visual.kind == "video" and visual.path:
         vf = (
             f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1,"

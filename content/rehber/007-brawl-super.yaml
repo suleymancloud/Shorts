@@ -1,0 +1,18 @@
+title: "Brawl Stars'ta Süper'i boşa harcama"
+hook: "Süper'in dolu, şimdi ne?"
+game: brawl
+topic: "Brawl Stars: Süper yeteneğini ne zaman kullanmalı"
+description: "Brawl Stars'ta Süper yeteneğini doğru anda kullanmak için ipuçları."
+tags: [Brawl Stars Süper, Brawl Stars taktik]
+scenes:
+  - text: "Brawl Stars'ta Süper'in dolar dolmaz kullanıyor musun? Belki de en güçlü kozunu boşa harcıyorsun."
+    keyword: "SÜPER"
+  - text: "Süper, rakiplere isabet ettirdiğin saldırılarla dolar. Yani her vuruş bir sonraki büyük hamleni hazırlar."
+    keyword: "VURDUKÇA DOLAR"
+  - text: "Onu bir rakibi bitirmek, takım arkadaşını kurtarmak ya da kaçmak için sakla."
+    keyword: "DOĞRU AN"
+    stock_query: "esports player mobile tournament"
+  - text: "Rakibin Süper'i dolu mu, ona da dikkat et. Önce onunkini harcatmak savaşı kazandırır."
+    keyword: "RAKİBİ İZLE"
+  - text: "Daha fazla taktik için takip et."
+    keyword: "TAKİP ET"

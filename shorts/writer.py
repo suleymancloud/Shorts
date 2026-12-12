@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 import random
+import re
 from pathlib import Path
 
 import yaml
@@ -49,17 +50,18 @@ Kurallar:
 - Emin olmadığın bilgiyi yazma. Fiyat, adres, telefon, çalışma saati, tarih ve istatistik VERME.
 - Son sahne şu çağrıyla bitsin (anlamını koru): "{cta_spoken}"
 - Yasak konular: {banned}
-JSON şeması:
+{extra_rules}JSON şeması:
 {{
   "title": "Merak uyandıran başlık, en fazla 70 karakter, emoji yok",
   "hook": "Ekranın üstünde duracak 2-5 kelimelik kanca",
   "topic": "kısa konu etiketi",
   "description": "2-3 cümlelik açıklama",
-  "tags": ["5-10 etiket"],
+  "tags": ["5-10 etiket"],{game_field}
   "scenes": [
     {{"text": "seslendirme cümlesi",
       "image_query": "yer/nesne adıyla özgül görsel araması (yerel dilde, örn. 'Odunpazarı evleri Eskişehir')",
-      "stock_query": "2-4 kelimelik İngilizce stok video araması (örn. 'old wooden houses street')"}}
+      "stock_query": "2-4 kelimelik İngilizce stok video araması (örn. 'old wooden houses street')",
+      "keyword": "sahnenin ana fikri, ekranda büyük yazılacak 1-3 kelime (örn. 'HARİTAYA BAK')"}}
   ]
 }}"""
 
@@ -82,6 +84,10 @@ def build_prompts(channel: Channel, topic: str, recent: list[str]) -> tuple[str,
         seconds=seconds,
         cta_spoken=channel.cta_spoken or channel.cta_text,
         banned=", ".join(channel.banned) or "yok",
+        extra_rules="".join(f"- {r}\n" for r in channel.extra.get("writer_rules", [])),
+        game_field=(
+            '\n  "game": "oyun anahtarı: ' + " | ".join(channel.games) + '",' if channel.games else ""
+        ),
     )
     user = USER_PROMPT.format(
         name=channel.name,
@@ -94,10 +100,27 @@ def build_prompts(channel: Channel, topic: str, recent: list[str]) -> tuple[str,
     return system, user
 
 
+def game_of(channel: Channel, text: str) -> str | None:
+    """Metinde geçen oyun adından oyun anahtarını bulur (örn. 'Brawl Stars: ...' -> brawl)."""
+    t = f" {re.sub(r'[^a-z0-9]+', ' ', text.lower())} "
+    for key, g in (channel.games or {}).items():
+        for kw in [key, (g or {}).get("label", ""), *(g or {}).get("keywords", [])]:
+            kw = re.sub(r"[^a-z0-9]+", " ", str(kw).lower()).strip()
+            if kw and f" {kw} " in t:
+                return key
+    return None
+
+
 def pick_topic(channel: Channel, history: History, rng: random.Random) -> str:
-    done = {i.get("topic") for i in history.items if i.get("channel") == channel.slug}
+    mine = [i for i in history.items if i.get("channel") == channel.slug]
+    done = {i.get("topic") for i in mine}
     fresh = [t for t in channel.topics if t not in done]
     pool = fresh or channel.topics or [channel.niche]
+    if channel.games and mine:
+        # Oyunlar sırayla dönsün: son videonun oyunundan olmayan konuları öne al
+        last = mine[-1].get("game")
+        other = [t for t in pool if game_of(channel, t) != last]
+        pool = other or pool
     return rng.choice(pool)
 
 
@@ -125,6 +148,8 @@ def generate_with_llm(
                 data = parse_llm_json(raw)
                 data.setdefault("topic", topic)
                 script = from_dict(data, source="llm")
+                if channel.games and script.game not in channel.games:
+                    script.game = game_of(channel, script.topic + " " + script.title) or ""
                 script.id = f"{slugify(script.title, 40)}-{rng.randrange(16**4):04x}"
                 log.info("Senaryo %s ile üretildi: %s", client.name, script.title)
                 return script

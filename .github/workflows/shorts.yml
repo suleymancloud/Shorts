@@ -13,7 +13,7 @@ on:
         default: auto
       channel:
         description: Kanal profili
-        default: channels/oyun.yaml
+        default: channels/oyun-rehber.yaml
 
 concurrency:
   group: shorts-${{ github.ref }}
@@ -52,8 +52,8 @@ jobs:
           YT_PRIVACY: ${{ vars.YT_PRIVACY || 'private' }}
           LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
         run: |
-          python -m shorts check --channel "${{ inputs.channel || 'channels/oyun.yaml' }}"
-          python -m shorts run --channel "${{ inputs.channel || 'channels/oyun.yaml' }}" \
+          python -m shorts check --channel "${{ inputs.channel || 'channels/oyun-rehber.yaml' }}"
+          python -m shorts run --channel "${{ inputs.channel || 'channels/oyun-rehber.yaml' }}" \
             --upload "${{ inputs.upload || 'auto' }}"
 
       - name: Videoyu indirilebilir yap

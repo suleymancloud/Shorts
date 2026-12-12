@@ -1,0 +1,20 @@
+title: "Mobile Legends'ta Kaplumbağa ve Lord neden önemli?"
+hook: "Maçı kule değil bunlar kazandırır"
+game: mlbb
+topic: "Mobile Legends: Kaplumbağa ve Lord'un önemi"
+description: "Mobile Legends'ta Kaplumbağa ve Lord hedeflerini takımca almanın önemi."
+tags: [Mobile Legends Lord, Mobile Legends Kaplumbağa, MLBB taktik]
+scenes:
+  - text: "Mobile Legends'ta herkes kill peşinde. Ama maçları çoğu zaman Kaplumbağa ve Lord kazandırır."
+    keyword: "HEDEF"
+  - text: "Kaplumbağa takımının tamamına altın ve deneyim kazandırır. Oyunun başında küçük ama önemli bir fark yaratır."
+    keyword: "KAPLUMBAĞA"
+  - text: "Lord ise sonraki aşamada koridora girip sizinle birlikte kule kırar. Rakibi savunmaya zorlar."
+    keyword: "LORD"
+    stock_query: "friends cheering video game"
+  - text: "Bir takım savaşını kazandıysanız, kovalamaya devam etme. Hemen Kaplumbağa ya da Lord'a dönün."
+    keyword: "SAVAŞTAN SONRA"
+  - text: "Rakip hedefe başladıysa, uzaktan izleme. Takımca gelin, hedefi çalmaya çalışın."
+    keyword: "HEDEFİ ÇAL"
+  - text: "Daha fazla taktik için takip et."
+    keyword: "TAKİP ET"

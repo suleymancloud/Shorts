@@ -10,10 +10,19 @@ from .tts import Word
 W, H = 1080, 1920
 
 
+# Türkçe metinde geçen İngilizce özel adlar: "Mobile" -> "MOBILE" (MOBİLE değil)
+LATIN_NAMES = ("mobile", "legends", "bang", "brawl", "stars", "roblox", "obby", "gem", "grab",
+               "showdown", "ball", "lord", "tycoon", "supercell", "moonton")
+
+
+def _upper_word(w: str, lang: str) -> str:
+    if lang.startswith(("tr", "az")) and not w.lower().startswith(LATIN_NAMES):
+        w = w.replace("i", "İ").replace("ı", "I")
+    return w.upper()
+
+
 def tr_upper(s: str, lang: str = "tr") -> str:
-    if lang.startswith(("tr", "az")):
-        s = s.replace("i", "İ").replace("ı", "I")
-    return s.upper()
+    return re.sub(r"\S+", lambda m: _upper_word(m.group(0), lang), s)
 
 
 def ass_time(t: float) -> str:

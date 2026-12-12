@@ -17,6 +17,7 @@ class Scene:
     text: str                      # seslendirilecek cümle(ler)
     image_query: str = ""          # yere/konuya özel arama (Wikimedia için, örn. "Odunpazarı evleri")
     stock_query: str = ""          # genel İngilizce stok video araması (Pexels için)
+    keyword: str = ""              # sahne kartında büyük yazılacak 1-3 kelime (örn. "1v5")
 
 
 @dataclass
@@ -28,6 +29,7 @@ class VideoScript:
     description: str = ""
     tags: list[str] = field(default_factory=list)
     topic: str = ""
+    game: str = ""                 # oyun kanalında oyun anahtarı (mlbb, brawl, roblox)
     source: str = "queue"          # queue | llm
 
     @property
@@ -67,6 +69,7 @@ def from_dict(data: dict[str, Any], *, default_id: str = "", source: str = "queu
                 text=text,
                 image_query=str(rs.get("image_query", "")).strip(),
                 stock_query=str(rs.get("stock_query", "")).strip(),
+                keyword=str(rs.get("keyword", "")).strip()[:24],
             )
         )
     words = sum(len(s.text.split()) for s in scenes)
@@ -83,6 +86,7 @@ def from_dict(data: dict[str, Any], *, default_id: str = "", source: str = "queu
         description=str(data.get("description", "")).strip(),
         tags=[str(t).strip().lstrip("#") for t in tags if str(t).strip()][:15],
         topic=str(data.get("topic", "")).strip(),
+        game=str(data.get("game", "")).strip().lower(),
         source=source,
     )
 

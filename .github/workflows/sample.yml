@@ -33,6 +33,13 @@ jobs:
       - name: Testler
         run: python -m pytest -q
 
+      - name: Örnek rehber videoları (yüklemesiz, gerçek Türkçe sesle)
+        run: |
+          python -m shorts check --channel channels/oyun-rehber.yaml
+          python -m shorts run --channel channels/oyun-rehber.yaml --script content/rehber/005-mlbb-1v5.yaml --upload no --seed 1
+          python -m shorts run --channel channels/oyun-rehber.yaml --script content/rehber/004-brawl-gem-grab.yaml --upload no --seed 2
+          python -m shorts run --channel channels/oyun-rehber.yaml --script content/rehber/003-roblox-bedava-robux.yaml --upload no --seed 3
+
       - name: Örnek klip (yüklemesiz, sahte oyun kaydıyla)
         run: |
           mkdir -p /tmp/inbox/mlbb

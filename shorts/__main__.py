@@ -1,9 +1,9 @@
 """Komut satırı.
 
-  python -m shorts run --channel channels/oyun.yaml               # üret (+ anahtar varsa yükle)
+  python -m shorts run --channel channels/oyun-rehber.yaml             # üret (+ anahtar varsa yükle)
   python -m shorts run --channel ... --script content/queue/x.yaml # belirli senaryo
   python -m shorts run --channel ... --upload no                   # sadece üret
-  python -m shorts check --channel channels/oyun.yaml              # kuyruğu ve ayarları doğrula
+  python -m shorts check --channel channels/oyun-rehber.yaml            # kuyruğu ve ayarları doğrula
 """
 
 from __future__ import annotations
@@ -116,7 +116,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("-v", "--verbose", action="store_true")
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="Bir Shorts üret (ve yükle)")
-    r.add_argument("--channel", default="channels/oyun.yaml")
+    r.add_argument("--channel", default="channels/oyun-rehber.yaml")
     r.add_argument("--script", help="Belirli bir senaryo YAML dosyası")
     r.add_argument("--upload", choices=["auto", "yes", "no"], default="auto")
     r.add_argument("--record", action="store_true", help="Yüklenmese de geçmişe kaydet")
@@ -125,7 +125,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--keep-work", action="store_true")
     r.set_defaults(fn=cmd_run)
     c = sub.add_parser("check", help="Ayarları ve kuyruğu doğrula")
-    c.add_argument("--channel", default="channels/oyun.yaml")
+    c.add_argument("--channel", default="channels/oyun-rehber.yaml")
     c.set_defaults(fn=cmd_check)
     a = p.parse_args(argv)
     logging.basicConfig(

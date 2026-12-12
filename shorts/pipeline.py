@@ -55,7 +55,7 @@ def produce(
             for i, s in enumerate(script.scenes)
         ]
         log.info("Seslendirme: %s, toplam %.1f sn", speech[0].engine, sum(s.duration for s in speech))
-        visuals = pick_visuals(script.scenes, channel, work, rng)
+        visuals = pick_visuals(script.scenes, channel, work, rng, game=script.game or None)
         result = render(speech, visuals, hook=script.hook, channel=channel, work=work,
                         out=target / "video.mp4", rng=rng)
         meta = md.build(script, channel, result.credits)
@@ -76,7 +76,8 @@ def produce(
             log.info("YouTube anahtarları tanımlı değil; yükleme atlandı (video yalnızca üretildi).")
         if report["youtube_id"] or record:
             history.add(channel.slug, script.id, script.title, topic=script.topic,
-                        youtube_id=report["youtube_id"], source=script.source)
+                        youtube_id=report["youtube_id"], source=script.source,
+                        **({"game": script.game} if script.game else {}))
             history.save()
         (target / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
         log.info("Hazır: %s (%.1f sn)", target / "video.mp4", result.duration)

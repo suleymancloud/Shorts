@@ -38,6 +38,7 @@ def load_games(channel: Channel) -> dict[str, clips.Game]:
             tags=list(g.get("tags", [])),
             hooks=list(g.get("hooks", [])) or ["Sonuna kadar izle"],
             titles=list(g.get("titles", [])) or ["{label} anı"],
+            disclaimer=str(g.get("disclaimer", "")).strip(),
         )
     return games
 

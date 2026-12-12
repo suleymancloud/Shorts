@@ -21,6 +21,7 @@ brand_color: "#FFD400"
 
 games:
   mlbb:
+    disclaimer: "Bu video bağımsız bir hayran içeriğidir; Moonton ile bağlantılı değildir ve Moonton tarafından onaylanmamıştır. Mobile Legends: Bang Bang, Moonton'un ticari markasıdır."
     label: "Mobile Legends"
     keywords: ["mlbb", "mobile legends", "mobilelegends", "ml"]
     hashtags: ["mlbb", "mobilelegends"]
@@ -37,6 +38,7 @@ games:
       - "Sen olsan ne yapardın? | {label}"
       - "{label} oyun anı"
   brawl:
+    disclaimer: "Bu ürün resmi değildir ve Supercell tarafından onaylanmamıştır. Daha fazla bilgi için Supercell'in Hayran İçeriği Politikası: www.supercell.com/fan-content-policy"
     label: "Brawl Stars"
     keywords: ["brawl", "brawl stars", "brawlstars", "bs"]
     hashtags: ["brawlstars"]
@@ -54,6 +56,7 @@ games:
       - "Sen olsan ne yapardın? | {label}"
       - "{label} oyun anı"
   roblox:
+    disclaimer: "Bu video bağımsız bir hayran içeriğidir; Roblox Corporation ile bağlantılı değildir ve Roblox tarafından onaylanmamıştır."
     label: "Roblox"
     keywords: ["roblox", "rblx"]
     hashtags: ["roblox"]

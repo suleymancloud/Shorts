@@ -29,6 +29,7 @@ class Game:
     tags: list[str]
     hooks: list[str]
     titles: list[str]
+    disclaimer: str = ""
 
 
 @dataclass

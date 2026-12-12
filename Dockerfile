@@ -10,4 +10,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 ENTRYPOINT ["python", "-m", "shorts"]
-CMD ["run", "--channel", "channels/oyun.yaml"]
+CMD ["run", "--channel", "channels/oyun-rehber.yaml"]

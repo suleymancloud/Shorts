@@ -165,16 +165,117 @@ def from_local(scene: Scene, channel: Channel, work: Path, used: set[str], idx: 
     return None
 
 
-SOURCES = {"wikimedia": from_wikimedia, "pexels": from_pexels, "local": from_local}
+# ---------------------------------------------------------------- Kart
+FONT_BLACK = Path(__file__).resolve().parent.parent / "assets" / "fonts" / "InterDisplay-Black.otf"
+FONT_BOLD = Path(__file__).resolve().parent.parent / "assets" / "fonts" / "InterDisplay-Bold.otf"
 
 
-def _try_sources(names, scene, channel, work, used, dead, idx) -> Visual | None:
+def _hex(c: str) -> tuple[int, int, int]:
+    c = c.lstrip("#")
+    return int(c[0:2], 16), int(c[2:4], 16), int(c[4:6], 16)
+
+
+def _fit_lines(draw, text: str, font_path: Path, max_w: int, start: int, min_size: int):
+    from PIL import ImageFont
+
+    words = text.split()
+    size = start
+    while size >= min_size:
+        font = ImageFont.truetype(str(font_path), size)
+        for n_lines in (1, 2, 3):
+            if n_lines > len(words):
+                break
+            per = -(-len(words) // n_lines)
+            lines = [" ".join(words[i:i + per]) for i in range(0, len(words), per)]
+            if all(draw.textlength(ln, font=font) <= max_w for ln in lines):
+                return font, lines
+        size -= 16
+    from PIL import ImageFont as F
+
+    return F.truetype(str(font_path), min_size), [text]
+
+
+def make_card(path: Path, keyword: str, *, label: str, palette: list[str], accent: str,
+              idx: int, rng: random.Random, lang: str = "tr", size: tuple[int, int] = (2160, 3840)) -> Path:
+    """Oyunun renklerinde, ortasında büyük anahtar kelime olan sahne kartı (2x çözünürlük)."""
+    from PIL import Image, ImageDraw, ImageFilter
+
+    from .captions import tr_upper
+
+    w, h = size
+    pal = [_hex(c) for c in (palette or ["#141E30", "#243B55"])]
+    c0, c1 = pal[idx % len(pal)], pal[(idx + 1) % len(pal)]
+    small = Image.new("RGB", (2, 2))
+    small.putdata([c0, c1, c1, c0] if idx % 2 else [c0, c0, c1, c1])
+    img = small.resize((w, h), Image.BILINEAR)
+    draw = ImageDraw.Draw(img, "RGBA")
+    # Çapraz şeritler ve rastgele ışık lekeleri: her kart biraz farklı görünsün
+    step = 260
+    for x in range(-h, w + h, step):
+        draw.polygon([(x, 0), (x + 90, 0), (x + 90 + h // 2, h), (x + h // 2, h)], fill=(255, 255, 255, 12))
+    glow = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    ac = _hex(accent)
+    # Anahtar kelimenin arkasında güçlü bir ışık, köşelerde rastgele lekeler
+    gd.ellipse([w * 0.1, h * 0.22, w * 0.9, h * 0.52], fill=(*ac, 110))
+    for _ in range(2):
+        r = rng.randint(600, 1100)
+        cx, cy = rng.choice([0, w]) + rng.randint(-300, 300), rng.randint(int(h * 0.55), h)
+        gd.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(*ac, 70))
+    glow = glow.filter(ImageFilter.GaussianBlur(240))
+    img = Image.alpha_composite(img.convert("RGBA"), glow)
+    draw = ImageDraw.Draw(img)
+    cy = int(h * 0.37)
+    if keyword:
+        text = tr_upper(keyword, lang)
+        font, lines = _fit_lines(draw, text, FONT_BLACK, int(w * 0.86), 330, 150)
+        lh = int(font.size * 1.08)
+        y = cy - lh * len(lines) // 2
+        for ln in lines:
+            tw = draw.textlength(ln, font=font)
+            x = (w - tw) / 2
+            draw.text((x + 18, y + 22), ln, font=font, fill=(0, 0, 0, 150))
+            draw.text((x, y), ln, font=font, fill=(255, 255, 255), stroke_width=14, stroke_fill=(0, 0, 0))
+            y += lh
+        top = cy - lh * len(lines) // 2
+        bar_w = min(max(draw.textlength(lines[-1], font=font) * 0.5, 500), w * 0.6)
+        draw.rounded_rectangle([(w - bar_w) / 2, y + 30, (w + bar_w) / 2, y + 30 + 34], radius=17, fill=ac)
+    else:
+        top = cy
+    if label:
+        from PIL import ImageFont
+
+        lf = ImageFont.truetype(str(FONT_BOLD), 92)
+        lt = tr_upper(label, lang)
+        tw = draw.textlength(lt, font=lf)
+        px, py = 56, 26
+        bx0, by1 = (w - tw) / 2 - px, top - 70
+        by0 = by1 - 92 - 2 * py
+        draw.rounded_rectangle([bx0, by0, bx0 + tw + 2 * px, by1], radius=50, fill=ac)
+        draw.text(((w - tw) / 2, by0 + py - 8), lt, font=lf, fill=(10, 10, 10))
+    img.convert("RGB").save(path, quality=92)
+    return path
+
+
+def from_card(scene: Scene, channel: Channel, work: Path, used: set[str], idx: int, game: str | None = None) -> Visual:
+    g = (channel.games or {}).get(game or "") or {}
+    dest = work / f"scene{idx:02d}_card.jpg"
+    make_card(dest, scene.keyword, label=g.get("label", ""), palette=g.get("palette") or channel.palette,
+              accent=g.get("accent", channel.brand_color), idx=idx, rng=random.Random(f"{scene.text}{idx}"),
+              lang=channel.language)
+    return Visual("image", dest, "", "card", f"card{idx}")
+
+
+SOURCES = {"wikimedia": from_wikimedia, "pexels": from_pexels, "local": from_local, "card": from_card}
+
+
+def _try_sources(names, scene, channel, work, used, dead, idx, game=None) -> Visual | None:
     for name in names:
         fn = SOURCES.get(name)
         if not fn or name in dead:
             continue
         try:
-            found = fn(scene, channel, work, used, idx)
+            found = fn(scene, channel, work, used, idx, **({"game": game} if name == "card" else {}))
         except requests.ConnectionError as exc:
             log.warning("%s kaynağına ulaşılamıyor, bu video için atlanıyor: %s", name, str(exc)[:160])
             dead.add(name)
@@ -187,7 +288,8 @@ def _try_sources(names, scene, channel, work, used, dead, idx) -> Visual | None:
     return None
 
 
-def pick_visuals(scenes: list[Scene], channel: Channel, work: Path, rng: random.Random) -> list[Visual]:
+def pick_visuals(scenes: list[Scene], channel: Channel, work: Path, rng: random.Random,
+                 game: str | None = None) -> list[Visual]:
     used: set[str] = set()
     dead: set[str] = set()  # ağ hatası veren kaynakları bu videoda tekrar deneme
     visuals: list[Visual] = []
@@ -200,12 +302,12 @@ def pick_visuals(scenes: list[Scene], channel: Channel, work: Path, rng: random.
         attempts = [["local"] if "local" in order else [], "reuse", order] if last else [order]
         for names in attempts:
             if names == "reuse":
-                if visuals and visuals[0].kind != "gradient":
+                if visuals and visuals[0].kind != "gradient" and visuals[0].source != "card":
                     f = visuals[0]
                     chosen = Visual(f.kind, f.path, "", f.source, f.key + "#end")
                     break
                 continue
-            chosen = _try_sources(names, scene, channel, work, used, dead, idx)
+            chosen = _try_sources(names, scene, channel, work, used, dead, idx, game)
             if chosen:
                 break
         if not chosen:

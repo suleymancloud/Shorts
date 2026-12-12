@@ -9,3 +9,8 @@ client_secret*.json
 token*.json
 *.mp4
 !assets/**/*.mp4
+
+# Oyun kayıtları repoya girmez
+inbox/**/*
+!inbox/**/
+!inbox/**/.gitkeep

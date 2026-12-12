@@ -33,11 +33,13 @@ jobs:
       - name: Testler
         run: python -m pytest -q
 
-      - name: Örnek videolar (yüklemesiz, gerçek ses ve görsellerle)
+      - name: Örnek klip (yüklemesiz, sahte oyun kaydıyla)
         run: |
-          python -m shorts check
-          python -m shorts run --script content/queue/001-odunpazari.yaml --upload no --seed 1
-          python -m shorts run --script content/queue/004-sazova-masal-satosu.yaml --upload no --seed 2
+          mkdir -p /tmp/inbox/mlbb
+          python -c "import sys; sys.path.insert(0, 'tests'); from pathlib import Path; from test_clips import _fake_gameplay; _fake_gameplay(Path('/tmp/inbox/mlbb/Screen_Recording_MLBB.mp4'), size='2400x1080', secs=(10, 40, 10))"
+          export SHORTS_INBOX=/tmp/inbox
+          python -m shorts check --channel channels/oyun.yaml
+          python -m shorts run --channel channels/oyun.yaml --upload no --seed 1
 
       - uses: actions/upload-artifact@v4
         with:

@@ -38,3 +38,28 @@ def build(script: VideoScript, channel: Channel, credits: list[str]) -> Metadata
     while tags and sum(len(t) + 2 for t in tags) > 480:  # YouTube 500 karakter sınırı
         tags.pop()
     return Metadata(title[:100], description, tags, str(channel.category_id), channel.language)
+
+
+def build_clip(title: str, game, channel: Channel) -> Metadata:
+    """Oyun klibi için başlık/açıklama/etiket (`game`: clips.Game)."""
+    title = title.strip()
+    if "#shorts" not in title.lower() and len(title) <= 90:
+        title = f"{title} #shorts"
+    hashtags = []
+    for h in [*game.hashtags, *channel.hashtags]:
+        h = h if h.startswith("#") else f"#{h}"
+        if h.lower() not in {x.lower() for x in hashtags}:
+            hashtags.append(h)
+    parts = [f"{game.label} oyun anları."]
+    if channel.cta_text:
+        parts.append(channel.cta_text + (f" 👉 {channel.cta_link}" if channel.cta_link else ""))
+    if hashtags:
+        parts.append(" ".join(hashtags[:5]))
+    description = "\n\n".join(parts)[:4900]
+    tags: list[str] = []
+    for t in [*game.tags, *channel.tags]:
+        if t and t.lower() not in {x.lower() for x in tags}:
+            tags.append(t)
+    while tags and sum(len(t) + 2 for t in tags) > 480:
+        tags.pop()
+    return Metadata(title[:100], description, tags, str(channel.category_id), channel.language)

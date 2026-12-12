@@ -61,6 +61,9 @@ class Overlay:
     brand_color: str = "#FFD400"
     lang: str = "tr"
     font: str = "Inter Display Black"
+    tag: str = ""        # videonun altında sabit küçük etiket (örn. oyun adı)
+    cta_y: int = 780     # çağrı kutusunun dikey konumu
+    tag_y: int = 1490    # etiketin dikey konumu
 
 
 HEADER = """[Script Info]
@@ -75,6 +78,7 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Caption,{font},96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,8,3,5,60,60,0,1
 Style: Hook,{font},66,&H00FFFFFF,&H00FFFFFF,&H50000000,&H00000000,-1,0,0,0,100,100,0,0,3,20,0,8,80,80,170,1
 Style: CTA,{font},74,&H00000000,&H00000000,{cta_box},&H00000000,-1,0,0,0,100,100,0,0,3,24,0,5,80,80,0,1
+Style: Tag,{font},50,{cta_box},{cta_box},&H00000000,&H64000000,-1,0,0,0,100,100,2,0,1,6,2,5,60,60,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -85,8 +89,12 @@ def build_ass(words: list[Word], ov: Overlay) -> str:
     hi = ass_color(ov.brand_color)
     lines = [HEADER.format(W=W, H=H, font=ov.font, cta_box=ass_color(ov.brand_color))]
     # Üst kanca metni: tüm video boyunca, ilk 0.4 sn'de belirerek
-    hook = escape(tr_upper(ov.hook, ov.lang))
-    lines.append(f"Dialogue: 2,{ass_time(0)},{ass_time(ov.total)},Hook,,0,0,0,,{{\\fad(250,0)}}{hook}")
+    if ov.hook:
+        hook = escape(tr_upper(ov.hook, ov.lang))
+        lines.append(f"Dialogue: 2,{ass_time(0)},{ass_time(ov.total)},Hook,,0,0,0,,{{\\fad(250,0)}}{hook}")
+    if ov.tag:
+        tag = escape(tr_upper(ov.tag, ov.lang))
+        lines.append(f"Dialogue: 2,{ass_time(0)},{ass_time(ov.total)},Tag,,0,0,0,,{{\\an5\\pos({W // 2},{ov.tag_y})}}{tag}")
     # Kelime kelime altyazı
     chunks = chunk_words(words)
     for ci, chunk in enumerate(chunks):
@@ -114,6 +122,6 @@ def build_ass(words: list[Word], ov: Overlay) -> str:
         cta = escape(tr_upper(ov.cta, ov.lang))
         lines.append(
             f"Dialogue: 3,{ass_time(ov.cta_start)},{ass_time(ov.total)},CTA,,0,0,0,,"
-            f"{{\\an5\\pos({W // 2},780)\\fad(200,0)\\t(0,250,\\fscx106\\fscy106)}}{cta}"
+            f"{{\\an5\\pos({W // 2},{ov.cta_y})\\fad(200,0)\\t(0,250,\\fscx106\\fscy106)}}{cta}"
         )
     return "\n".join(lines) + "\n"

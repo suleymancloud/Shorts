@@ -25,6 +25,14 @@ class History:
     def used_ids(self, channel: str) -> set[str]:
         return {i["id"] for i in self.items if i.get("channel") == channel}
 
+    def segments(self, channel: str, source_id: str) -> list[tuple[float, float]]:
+        """Bir oyun kaydından daha önce yayınlanmış (başlangıç, bitiş) aralıkları."""
+        return [
+            (float(i["start"]), float(i["end"]))
+            for i in self.items
+            if i.get("channel") == channel and i.get("source_id") == source_id and "start" in i
+        ]
+
     def recent_titles(self, channel: str, n: int = 40) -> list[str]:
         return [i["title"] for i in self.items if i.get("channel") == channel][-n:]
 

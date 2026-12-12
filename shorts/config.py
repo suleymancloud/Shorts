@@ -46,11 +46,22 @@ class Channel:
     target_seconds: int = 40
     queue_dir: str = "content/queue"
     brand_dir: str = ""
+    # Oyun klibi modu (mode: clips)
+    mode: str = "story"               # story: senaryo+seslendirme, clips: oyun kaydından klip
+    inbox_dir: str = "inbox"          # oyun kayıtlarının bekleyeceği klasör
+    games: dict[str, Any] = field(default_factory=dict)
+    clip_seconds: int = 30
+    max_clips_per_source: int = 3
     extra: dict[str, Any] = field(default_factory=dict)
 
     @property
     def queue_path(self) -> Path:
         return (ROOT / self.queue_dir).resolve()
+
+    @property
+    def inbox_path(self) -> Path:
+        p = Path(env("SHORTS_INBOX", self.inbox_dir) or self.inbox_dir)
+        return p if p.is_absolute() else (ROOT / p).resolve()
 
     @property
     def brand_path(self) -> Path:

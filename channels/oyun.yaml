@@ -1,0 +1,73 @@
+# Kanal profili: oyun klipleri (Mobile Legends, Brawl Stars, Roblox)
+# Kendi oyun kayıtlarınız inbox/<oyun>/ klasörüne konur; sistem her kayıttan en hareketli
+# bölümü seçip dikey Shorts yapar. Klasör adı yerine dosya adında oyun adı da geçebilir
+# (örn. "mlbb_mac_12.mp4").
+slug: oyun
+name: "Oyun Klipleri"
+mode: clips
+language: tr
+inbox_dir: inbox            # SHORTS_INBOX ortam değişkeniyle değiştirilebilir
+clip_seconds: 30            # klip uzunluğu (sn); kayıt kısaysa kısalır, en fazla 58
+max_clips_per_source: 3     # uzun bir kayıttan en fazla kaç farklı klip çıksın
+fg_aspect: 1.4              # yatay kayıt yanlardan bu orana kırpılır (1.78 = hiç kırpma)
+clip_music: false           # assets/music içindeki müziği oyun sesinin altına ekle
+
+cta_text: "Takip et, her gün yeni klip"
+cta_link: ""
+hashtags: ["shorts", "gaming", "oyun"]
+tags: ["oyun", "gaming", "mobil oyun", "shorts"]
+category_id: "20"           # Gaming
+brand_color: "#FFD400"
+
+games:
+  mlbb:
+    label: "Mobile Legends"
+    keywords: ["mlbb", "mobile legends", "mobilelegends", "ml"]
+    hashtags: ["mlbb", "mobilelegends"]
+    tags: ["Mobile Legends", "MLBB", "Mobile Legends Bang Bang", "MLBB Türkiye"]
+    hooks:
+      - "Bu takım savaşını izle"
+      - "Sona kadar izle"
+      - "Bu ana dikkat et"
+      - "Sen olsan ne yapardın?"
+      - "Bu hamleyi gördün mü?"
+    titles:
+      - "{label} | Bu ana dikkat et"
+      - "Bu {label} maçında neler oldu?"
+      - "{label} günün klibi"
+      - "Sen olsan ne yapardın? | {label}"
+      - "{label} takım savaşı"
+  brawl:
+    label: "Brawl Stars"
+    keywords: ["brawl", "brawl stars", "brawlstars", "bs"]
+    hashtags: ["brawlstars"]
+    tags: ["Brawl Stars", "Brawl Stars Türkiye", "Supercell"]
+    hooks:
+      - "Sona kadar izle"
+      - "Bu ana dikkat et"
+      - "Sen olsan ne yapardın?"
+      - "Bu maç böyle bitti"
+      - "Bu hamleyi gördün mü?"
+    titles:
+      - "{label} | Bu ana dikkat et"
+      - "Bu {label} maçında neler oldu?"
+      - "{label} günün klibi"
+      - "Sen olsan ne yapardın? | {label}"
+      - "{label} oyun anı"
+  roblox:
+    label: "Roblox"
+    keywords: ["roblox", "rblx"]
+    hashtags: ["roblox"]
+    tags: ["Roblox", "Roblox Türkçe", "Roblox oyunları"]
+    hooks:
+      - "Sona kadar izle"
+      - "Bu ana dikkat et"
+      - "Sen olsan ne yapardın?"
+      - "Bu anı kaçırma"
+      - "Bu hamleyi gördün mü?"
+    titles:
+      - "{label} | Bu ana dikkat et"
+      - "Bu {label} oyununda neler oldu?"
+      - "{label} günün klibi"
+      - "Sen olsan ne yapardın? | {label}"
+      - "{label} oyun anı"

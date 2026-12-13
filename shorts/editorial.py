@@ -30,7 +30,7 @@ log = logging.getLogger(__name__)
 
 MIN_LEN, MAX_LEN = 7.0, 60.0
 BUCKETS = [(7, 15), (15, 25), (25, 40), (40, 60)]
-STRONG, REVISE = 85, 70
+STRONG, REVISE = 80, 65  # Süleyman, 13.12.2026 05:05: 80+ onaya, 65-79 revize edip onaya, <65 yayınlama
 DEAD_SCORE = 0.12
 
 GAME_EVENTS = {
@@ -473,7 +473,7 @@ def score(rev: dict, signals: dict) -> dict:
             notes.append(f"ölçüm: saniyelerin %{signals['dead_ratio'] * 100:.0f}'i boş")
         out[k] = {"points": pts, "max": cap, "t": t, "reason": reason, "measured": notes}
         total += pts
-    band = "güçlü aday" if total >= STRONG else "revize et" if total >= REVISE else "reddet ya da yeniden kurgula"
+    band = "onaya sun" if total >= STRONG else "revize et, sonra onaya sun" if total >= REVISE else "yayınlama, yeni kaynak ara"
     return {"total": total, "band": band, "criteria": out}
 
 
@@ -543,6 +543,13 @@ def gates(*, licence_ok: bool, licence_reason: str, signals: dict, tl: dict, dis
 
 
 # ---------------------------------------------------------------- 6. Part 1/2 kuralı
+
+def unfinished_ok(p1: dict, remaining: float) -> bool:
+    """Kaynağın devamı hiç yoksa ve kurgu yarıda kalıyorsa yalnız 'Part 1' etiketi kullanılabilir."""
+    a1 = p1.get("analysis") or {}
+    return bool(a1.get("ends_on_tension") and not a1.get("outcome_visible") and remaining < 8
+                and (p1.get("score") or {}).get("total", 0) >= REVISE)
+
 
 def series_ok(p1: dict, p2: dict | None) -> tuple[bool, list[str]]:
     """Seri yalnızca beş koşulun hepsi sağlanırsa (Süleyman, 13.12.2026)."""

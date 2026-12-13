@@ -111,9 +111,9 @@ def test_score_needs_reasons_and_respects_measurements():
     sig = {"first2_activity": 0.1, "median_activity": 0.6, "dead_ratio": 0.5}
     sc = editorial.score(REVIEW_OK, sig)
     assert sc["criteria"]["hook"]["points"] == 12 and sc["criteria"]["pace"]["points"] == 10
-    assert sc["total"] == 12 + 22 + 10 + 14 + 9 + 5 and sc["band"] == "revize et"
+    assert sc["total"] == 12 + 22 + 10 + 14 + 9 + 5 and sc["band"] == "revize et, sonra onaya sun"
     good = editorial.score(REVIEW_OK, {"first2_activity": 0.7, "median_activity": 0.6, "dead_ratio": 0.0})
-    assert good["total"] == 92 and good["band"] == "güçlü aday"
+    assert good["total"] == 92 and good["band"] == "onaya sun"
     no_reason = {"scores": {"hook": {"points": 25}}}
     assert editorial.score(no_reason, {})["criteria"]["hook"]["points"] == 0
     over = {"scores": {"hook": {"points": 99, "t": "0-2", "reason": "x"}}}
@@ -172,7 +172,7 @@ def test_edit_first_strong_video(monkeypatch, tmp_path):
     rep = found.edit_first(ch, History(tmp_path / "h.json"), {"eligible": elig}, tmp_path / "out")
     assert rep["status"] == "onay bekliyor", rep
     e = rep["editorial"]
-    assert e["score"]["total"] >= 85 and all(g["pass"] for g in e["gates"].values())
+    assert e["score"]["total"] >= 80 and all(g["pass"] for g in e["gates"].values())
     assert 7 <= rep["duration"] <= 15  # 12 sn'lik olay 30 sn'ye uzatılmadı
     assert rep["metadata"]["title"].startswith("Brawl Stars: Bu kaçış nasıl oldu?")
     assert "Part" not in rep["metadata"]["title"] and "series_next" not in rep
@@ -248,3 +248,43 @@ def test_reevaluate_old_and_new(monkeypatch, tmp_path):
     reevaluate.save(rep, tmp_path / "out")
     md = (tmp_path / "out" / "yeniden-degerlendirme.md").read_text()
     assert "Eski kesim" in md and "Yeni kurgu" in md
+
+
+@needs_ffmpeg
+def test_mid_score_is_revised_then_presented(monkeypatch, tmp_path):
+    """65-79: başka pencere denenir, sonra onaya sunulur (Süleyman, 13.12.2026)."""
+    from test_clips import _fake_gameplay
+    ch = load_channel("channels/bulunan.yaml")
+    src = tmp_path / "src.mp4"
+    _fake_gameplay(src, secs=(5, 40, 5))
+    monkeypatch.setattr(found, "download", lambda c, dest: shutil.copy(src, dest) and dest)
+    mid = {**REVIEW_OK, "scores": {**REVIEW_OK["scores"],
+                                   "interest": {"points": 14, "t": "2-8s", "reason": "dövüş kısa"},
+                                   "payoff": {"points": 8, "t": "8-10s", "reason": "sonuç kısmen görünüyor"}}}
+    calls = []
+    monkeypatch.setattr(editorial, "ask_vision", fake_vision(review=mid, calls=calls))
+    elig = [Candidate("p", "1", "Brawl Stars gameplay", "https://x", licence="Attribution", game="brawl",
+                      download_url="https://x/f.mp4", download_allowed=True, verdict="uygun").to_dict()]
+    rep = found.edit_first(ch, History(tmp_path / "h.json"), {"eligible": elig}, tmp_path / "out")
+    total = rep["editorial"]["score"]["total"]
+    assert 65 <= total < 80, rep
+    assert rep["status"] in found.APPROVABLE and rep["publish_ready"]
+
+
+@needs_ffmpeg
+def test_part1_only_when_source_has_no_continuation(monkeypatch, tmp_path):
+    """Devamı hiç yoksa ve video yarıda kalıyorsa 'Part 1' yazılır, 'Devamı Part 2'de' yazılmaz."""
+    from test_clips import _fake_gameplay
+    ch = load_channel("channels/bulunan.yaml")
+    src = tmp_path / "src.mp4"
+    _fake_gameplay(src, secs=(5, 12, 1))
+    monkeypatch.setattr(found, "download", lambda c, dest: shutil.copy(src, dest) and dest)
+    tension = lambda a, b, p: {"ends_on_tension": True, "outcome_visible": False, "outcome": "",  # noqa: E731
+                               "payoff_end": b}
+    monkeypatch.setattr(editorial, "ask_vision", fake_vision(tension))
+    elig = [Candidate("p", "1", "Brawl Stars gameplay", "https://x", licence="Attribution", game="brawl",
+                      download_url="https://x/f.mp4", download_allowed=True, verdict="uygun").to_dict()]
+    rep = found.edit_first(ch, History(tmp_path / "h.json"), {"eligible": elig}, tmp_path / "out")
+    assert rep.get("series", {}).get("part1_only"), rep
+    assert "Part 1" in rep["metadata"]["title"]
+    assert "Devamı Part 2" not in rep["metadata"]["description"]

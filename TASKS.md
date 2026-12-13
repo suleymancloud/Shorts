@@ -33,7 +33,10 @@ Kapsam CLAUDE.md'deki kesin şartlarla sınırlıdır. Durum: [x] bitti, [~] sü
 - [x] 9:16 dikey kesim, yalnızca oyun sesi; seslendirme/altyazı/müzik yok
 - [x] Kaynak başına birden fazla aday pencere, en iyisi seçilir (13.12)
 - [x] 100 puanlık editoryal skor, zaman damgalı gerekçe, ölçülen sinyallerle sınır; lisans/teknik/metadata kapıları (13.12)
-- [x] Seçici üretim: 85 altı onaya sunulmaz, sayı için zayıf video yok (13.12)
+- [x] Eşikler (13.12 güncel): 80+ onaya, 65-79 revize edip onaya, 65 altı yayınlanmaz; kapılar ayrı
+- [x] Part 1: gerçek Part 2 hazırsa ya da kaynağın devamı hiç yoksa (o zaman "Devamı" yazılmaz)
+- [ ] İlk gerçek yayın: Süleyman'ın onayıyla YouTube Shorts; Instagram Reels bağlantısı Süleyman'ın adımı
+- [ ] Günde en az bir video (zamanlama ana sohbetten kurulacak)
 - [x] İlk dört videonun yeniden değerlendirmesi: `python -m shorts reevaluate` (13.12)
 - [ ] Kontrollü zoom (HUD'u kesmeden), hız ayarı
 - [ ] Kaynak videoda filigran/kanal logosu varsa kırpma ya da beklet

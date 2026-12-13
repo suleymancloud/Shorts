@@ -187,7 +187,7 @@ def _segments_note(segments) -> str:
 
 def build_metadata(c: Candidate, channel: Channel, start: int, end: int,
                    check: dict | None = None, part: int | None = None, *, titles: dict | None = None,
-                   desc: str | None = None, segments: list | None = None) -> Metadata:
+                   desc: str | None = None, segments: list | None = None, has_next: bool = True) -> Metadata:
     g = (channel.games or {}).get(c.game) or {}
     label = g.get("label", c.game)
     src_title = re.sub(r"\s+", " ", re.sub(r"[_]+", " ", c.title)).strip()
@@ -217,7 +217,7 @@ def build_metadata(c: Candidate, channel: Channel, start: int, end: int,
         "Seslendirme, altyazı ve müzik eklenmedi.",
     ]
     first = desc or hooks.hook_line(check, src_title) or f"{label} oyun anı."
-    if part == 1:
+    if part == 1 and has_next:
         first += " Devamı Part 2'de."
     elif part == 2:
         first = f"Part 1'in devamı. {first}"
@@ -262,16 +262,25 @@ def _licence(c: Candidate, channel: Channel) -> tuple[bool, str]:
     return True, str(g.get("publisher_policy", ""))
 
 
-def _status(res: dict) -> str:
+APPROVABLE = ("onay bekliyor", "revize edildi, onay bekliyor", "revizyon denenemedi, onay bekliyor")
+HELD = "kaliteli ama yayın izni belirsiz"
+
+
+def _status(res: dict, revised: bool = False) -> str:
+    """80+ onaya; 65-79 başka pencere denendikten sonra onaya; 65 altı yayınlanmaz.
+    Lisans, teknik ve meta kapıları puandan ayrı ve zorunludur."""
+    total = res["score"]["total"]
     gates_ok = all(v["pass"] for k, v in res["gates"].items() if k != "licence")
-    if res["score"]["total"] >= editorial.STRONG and gates_ok:
-        return "onay bekliyor" if res["gates"]["licence"]["pass"] else "kaliteli ama yayın izni beklemede"
-    if res["score"]["total"] >= editorial.REVISE:
-        return "revize gerekli"
-    return "reddedildi"
+    if total < editorial.REVISE or not gates_ok:
+        return "reddedildi"
+    if not res["gates"]["licence"]["pass"]:
+        return HELD
+    if total >= editorial.STRONG:
+        return "onay bekliyor"
+    return "revize edildi, onay bekliyor" if revised else "revizyon denenemedi, onay bekliyor"
 
 
-def produce(c: Candidate, channel: Channel, src_path: Path, work: Path, *, max_windows: int = 2) -> dict:
+def produce(c: Candidate, channel: Channel, src_path: Path, work: Path, *, max_windows: int = 3) -> dict:
     """Bir kaynaktan aday pencereleri dener, en iyi kurguyu (gerekirse Part 2 ile) döndürür."""
     g = (channel.games or {}).get(c.game) or {}
     label = g.get("label", c.game)
@@ -294,7 +303,8 @@ def produce(c: Candidate, channel: Channel, src_path: Path, work: Path, *, max_w
             break
     if best is None:
         return {"best": None, "attempts": attempts, "src": src}
-    best["status"] = _status(best)
+    # 65-79: en az bir başka pencere denendiyse revize edilmiş sayılır
+    best["status"] = _status(best, revised=len(attempts) > 1)
     # Part 1/2 yalnızca beş koşulun hepsi sağlanırsa
     a1, plan = best["analysis"], best["plan_obj"]
     p2 = None
@@ -311,20 +321,23 @@ def produce(c: Candidate, channel: Channel, src_path: Path, work: Path, *, max_w
         except (editorial.EditorialError, ffmpeg.FFmpegError) as exc:
             attempts.append({"window": [a, b], "part2": True, "reason": str(exc)[:300]})
     ok, why = editorial.series_ok(best, p2)
-    best["series"] = {"used": ok, "why_not": why}
-    return {"best": best, "part2": p2 if ok else None, "attempts": attempts, "src": src}
+    solo = not ok and editorial.unfinished_ok(best, src.duration - plan.payoff_end)
+    best["series"] = {"used": ok, "part1_only": solo, "why_not": why}
+    return {"best": best, "part2": p2 if ok else None, "part1_only": solo, "attempts": attempts, "src": src}
 
 
-def _report(c: Candidate, channel: Channel, res: dict, target: Path, part: int | None, tried: list) -> dict:
+def _report(c: Candidate, channel: Channel, res: dict, target: Path, part: int | None, tried: list,
+            has_next: bool = True) -> dict:
     g = (channel.games or {}).get(c.game) or {}
     plan = res["plan_obj"]
     target.mkdir(parents=True, exist_ok=True)
     shutil.move(res["video"], target / "video.mp4")
     meta = build_metadata(c, channel, int(plan.segments[0][0]), int(round(plan.segments[-1][1])), res["analysis"],
-                          part=part, titles=res["titles"], desc=res["desc"], segments=plan.segments)
+                          part=part, titles=res["titles"], desc=res["desc"], segments=plan.segments,
+                          has_next=has_next)
     rep = {
         "status": res["status"],
-        "publish_ready": res["status"] == "onay bekliyor",
+        "publish_ready": res["status"] in APPROVABLE,
         "publisher_policy": g.get("publisher_policy", "bilinmiyor"),
         "mode": "found",
         "game": c.game,
@@ -371,14 +384,15 @@ def edit_first(channel: Channel, history: History, discovery: dict, out_dir: Pat
                 tried.append({"key": c.key, "reason": "; ".join(a["reason"] for a in out["attempts"] if "reason" in a)
                               or "uygun an yok", "attempts": out["attempts"]})
                 continue
-            if best["status"] in ("revize gerekli", "reddedildi"):
+            if best["status"] not in (*APPROVABLE, HELD):
                 tried.append({"key": c.key, "reason": f"{best['status']}: {best['score']['total']}/100",
                               "attempts": out["attempts"]})
                 continue
             stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
             target = out_dir / f"{stamp}-found-{c.game}-{c.provider}"
             series = out.get("part2") is not None
-            rep = _report(c, channel, best, target, 1 if series else None, tried)
+            solo = bool(out.get("part1_only"))
+            rep = _report(c, channel, best, target, 1 if (series or solo) else None, tried, has_next=series)
             if series:
                 rep2 = _report(c, channel, out["part2"], out_dir / f"{target.name}-part2", 2, [])
                 rep["series_next"] = rep2
@@ -408,7 +422,7 @@ def edit_many(channel: Channel, history: History, discovery: dict, out_dir: Path
         for t in rep.get("tried_before", []) + rep.get("tried", []):
             skip_keys.add(t["key"])
             tried.append(t)
-        if rep.get("status") not in ("onay bekliyor", "kaliteli ama yayın izni beklemede"):
+        if rep.get("status") not in (*APPROVABLE, HELD):
             break
         nxt = rep.pop("series_next", None)
         ready.append(rep)

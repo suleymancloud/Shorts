@@ -53,7 +53,7 @@ Kanal profili: `channels/oyun-rehber.yaml`. Oyunlar sırayla döner (Brawl Stars
 
 ## Kalite kuralları (13.12.2026)
 Yükleme kalite yükselene kadar kapalı. Her video: gerçek hook ile açılış, değişken süre (7-60 sn), boş anlar
-kesilmiş, 100 puanlık editoryal skor (85+ onaya sunulur), üç başlık (SEO, merak, topluluk), Part 1/2 yalnızca
+kesilmiş, 100 puanlık editoryal skor (80+ onaya, 65-79 revize edilip onaya), üç başlık (SEO, merak, topluluk), Part 1/2 yalnızca
 beş koşul sağlanırsa. Ayrıntı: `CLAUDE.md`, kod: `shorts/editorial.py`.
 
 ## İçerik kuralları

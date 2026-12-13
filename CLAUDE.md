@@ -37,7 +37,8 @@ Başarı ölçütü: sistemin kendi bulduğu uygun internet videosundan otomatik
 - Kullanıcı onayı olmadan yayın yapılmaz. Zamanlanmış işler yalnızca bulur, düzenler, onaya sunar.
 
 ## Kalite ve izleyici tutma (Süleyman, 13.12.2026, değiştirme)
-- Şimdilik hiçbir video YouTube'a ya da Instagram'a yüklenmez; gizli test yüklemesi de yok. Önce kalite.
+- Süleyman'ın açık onayı olmadan hiçbir video YouTube'a ya da Instagram'a yüklenmez; gizli test yüklemesi de yok.
+  Onaydan sonra YouTube Shorts ve Instagram Reels'te paylaşılır (13.12.2026: kontrollü yayına başla).
 - İlk 2 saniye kaydırmayı durdurmalı: beklenmedik olay, son saniye kurtarış, zor çatışma, şaşırtıcı hamle,
   komik hata, gerçek tehlike, çoklu kill, refleks ya da merak anı. Yürüme, bekleme, menü ve sıradan
   görüntüyle açılmaz. Başlangıç zayıfsa kaynaktaki gerçek güçlü an bulunur ve kurgu ona göre kurulur.
@@ -49,17 +50,20 @@ Başarı ölçütü: sistemin kendi bulduğu uygun internet videosundan otomatik
   kaydedilir. Ücretli yapay zekâ yok.
 - Kurgu: bekleme ve tekrarlar kesilir, kritik hamle ve sonucu kalır, HUD ve oyun alanı korunur, ses dengelenir.
   Seslendirme, Türkçe anlatım ve altyazı yok; uygun oyun sesi kalabilir. Gereksiz efekt yok.
-- Part 1/2 yalnızca beşi birden sağlanırsa: gerçek merak hikâyesi var, devam görüntüsü var, Part 2 kurgulanmış
-  ve hazır, Part 1 gerçek gerilimle bitiyor, Part 2 beklenen devamı gösteriyor. Sahte seri yok; ikisi birlikte
-  sunulur; Part 1 tek başına da izlenmeye değer olmalı; sonuç yanıltıcı biçimde saklanmaz.
+- "Part 1" etiketi iki durumda kullanılır (13.12.2026): (a) gerçek Part 2 hazırsa (beş koşul: merak hikâyesi,
+  devam görüntüsü, Part 2 kurgulanmış ve hazır, Part 1 gerilimle bitiyor, Part 2 beklenen devamı gösteriyor;
+  ikisi birlikte sunulur ve açıklamada "Devamı Part 2'de" yazar), ya da (b) kaynağın devamı hiç yoksa ve video
+  yarıda kalıyorsa; bu durumda "Devamı Part 2'de" yazılmaz. Başka durumda Part etiketi yok.
 - Her videoya üç başlık: A) SEO, B) merak, C) topluluk. Yalnızca görüntüde doğrulanan olaya dayanır
   ("1v5" gibi iddialar kanıt yoksa düşer). Açıklama oyun, karakter ve olay sözcükleri içerir; etiket doldurma yok.
 - 100 puanlık editoryal skor: hook 25, ilgi 25, tempo ve temizlik 20, kritik an ve sonuç 15, görüntü/ses 10,
-  başlık uyumu 5. 85+ güçlü aday, 70-84 revize, 0-69 reddet ya da yeniden kurgula. Viral tahmini değildir;
+  başlık uyumu 5. 80-100 doğrudan onaya, 65-79 mümkünse başka pencereyle revize edilip onaya, 65 altı yayınlanmaz
+  ve yeni kaynak aranır (13.12.2026'da 85 zorunluluğu kaldırıldı). Viral tahmini değildir;
   her puanın zaman damgalı gerekçesi olur; gerekçesiz puan sayılmaz. Lisans, teknik kalite ve yanıltmayan
   metadata ayrı geçti/kaldı kapılarıdır. Son karar Süleyman'ın onayıdır.
-- Seçici üretim: günlük sayı hedefi yok. Uygun video yoksa yeni kaynak aranır; aynı klip küçük efekt
-  değişiklikleriyle tekrar yayımlanmaz.
+- Yayın hedefi: ilk aşamada günde en az bir video; ilk 10-15 yayın deneme dönemi. Eşiği geçmeyen video sayı
+  için üretilmez; uygun video yoksa yeni kaynak aranır; aynı klip küçük efekt değişiklikleriyle tekrar yayımlanmaz.
+  Kullanım hakkı belirsiz video onay panelinde açıkça "yayına uygun değil" diye gösterilir.
 - Yayın sonrası öğrenme: 24 sa, 72 sa ve 7 gün sonra erken bırakma, ortalama izlenme süresi, izlenme yüzdesi,
   tekrar izleme, paylaşım, abone kazanımı (`shorts/performance.py`). API'nin vermediği ölçüm uydurulmaz;
   bir seferde az değişken değiştirilir.

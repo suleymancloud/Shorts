@@ -73,3 +73,26 @@ def upload(video: Path, meta: Metadata) -> str:
     vid = response["id"]
     log.info("Yüklendi: https://youtube.com/shorts/%s (%s)", vid, privacy)
     return vid
+
+
+def check_connection() -> dict:
+    """Yükleme yapmadan bağlantıyı dener: yenileme anahtarıyla erişim anahtarı alır ve verilen
+    izinleri döndürür. Hiçbir anahtar değeri yazdırılmaz."""
+    from google.auth.transport.requests import Request
+    from google.oauth2.credentials import Credentials
+
+    missing = [k for k in REQUIRED if not env(k)]
+    if missing:
+        return {"ok": False, "reason": "Eksik gizli anahtar(lar): " + ", ".join(missing)}
+    creds = Credentials(None, refresh_token=env("YT_REFRESH_TOKEN"), token_uri=TOKEN_URI,
+                        client_id=env("YT_CLIENT_ID"), client_secret=env("YT_CLIENT_SECRET"))
+    try:
+        creds.refresh(Request())
+    except Exception as exc:  # noqa: BLE001
+        msg = str(exc)
+        for k in REQUIRED:  # güvenlik: hata metninde değer geçerse sil
+            if env(k):
+                msg = msg.replace(env(k), "***")
+        return {"ok": False, "reason": msg[:300]}
+    granted = sorted(getattr(creds, "granted_scopes", None) or [])
+    return {"ok": True, "upload_scope": SCOPES[0] in granted if granted else None, "scopes": granted}

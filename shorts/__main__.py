@@ -140,6 +140,16 @@ def cmd_discover(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_yt_check(_a) -> int:
+    from .upload import check_connection
+    res = check_connection()
+    print("YouTube bağlantısı:", "TAMAM" if res["ok"] else "HATA")
+    for k, v in res.items():
+        if k != "ok":
+            print(f"  {k}: {v}")
+    return 0 if res["ok"] else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     _load_dotenv()
     p = argparse.ArgumentParser(prog="shorts")
@@ -168,6 +178,8 @@ def main(argv: list[str] | None = None) -> int:
     d.add_argument("--out", default=str(ROOT / "output"))
     d.add_argument("--count", type=int, default=3, help="En fazla kaç video düzenlensin")
     d.set_defaults(fn=cmd_discover)
+    y = sub.add_parser("yt-check", help="YouTube anahtarlarını yükleme yapmadan dene")
+    y.set_defaults(fn=cmd_yt_check)
     a = p.parse_args(argv)
     logging.basicConfig(
         level=logging.DEBUG if a.verbose else logging.INFO,

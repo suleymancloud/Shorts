@@ -4,6 +4,12 @@ on:
   push:
     branches-ignore: [main, samples]
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "tarama: video bul ve düzenle; youtube-kontrol: yalnızca YouTube anahtarlarını dene"
+        default: tarama
+        type: choice
+        options: [tarama, youtube-kontrol]
 
 concurrency:
   group: sample-${{ github.event_name }}-${{ github.ref }}
@@ -31,11 +37,20 @@ jobs:
         run: pip install -r requirements-dev.txt
 
       - name: Testler
+        if: inputs.mode != 'youtube-kontrol'
         run: python -m pytest -q
+
+      - name: YouTube anahtarlarını dene (yükleme yok)
+        if: inputs.mode == 'youtube-kontrol'
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m shorts yt-check
 
       # Kaynak taraması ve edit, ücretsiz Gemini kotasını harcar: her push'ta değil, elle başlatınca çalışır.
       - name: İnternetten yeniden kullanım hakkı uygun oyun videosu bul ve ilkini düzenle (yüklemesiz)
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' && inputs.mode != 'youtube-kontrol'
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           VIMEO_TOKEN: ${{ secrets.VIMEO_TOKEN }}
@@ -43,14 +58,14 @@ jobs:
         run: python -m shorts discover --channel channels/bulunan.yaml --edit --count 5 --report output/discovery.json
 
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' && inputs.mode != 'youtube-kontrol'
         with:
           name: ornek-videolar
           path: output/
           retention-days: 14
 
       - name: Örnekleri 'samples' dalına koy
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' && inputs.mode != 'youtube-kontrol'
         run: |
           mkdir -p /tmp/samples
           cp output/discovery.json output/hazir.md /tmp/samples/ 2>/dev/null || true

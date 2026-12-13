@@ -162,7 +162,7 @@ def cmd_engine(a: argparse.Namespace) -> int:
     pool.save()
     provs = [x.strip() for x in (a.providers or "").split(",") if x.strip()]
     eng = Engine(channel, History(), pool, Path(a.out), target=a.target, per_source=a.per_source,
-                 budget_s=a.budget_min * 60)
+                 budget_s=a.budget_min * 60, per_query=a.per_query, resolve_limit=a.resolve_limit)
     rep = eng.run(providers=provs, scan=not a.no_scan)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -282,6 +282,8 @@ def main(argv: list[str] | None = None) -> int:
     en.add_argument("--target", type=int, default=8, help="Onaya sunulacak Shorts hedefi")
     en.add_argument("--per-source", type=int, default=12, help="Bir kaynaktan en fazla kaç onaylık Shorts")
     en.add_argument("--budget-min", type=float, default=40, help="Toplam süre sınırı (dakika)")
+    en.add_argument("--per-query", type=int, default=30, help="Sağlayıcı başına sorgu sonucu")
+    en.add_argument("--resolve-limit", type=int, default=12, help="Sağlayıcı başına ayrıntısına bakılacak aday")
     en.add_argument("--out", default=str(ROOT / "output"))
     en.set_defaults(fn=cmd_engine)
     pb = sub.add_parser("publish", help="Onaylanmış bildirime göre tek videoyu yükle")

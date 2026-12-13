@@ -80,8 +80,10 @@ def _revise_window(a: float, b: float, duration: float) -> tuple[float, float]:
 
 class Engine:
     def __init__(self, channel: Channel, history: History, pool: Pool, out_dir: Path, *, target: int = 8,
-                 per_source: int = 12, budget_s: float = 40 * 60, max_windows_per_source: int = 16):
+                 per_source: int = 12, budget_s: float = 40 * 60, max_windows_per_source: int = 16,
+                 per_query: int = 30, resolve_limit: int = 12):
         self.channel, self.history, self.pool, self.out = channel, history, pool, Path(out_dir)
+        self.per_query, self.resolve_limit = per_query, resolve_limit
         self.target, self.per_source, self.budget = target, per_source, budget_s
         self.max_windows = max_windows_per_source
         self.clock = Clock()
@@ -242,7 +244,8 @@ class Engine:
                 break
             t = time.monotonic()
             try:
-                rep = found.discover(self.channel, self.history, providers=[prov])
+                rep = found.discover(self.channel, self.history, providers=[prov], per_query=self.per_query,
+                                     resolve_limit=self.resolve_limit)
             except Exception as exc:  # bir sağlayıcı çökerse diğerleri sürsün
                 self.scan_log.append({"provider": prov, "error": str(exc)[:200]})
                 continue

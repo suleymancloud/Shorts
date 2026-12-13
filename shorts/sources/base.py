@@ -67,6 +67,15 @@ class ProviderReport:
         return d
 
 
+def retry_after(value: str | None, attempt: int, cap: float = 60.0) -> float:
+    """429 sonrası bekleme: sitenin Retry-After değeri (saniye), yoksa artan bekleme; en fazla `cap`."""
+    try:
+        secs = float(value) if value is not None else 15.0 * (attempt + 1)
+    except ValueError:
+        secs = 15.0 * (attempt + 1)
+    return max(1.0, min(cap, secs))
+
+
 def get_json(url: str, *, params: Any = None, headers: dict | None = None, timeout: int = 30,
              retries: int = 2) -> Any:
     """GET + JSON. Platform korumalarını aşmaya çalışmaz: 401/403/429 olduğu gibi raporlanır."""
@@ -82,6 +91,11 @@ def get_json(url: str, *, params: Any = None, headers: dict | None = None, timeo
         if r.status_code in (401, 403):
             raise ProviderError(f"HTTP {r.status_code}: erişim reddedildi ({r.text[:160]!r})", "blocked")
         if r.status_code == 429:
+            # Sitenin istediği kadar bekleyip (en fazla 60 sn) yeniden sorar; sınır aşılmaz, korumalar atlatılmaz.
+            if attempt < retries:
+                time.sleep(retry_after(r.headers.get("Retry-After"), attempt))
+                last = ProviderError("HTTP 429")
+                continue
             raise ProviderError("HTTP 429: istek sınırı; bu turda bekletildi", "blocked")
         if r.status_code == 404:
             raise ProviderError(f"HTTP 404: {r.url}", "not_found")

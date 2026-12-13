@@ -25,7 +25,7 @@ from .config import ROOT, Channel, env
 from .metadata import Metadata
 from .render import FPS
 from .sources import Candidate, ProviderError, ProviderReport, all_providers
-from .sources.base import UA
+from .sources.base import UA, retry_after
 from .sources.rights import HOLD, OK, REJECT, classify_licence, decide
 from .state import History
 
@@ -141,21 +141,31 @@ def summarize(reports: list[ProviderReport]) -> dict:
     }
 
 
-def download(c: Candidate, dest: Path) -> Path:
-    with requests.get(c.download_url, stream=True, timeout=60, headers={"User-Agent": UA}) as r:
-        if r.status_code in (401, 403, 429):
-            raise ProviderError(f"indirme reddedildi: HTTP {r.status_code}", "blocked")
-        r.raise_for_status()
-        ctype = r.headers.get("Content-Type", "")
-        if ctype.startswith(("text/", "application/json")):
-            raise ProviderError(f"dosya yerine {ctype} geldi")
-        total = 0
-        with open(dest, "wb") as f:
-            for chunk in r.iter_content(1 << 20):
-                total += len(chunk)
-                if total > MAX_BYTES:
-                    raise ProviderError("dosya sınırı aşıldı")
-                f.write(chunk)
+def download(c: Candidate, dest: Path, *, retries: int = 2) -> Path:
+    for attempt in range(retries + 1):
+        with requests.get(c.download_url, stream=True, timeout=60, headers={"User-Agent": UA}) as r:
+            if r.status_code == 429 and attempt < retries:
+                # Wikimedia gibi siteler yoğunlukta 429 verir: istenen süre kadar bekle, sonra bir kez daha dene
+                time.sleep(retry_after(r.headers.get("Retry-After"), attempt))
+                continue
+            return _save(r, dest)
+    raise ProviderError("indirme reddedildi: HTTP 429", "blocked")
+
+
+def _save(r: requests.Response, dest: Path) -> Path:
+    if r.status_code in (401, 403, 429):
+        raise ProviderError(f"indirme reddedildi: HTTP {r.status_code}", "blocked")
+    r.raise_for_status()
+    ctype = r.headers.get("Content-Type", "")
+    if ctype.startswith(("text/", "application/json")):
+        raise ProviderError(f"dosya yerine {ctype} geldi")
+    total = 0
+    with open(dest, "wb") as f:
+        for chunk in r.iter_content(1 << 20):
+            total += len(chunk)
+            if total > MAX_BYTES:
+                raise ProviderError("dosya sınırı aşıldı")
+            f.write(chunk)
     return dest
 
 

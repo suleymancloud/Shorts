@@ -91,15 +91,23 @@ def measure(published: list[dict], store: dict, now: datetime, stats: dict[str, 
 
 
 def report_md(store: dict) -> str:
+    """Oyun klipleri ve procedural videolar ayrı bölümlerde raporlanır (vars.category)."""
     lines = ["# Yayın ölçümleri", "", "Yalnızca API'nin verdiği değerler; verilmeyenler boş bırakıldı.", ""]
+    groups: dict[str, list] = {}
     for vid, rec in store.items():
-        lines.append(f"## {rec.get('title')} (https://youtube.com/shorts/{vid})")
-        for cp, c in rec["checkpoints"].items():
-            m = c["metrics"]
-            lines.append(f"- {cp} ({c['hours_after']} sa): izlenme {m['views']['value']}, beğeni {m['likes']['value']}, "
-                         f"yorum {m['comments']['value']}; izlenme süresi ve abone değişimi: "
-                         f"{m['average_view_duration']['reason'] or m['average_view_duration']['value']}")
-        if not rec["checkpoints"]:
-            lines.append("- Henüz ölçüm zamanı gelmedi.")
-        lines.append("")
+        cat = ((rec.get("vars") or {}).get("category") or "oyun")
+        groups.setdefault(cat, []).append((vid, rec))
+    titles = {"oyun": "Oyun klipleri", "procedural": "Procedural / Satisfying"}
+    for cat in sorted(groups, key=lambda c: (c != "oyun", c)):
+        lines += [f"# {titles.get(cat, cat)}", ""]
+        for vid, rec in groups[cat]:
+            lines.append(f"## {rec.get('title')} (https://youtube.com/shorts/{vid})")
+            for cp, c in rec["checkpoints"].items():
+                m = c["metrics"]
+                lines.append(f"- {cp} ({c['hours_after']} sa): izlenme {m['views']['value']}, beğeni {m['likes']['value']}, "
+                             f"yorum {m['comments']['value']}; izlenme süresi ve abone değişimi: "
+                             f"{m['average_view_duration']['reason'] or m['average_view_duration']['value']}")
+            if not rec["checkpoints"]:
+                lines.append("- Henüz ölçüm zamanı gelmedi.")
+            lines.append("")
     return "\n".join(lines)

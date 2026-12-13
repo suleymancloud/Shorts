@@ -223,6 +223,23 @@ def cmd_measure(a) -> int:
     return 0
 
 
+def cmd_procedural(a) -> int:
+    import json as _json
+    from .procedural import produce
+    out = Path(a.out)
+    if a.hd:
+        rep = produce.hd(a.hd, out)
+        print(_json.dumps({k: rep[k] for k in ("id", "resolution", "sha256", "qc_pass")}, ensure_ascii=False))
+        return 0 if rep["qc_pass"] else 1
+    formats = a.formats.split(",") if a.formats else None
+    reps = produce.batch(a.count, out, formats=formats, seed=a.seed)
+    (out / "onay-listesi.md").write_text(produce.approval_md(reps), encoding="utf-8")
+    (out / "onay-listesi.json").write_text(_json.dumps(reps, ensure_ascii=False, indent=2), encoding="utf-8")
+    ok = [r for r in reps if r["qc_pass"]]
+    print(f"{len(ok)} video kalite kontrolünden geçti, {len(reps) - len(ok)} atıldı")
+    return 0 if ok else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     _load_dotenv()
     p = argparse.ArgumentParser(prog="shorts")
@@ -276,6 +293,13 @@ def main(argv: list[str] | None = None) -> int:
     ms.add_argument("--published", default="approved/published.json")
     ms.add_argument("--store", default="output/olcum/olcumler.json")
     ms.set_defaults(fn=cmd_measure)
+    pr = sub.add_parser("procedural", help="Özgün fizik simülasyonu videoları (Procedural / Satisfying)")
+    pr.add_argument("--count", type=int, default=4)
+    pr.add_argument("--formats", default="", help="multiply,race,fit,escape (boş = hepsi sırayla)")
+    pr.add_argument("--seed", type=int, default=None)
+    pr.add_argument("--hd", default="", help="Kayıttaki bir videoyu 1080x1920 yeniden üret")
+    pr.add_argument("--out", default="out/procedural")
+    pr.set_defaults(fn=cmd_procedural)
     y = sub.add_parser("yt-check", help="YouTube anahtarlarını yükleme yapmadan dene")
     y.set_defaults(fn=cmd_yt_check)
     a = p.parse_args(argv)

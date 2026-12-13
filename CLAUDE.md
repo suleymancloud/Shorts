@@ -91,6 +91,19 @@ Başarı ölçütü: sistemin kendi bulduğu uygun internet videosundan otomatik
 - Onay bekleyen kliplerin aralıkları `approved/bekleyen.json` içinde; yayınlananlar `approved/*.json`.
 - Actions dakikası harcamamak için depo değişkeni `SHORTS_RUNNER=self-hosted` ile kendi sunucusunda koşar.
 
+## Procedural / Satisfying motoru (Süleyman, 13.12.2026 19:27 UTC, değiştirme)
+
+- Ayrı modül: `shorts/procedural/` (Pymunk + Pillow/NumPy + FFmpeg, yalnız CPU). Oyun klipleri modülüne dokunmaz.
+- Referans video yalnız tarz için incelendi; yeniden yayımlanmaz, birebir kopyalanmaz. Her video kendi kodumuzla, gerçek fizik simülasyonuyla üretilir; sonuç önceden belirlenmez.
+- Dört format: multiply (Ball Multiplication), race (Marble Race), fit (Perfect Fit), escape (Impossible Escape). Her formatın kural/arena/parkur çeşitleri `produce.VARIANTS` içinde; onlarca anlamlı çeşit hedeflenir.
+- Görünüm: 1080x1920 (önizleme 540x960), 30 fps, siyah zemin, neon, basit sayaç. Seslendirme/altyazı yok; yalnız kısa İngilizce soru ve videoda gerçekten cevaplanan sonuç. Ses efektleri kodla üretilir, müzik yok.
+- Her videonun sonunda "Follow for more" (Süleyman: "Her videonun sonuna").
+- Kalite kontrolü: ilk 2 sn kanca, hareket, akıcılık, fizik hatası, kadrajdan çıkan top, sayaç = yeniden sayım, ilerleme, cevap, temiz son kare, süre 15-45 sn, benzerlik, seed ile tekrar (aynı seed aynı simülasyon hash'i). Geçemeyen onaya gitmez.
+- Kayıt: `data/procedural/registry.json` (seed, spec, sim_hash, sha256, imza). Yakın kopya (imza mesafesi < 0.12) onaya gitmez.
+- Önizleme düşük çözünürlükte; yalnız seçilen video `python -m shorts procedural --hd <id>` ile 1080x1920 yeniden üretilir ve simülasyon hash'i önizlemeyle aynı olmalı.
+- Yayın her video için Süleyman'ın açık onayıyla; ölçümler `vars.category = "procedural"` ile oyun kliplerinden ayrı raporlanır.
+- YouTube'un tekrarlayan/seri üretim içerik kuralı: aynı şablonu art arda basma, çeşit ve sonuç gerçekten farklı olsun, başlık videodaki olayı anlatsın.
+
 ## Geliştirme kuralları
 - Çalışma dalı `claude/otonom-shorts-pipeline`; `main`'e doğrudan itme ve birleştirme yok.
 - Anahtarlar yalnızca GitHub Secrets'ta; depoya gizli bilgi yazılmaz.

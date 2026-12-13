@@ -1,0 +1,171 @@
+[
+  {
+    "id": "multiply-569204",
+    "format": "multiply",
+    "variant": "multiply:arena=triangle,rule=wall_split,gravity=600",
+    "seed": 569204,
+    "spec": {
+      "format": "multiply",
+      "arena": "triangle",
+      "rule": "wall_split",
+      "gravity": 600,
+      "target": 300,
+      "limit": 28,
+      "split_parts": 4,
+      "cooldown": 1.4
+    },
+    "sim_hash": "79bfa57e8fe66a3f39f88fa2fbeeb969e61f7e82c1eb8a80797b69cd8eefa432",
+    "sha256": "51efb854cfcefe3087b5a875775e3a436eeefbc237befb7bc7191afa84d28df5",
+    "signature": [
+      "00001ff81ff800000000018003c006700cb8189c3ffc1ffc0000018001800000",
+      "00001ff81ff800000000018003c006e00e301f183ffc00000000018001800000",
+      "00001ff81ff800000000018003c007e00f701fd83ffc00000000018001800000",
+      "00001ff81ff800000000018003c007e00ff01ff83ffc01000000018001800000",
+      "00000ff01ff800000000018003c007e00ff01ff83ffc02000000018001800000",
+      "000000100ff000000000018003c007e00ff01ff83ffc00000000018001800000",
+      "00000000001000000000018003c007e00ff01ff83ffc00000000018000000000",
+      "000000001ff800000000018003c007e00ff01ff83ffc00000000018000000000"
+    ],
+    "titles": {
+      "question": "Can 1 Ball Become 300?",
+      "hook": "This Gets Out of Control",
+      "plain": "1 Ball, One Rule, 300 Balls?"
+    },
+    "result": {
+      "reached": true,
+      "count": 300,
+      "time": 16.0
+    },
+    "at": "2026-12-13T19:41:57+00:00",
+    "status": "onay bekliyor"
+  },
+  {
+    "id": "fit-163173",
+    "format": "fit",
+    "variant": "fit:container=steps,dropper=alternate",
+    "seed": 163173,
+    "spec": {
+      "format": "fit",
+      "container": "steps",
+      "dropper": "alternate",
+      "pieces": [
+        "circle",
+        "pentagon"
+      ],
+      "capacity": 40,
+      "interval": 0.46
+    },
+    "sim_hash": "e3b71085837a3bd96a70e345c33e0c2219f3c6988880b9a850402026957bbcd6",
+    "sha256": "3ce6687317082bd9f289ba2a914c7e66925caf47e745d6dff18ea633cdef24f2",
+    "signature": [
+      "00000ff01ff000000030000004000e0018181c381e7807e007e003c003c00000",
+      "00000ff00ff00000040000000020003018181e781e7807e007e003c003c00000",
+      "00000ff00ff00000003000000c00000018381f781ff807e007e003c003c00000",
+      "00000ff00ff0000004000020002000001e181e781ff807e003c003c003c00000",
+      "00000ff00ff0002000300400000000001c781ef81ff807e003c003c003c00000",
+      "00000ff00ff0000004000030000000001c581ff80ff807e003c003c003c00000",
+      "00000ff00ff0002000000c00000000001f781ff80ff007e003c003c003c00000",
+      "00000ff00ff0040000200030000004001ff81ff80ff007e003c003c003c00000",
+      "00000ff00ff0000000000000000000001ff81ff80ff007e003c003c003c00000",
+      "00000ff01ff80ff000000000000000001ff81ff80ff007e003c003c003c00000"
+    ],
+    "titles": {
+      "question": "Will All 37 Shapes Fit?",
+      "hook": "Perfect Fit or Overflow?",
+      "plain": "37 Shapes, One Container"
+    },
+    "result": {
+      "inside": 37,
+      "total": 37,
+      "all": true,
+      "missed": 0
+    },
+    "at": "2026-12-13T19:42:59+00:00",
+    "status": "onay bekliyor"
+  },
+  {
+    "id": "escape-518043",
+    "format": "escape",
+    "variant": "escape:rule=shatter,shape=hexagon,gravity=500",
+    "seed": 518043,
+    "spec": {
+      "format": "escape",
+      "rule": "shatter",
+      "shape": "hexagon",
+      "gravity": 500,
+      "rings": 5,
+      "balls": 1,
+      "limit": 36,
+      "collide": true
+    },
+    "sim_hash": "be7c9c0517ee42950e0fde83ea3b49c29ed7d1dfbe8251bee9c2e3c576d181c8",
+    "sha256": "b99f9ab7620057dd1d87b9b4bddc554781d71c785692653556810fe9917e126e",
+    "signature": [
+      "00000ff01ff0000002000ff83ffc6efc3e7c3ff81ff807e0000003c001800000",
+      "00000ff01ff0000000000ff01ff83ffe1e7e1ffc1ff80ff0000003c001800000",
+      "00000ff01ff0000001800fe03ff03ffc3f7c3ffc3ffc07e0000003c001800000",
+      "00000ff01ff0000000000ff01ff83ffc7ffe3ffc1ff803f0000003c001800000",
+      "00000ff01ff0000000000ff03ffc3ffc3e7c3ffc1ff807e0000003c001800000",
+      "00000ff01ff0000002000ff83ffc7ffc3e7c3ffc1ff80700000003c001800000",
+      "00000ff01ff00000000003f01ff83e7e7c3e3ffc1ff80ff0000003c001800000",
+      "00000ff01ff0000001000ff03ffc3e7c3c3c3ef83ff007e0000003c001800000",
+      "00000ff01ff0000000000ff01ff83c7c3c3e3ffc1ff80ff0000003c001800000",
+      "00000ff01ff0000000400ff03ff83c783c3c3f7c1ffc07e0000003c001800000",
+      "00001ff01ff8000002000ff83ffc7c1c3c1c3c3c07f803e0000003c001800000",
+      "00001ff01ff8000000001fe01ffc3c3e791e3c3c1ff80ff0000003c001800000"
+    ],
+    "titles": {
+      "question": "Can It Break All 5 Rings?",
+      "hook": "One Ball vs Spinning Rings",
+      "plain": "5 Rings, One Rule"
+    },
+    "result": {
+      "broken": 2,
+      "total": 5,
+      "all": false,
+      "time": 36.0
+    },
+    "at": "2026-12-13T19:43:42+00:00",
+    "status": "onay bekliyor"
+  },
+  {
+    "id": "race-162913",
+    "format": "race",
+    "variant": "race:layout=mixed,balls=6",
+    "seed": 162913,
+    "spec": {
+      "format": "race",
+      "layout": "mixed",
+      "balls": 6
+    },
+    "sim_hash": "38ec33c40eae1249d610b1b755f3e96dfbfcfb6809145178cedec13a7ba5a0c0",
+    "sha256": "7101b7ce448443531fdca8e8fe0c9cfb8a1a9180da91e6cce9c48dc828f42740",
+    "signature": [
+      "000007e007e06f866fe661f67d8660f66f867f86603660067ffe03c001800000",
+      "000007e007e0630663fe61fe7d8660f66f067f86603660067ffe03c001800000",
+      "000007e007e0630663f671f67d8660f66f867f06603660067ffe03c001800000",
+      "000007e007e0630663e661f67ff668fe6f8e7f86603660067ffe03c001800000",
+      "000007e007e0630663e661f67fc661fe6f8e7f86603660067ffe03c001800000",
+      "000007e007e0630663e661f67d8665fe7fde7f86603660067ffe03c001800000",
+      "000007e007e0630663e661f67d8660f67f867f86603660067ffe03c001800000",
+      "000007e007e0630663e661f67d8660f67f867f86603e60067ffe03c001800000",
+      "000007e007e0630663e661f67d8660f67f867f86667e66067ffe03c001800000",
+      "000007e007e0630663e661f67d8660f67f867f8660f660067ffe23c001800000",
+      "000007e00ff06fe663e661f6698660f673067306603e60067ffe23c001800000"
+    ],
+    "titles": {
+      "question": "Which Ball Will Win?",
+      "hook": "Pick a Color Before It Starts",
+      "plain": "6 Marbles, One Mixed Course"
+    },
+    "result": {
+      "winner": "GREEN",
+      "order": [
+        "GREEN"
+      ],
+      "time": 30.7
+    },
+    "at": "2026-12-13T19:44:43+00:00",
+    "status": "onay bekliyor"
+  }
+]

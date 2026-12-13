@@ -22,6 +22,7 @@ from . import audio
 from .canvas import Canvas
 from .sims import FPS, FORMATS, Sim
 
+SAME_SCENE, ANY_SCENE = 0.07, 0.03
 REGISTRY = ROOT / "data" / "procedural" / "registry.json"
 CATEGORY = "Procedural / Satisfying"
 
@@ -37,6 +38,14 @@ VARIANTS = {
 }
 
 
+CORE = {"multiply": ["arena", "rule"], "race": ["layout"], "fit": ["container"], "escape": ["rule", "shape"]}
+
+
+def core_key(spec: dict) -> str:
+    """Görsel olarak ana sahneyi belirleyen parçalar (arena, parkur, kap, kural)."""
+    return spec["format"] + ":" + ",".join(f"{k}={spec.get(k)}" for k in CORE[spec["format"]])
+
+
 def variant_key(spec: dict) -> str:
     keys = VARIANTS[spec["format"]]
     return spec["format"] + ":" + ",".join(f"{k}={spec.get(k)}" for k in keys)
@@ -46,6 +55,9 @@ def sample_spec(fmt: str, rng: random.Random) -> dict:
     sp = {"format": fmt}
     for k, opts in VARIANTS[fmt].items():
         sp[k] = rng.choice(opts)
+    if fmt == "race":  # 4 seviye ve güçlü yerçekimi: ilk bitiş 12-20 sn (5 seviyede ~30 sn sürüyordu)
+        sp["levels"] = 4
+        sp["gravity"] = rng.choice([900, 1100])
     if fmt == "multiply":
         sp["target"] = rng.choice([100, 150, 200, 300])
         sp["limit"] = rng.choice([28, 32, 36])
@@ -150,14 +162,20 @@ def qc(sim: Sim, track: list, sim_hash: str, rerun_hash: str | None, signature: 
             continue
         changed = part[-1]["shown"] != part[0]["shown"] or abs(part[-1]["progress"] - part[0]["progress"]) > 1e-6
         prog.append(changed)
-    key = variant_key(spec)
-    nearest, near_id = 1.0, None
+    # Yakın kopya: aynı ana sahne (arena/parkur/kap/kural) ve görsel imza mesafesi 0,07'den az,
+    # ya da sahne farklı olsa bile imza neredeyse aynı (0,03'ten az).
+    ck = core_key(spec)
+    nearest, near_id, dup = 1.0, None, False
     for r in registry:
         d = sig_distance(signature, r.get("signature", []))
-        if r.get("variant") == key:
-            d *= 0.6  # aynı kural/arena çeşidi daha sıkı ölçülür
+        same = r.get("core") == ck or (r.get("core") is None and r.get("spec") and core_key(r["spec"]) == ck)
+        if (same and d < SAME_SCENE) or d < ANY_SCENE:
+            dup = True
         if d < nearest:
             nearest, near_id = d, r.get("id")
+    eventful = True
+    if sim.kind == "multiply" and sim.result:
+        eventful = sim.result["count"] >= 0.25 * sim.target
     checks = {
         "hook_first_2s": {"pass": bool(first) and sum(first) / len(first) > 1.5 and bool(sim.question()),
                           "value": round(sum(first) / max(1, len(first)), 2), "why": "ilk 2 sn ortalama hareket (px/kare) ve soru"},
@@ -171,7 +189,8 @@ def qc(sim: Sim, track: list, sim_hash: str, rerun_hash: str | None, signature: 
         "final_frame": {"pass": bool(track) and track[-1]["followed"], "value": track[-1]["t"] if track else 0,
                         "why": "sonuç ve 'Follow for more' son karede görünüyor"},
         "duration": {"pass": 15 <= dur <= 45, "value": round(dur, 1), "why": "15-45 sn"},
-        "not_similar": {"pass": nearest >= 0.12, "value": round(nearest, 3), "why": f"en yakın kayıt {near_id}"},
+        "not_similar": {"pass": not dup, "value": round(nearest, 3), "why": f"en yakın kayıt {near_id}"},
+        "eventful": {"pass": eventful, "value": sim.counter()[1], "why": "çoğaltmada hedefin en az dörtte biri"},
         "deterministic": {"pass": rerun_hash is None or rerun_hash == sim_hash,
                           "value": (rerun_hash or "")[:12], "why": "aynı seed ile simülasyon hash'i aynı"},
     }
@@ -290,23 +309,23 @@ def batch(count: int, out_dir: Path, *, formats: list[str] | None = None, seed: 
     rng = random.Random(seed if seed is not None else time.time_ns())
     reg = load_registry(registry_path)
     formats = formats or list(VARIANTS)
-    used_keys = {r["variant"] for r in reg}
+    used_keys = {r.get("core") or core_key(r["spec"]) for r in reg}
     out, tried = [], 0
     max_attempts = max_attempts or count * 4
     while len([r for r in out if r["qc_pass"]]) < count and tried < max_attempts:
         fmt = formats[tried % len(formats)]
         for _ in range(30):  # önce hiç denenmemiş kural/arena çeşidi
             sp = sample_spec(fmt, rng)
-            if variant_key(sp) not in used_keys:
+            if core_key(sp) not in used_keys:
                 break
         s = rng.randrange(1, 10**6)
         tried += 1
         rep = make(sp, s, out_dir, scale=scale, registry=reg)
         out.append(rep)
         if rep["qc_pass"]:
-            used_keys.add(rep["variant"])
+            used_keys.add(core_key(rep["spec"]))
             reg.append({k: rep[k] for k in ("id", "format", "variant", "seed", "spec", "sim_hash", "sha256",
-                                             "signature", "titles", "result", "at")} | {"status": rep["status"]})
+                                             "signature", "titles", "result", "at")} | {"status": rep["status"], "core": core_key(rep["spec"])})
             save_registry(reg, registry_path)
     return out
 

@@ -67,7 +67,7 @@ def test_make_writes_video_report_and_blocks_near_duplicate(tmp_path):
     assert r1["qc"]["deterministic"]["pass"] and r1["qc"]["counter"]["pass"]
     assert r1["qc"]["duration"]["pass"] is False  # 12 sn'lik test videosu 15 sn altında kalır, onaya gitmez
     assert r1["qc_pass"] is False
-    reg = [{"id": r1["id"], "variant": r1["variant"], "signature": r1["signature"]}]
+    reg = [{"id": r1["id"], "spec": r1["spec"], "signature": r1["signature"]}]
     r2 = produce.make(spec, 11, tmp_path / "b", scale=0.25, registry=reg)
     assert r2["sim_hash"] == r1["sim_hash"]
     assert r2["qc"]["not_similar"]["pass"] is False

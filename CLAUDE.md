@@ -32,16 +32,43 @@ Başarı ölçütü: sistemin kendi bulduğu uygun internet videosundan otomatik
 - Başlık, açıklama ve etiketler yalnızca kaynağın kendi bilgisinden ve videoda görünenlerden gelir; olay uydurulmaz.
 - Başlık merak uyandırır (soru, şaşırtıcı kelime, bir emoji olabilir) ama yalnızca karelerde görünen gerçeklere dayanır;
   kanıtı olmayan sayı, "1v5", galibiyet iddiası kabul edilmez (Süleyman, 12.12.2026).
-- Video sonucu göstermeden bitiyorsa (`ends_mid_action`) başlığa "Part 1" yazılır ve devamı aynı kaynaktan
-  "Part 2" olarak hazırlanır; Part 2 de görüntü kontrolünden geçmezse seri yapılmaz (Süleyman, 12.12.2026).
-  Kaynağın kendi "Part/Bölüm/#N" etiketleri silinir.
+- Seri etiketi kaynağın kendi "Part/Bölüm/#N" etiketlerinden gelmez; bunlar silinir.
   Açıklamada kaynak, yazar, lisans ve yapılan değişiklik belirtilir (CC BY atıf şartı).
 - Kullanıcı onayı olmadan yayın yapılmaz. Zamanlanmış işler yalnızca bulur, düzenler, onaya sunar.
+
+## Kalite ve izleyici tutma (Süleyman, 13.12.2026, değiştirme)
+- Şimdilik hiçbir video YouTube'a ya da Instagram'a yüklenmez; gizli test yüklemesi de yok. Önce kalite.
+- İlk 2 saniye kaydırmayı durdurmalı: beklenmedik olay, son saniye kurtarış, zor çatışma, şaşırtıcı hamle,
+  komik hata, gerçek tehlike, çoklu kill, refleks ya da merak anı. Yürüme, bekleme, menü ve sıradan
+  görüntüyle açılmaz. Başlangıç zayıfsa kaynaktaki gerçek güçlü an bulunur ve kurgu ona göre kurulur.
+  Hook için olay uydurulmaz.
+- Sabit 30 saniye yok: HOOK → SETUP → TENSION → CLIMAX → PAYOFF. Deneme aralıkları 7-15, 15-25, 25-40,
+  40-60 sn (kesin kural değil). 12 saniyelik olay 30 saniyeye uzatılmaz.
+- Hareket, ses ve sahne değişimi yalnızca aday pencere üretir; anlamı zaman damgalı karelerle görsel
+  inceleme belirler (`shorts/editorial.py`). Görüntünün desteklemediği olay kabul edilmez; güven düşükse
+  kaydedilir. Ücretli yapay zekâ yok.
+- Kurgu: bekleme ve tekrarlar kesilir, kritik hamle ve sonucu kalır, HUD ve oyun alanı korunur, ses dengelenir.
+  Seslendirme, Türkçe anlatım ve altyazı yok; uygun oyun sesi kalabilir. Gereksiz efekt yok.
+- Part 1/2 yalnızca beşi birden sağlanırsa: gerçek merak hikâyesi var, devam görüntüsü var, Part 2 kurgulanmış
+  ve hazır, Part 1 gerçek gerilimle bitiyor, Part 2 beklenen devamı gösteriyor. Sahte seri yok; ikisi birlikte
+  sunulur; Part 1 tek başına da izlenmeye değer olmalı; sonuç yanıltıcı biçimde saklanmaz.
+- Her videoya üç başlık: A) SEO, B) merak, C) topluluk. Yalnızca görüntüde doğrulanan olaya dayanır
+  ("1v5" gibi iddialar kanıt yoksa düşer). Açıklama oyun, karakter ve olay sözcükleri içerir; etiket doldurma yok.
+- 100 puanlık editoryal skor: hook 25, ilgi 25, tempo ve temizlik 20, kritik an ve sonuç 15, görüntü/ses 10,
+  başlık uyumu 5. 85+ güçlü aday, 70-84 revize, 0-69 reddet ya da yeniden kurgula. Viral tahmini değildir;
+  her puanın zaman damgalı gerekçesi olur; gerekçesiz puan sayılmaz. Lisans, teknik kalite ve yanıltmayan
+  metadata ayrı geçti/kaldı kapılarıdır. Son karar Süleyman'ın onayıdır.
+- Seçici üretim: günlük sayı hedefi yok. Uygun video yoksa yeni kaynak aranır; aynı klip küçük efekt
+  değişiklikleriyle tekrar yayımlanmaz.
+- Yayın sonrası öğrenme: 24 sa, 72 sa ve 7 gün sonra erken bırakma, ortalama izlenme süresi, izlenme yüzdesi,
+  tekrar izleme, paylaşım, abone kazanımı (`shorts/performance.py`). API'nin vermediği ölçüm uydurulmaz;
+  bir seferde az değişken değiştirilir.
 
 ## Geliştirme kuralları
 - Çalışma dalı `claude/otonom-shorts-pipeline`; `main`'e doğrudan itme ve birleştirme yok.
 - Anahtarlar yalnızca GitHub Secrets'ta; depoya gizli bilgi yazılmaz.
 - Kod: `shorts/sources/` (sağlayıcı adaptörleri, `rights.py` lisans kararı), `shorts/found.py`
-  (keşif → edinme → an seçimi → 9:16 kesim → metadata). Komut: `python -m shorts discover --edit`.
+  (keşif → edinme → editoryal kurgu → metadata), `shorts/editorial.py` (hook, değişken süre, puan, başlıklar, Part kuralı),
+  `shorts/reevaluate.py` (ilk dört video). Komutlar: `python -m shorts discover --edit`, `python -m shorts reevaluate`.
 - Gerçek HTTP testleri GitHub Actions'ta çalışır (`.github/workflows/sample.yml`); sonuçlar
   `samples` dalında `discovery.json` ve varsa `*-found-*.mp4` olarak durur.

@@ -18,7 +18,7 @@ from pathlib import Path
 
 import requests
 
-from . import clips, ffmpeg, hooks
+from . import clips, editorial, ffmpeg, hooks
 from .clip_render import video_filter
 from .config import ROOT, Channel, env
 from .metadata import Metadata
@@ -27,7 +27,6 @@ from .sources import Candidate, ProviderError, ProviderReport, all_providers
 from .sources.base import UA
 from .sources.rights import HOLD, OK, REJECT, classify_licence, decide
 from .state import History
-from .verify import check_gameplay
 
 log = logging.getLogger(__name__)
 
@@ -181,14 +180,22 @@ def render_plain(src: clips.Source, start: float, length: float, channel: Channe
 MOD_RE = re.compile(r"\b(mod|modded|moddato|modlu|mods|private server|özel sunucu|null'?s|hack|hile)\b", re.I)
 
 
+def _segments_note(segments) -> str:
+    rng = ", ".join(f"{int(a)}-{int(round(b))}" for a, b in segments)
+    return f"kaynağın şu saniyeleri alındı: {rng}"
+
+
 def build_metadata(c: Candidate, channel: Channel, start: int, end: int,
-                   check: dict | None = None, part: int | None = None) -> Metadata:
+                   check: dict | None = None, part: int | None = None, *, titles: dict | None = None,
+                   desc: str | None = None, segments: list | None = None) -> Metadata:
     g = (channel.games or {}).get(c.game) or {}
     label = g.get("label", c.game)
     src_title = re.sub(r"\s+", " ", re.sub(r"[_]+", " ", c.title)).strip()
-    # Önce karelerde görünenlere dayanan dikkat çekici başlık; yoksa kaynak başlık. Olay uydurulmaz,
-    # "Part 1" gibi seri etiketleri yazılmaz.
-    title = hooks.hook_title(check, label, src_title)
+    # Başlık önceliği: merak başlığı, SEO başlığı (ikisi de görüntüde doğrulanmış), eski hook başlığı, kaynak başlık.
+    titles = titles or {}
+    title = titles.get("curiosity") or titles.get("seo") or hooks.hook_title(check, label, src_title)
+    if title and label.lower() not in title.lower() and titles.get("curiosity") == title:
+        title = f"{label}: {title}"
     if not title:
         clean = hooks.strip_parts(src_title) or src_title
         title = clean if _norm(label) in _norm(clean) else f"{label} | {clean}"
@@ -201,19 +208,20 @@ def build_metadata(c: Candidate, channel: Channel, start: int, end: int,
         if h.lower() not in {x.lower() for x in hashtags}:
             hashtags.append(h)
     _, lic_name = classify_licence(c.licence or c.licence_url)
+    where = _segments_note(segments) if segments else f"kaynağın {start}-{end}. saniyeleri alındı"
     credit = [
         f"Kaynak video: \"{src_title}\"" + (f", {c.author}" if c.author else ""),
         c.page_url,
         f"Lisans: {lic_name}" + (f" ({c.licence_url})" if c.licence_url.startswith("http") else ""),
-        f"Değişiklik: kaynağın {start}-{end}. saniyeleri kesildi ve dikey 9:16 formata getirildi. "
+        f"Değişiklik: {where}, boş anlar kesildi ve dikey 9:16 formata getirildi. "
         "Seslendirme, altyazı ve müzik eklenmedi.",
     ]
-    first = hooks.hook_line(check, src_title) or f"{label} oyun anı."
+    first = desc or hooks.hook_line(check, src_title) or f"{label} oyun anı."
     if part == 1:
         first += " Devamı Part 2'de."
     elif part == 2:
         first = f"Part 1'in devamı. {first}"
-    parts = [first, "\n".join(credit), " ".join(hashtags[:5]), str(g.get("disclaimer", "")).strip()]
+    parts = [first, "\n".join(credit), " ".join(hashtags[:4]), str(g.get("disclaimer", "")).strip()]
     tags: list[str] = []
     for t in [*g.get("tags", []), *channel.tags]:
         if t and t.lower() not in {x.lower() for x in tags}:
@@ -222,14 +230,128 @@ def build_metadata(c: Candidate, channel: Channel, start: int, end: int,
                     str(channel.category_id), channel.language)
 
 
+def _cut(c: Candidate, channel: Channel, src: clips.Source, scores: list[float], data: dict, work: Path,
+         name: str, licence_ok: bool, licence_reason: str) -> dict:
+    """Analizden kurguya, incelemeye, puana ve kapılara: bir pencerenin tam sonucu."""
+    g = (channel.games or {}).get(c.game) or {}
+    label = g.get("label", c.game)
+    plan = editorial.build_plan(data, scores, src.duration)
+    video = work / name / "video.mp4"
+    layout = editorial.render_plan(src, plan, channel, video)
+    sig = editorial.edit_signals(video, work)
+    rev = editorial.review(video, game_label=label, total=plan.total,
+                           hook=str((data.get("hook") or {}).get("what", "")), outcome=data.get("outcome", ""),
+                           work=work)
+    sc = editorial.score(rev, sig)
+    tl = editorial.titles(rev, data, label, c.title)
+    gt = editorial.gates(licence_ok=licence_ok, licence_reason=licence_reason, signals=sig, tl=tl,
+                         disclaimer=str(g.get("disclaimer", "")), has_audio=src.has_audio)
+    return {"analysis": data, "plan": plan.to_dict(), "plan_obj": plan, "review": rev, "signals": sig, "score": sc,
+            "titles": tl, "gates": gt, "desc": editorial.description_line(rev, data, c.title), "video": str(video),
+            "layout": layout}
+
+
+def _licence(c: Candidate, channel: Channel) -> tuple[bool, str]:
+    g = (channel.games or {}).get(c.game) or {}
+    if c.verdict and c.verdict != OK:
+        return False, f"lisans: {c.reason or c.verdict}"
+    if MOD_RE.search(c.title or ""):
+        return False, "modlu ya da özel sunucu oyunu (yayıncı kuralına aykırı olabilir)"
+    if not g.get("publisher_ok"):
+        return False, "yayıncı izni belirsiz: " + str(g.get("publisher_policy", "bilinmiyor"))
+    return True, str(g.get("publisher_policy", ""))
+
+
+def _status(res: dict) -> str:
+    gates_ok = all(v["pass"] for k, v in res["gates"].items() if k != "licence")
+    if res["score"]["total"] >= editorial.STRONG and gates_ok:
+        return "onay bekliyor" if res["gates"]["licence"]["pass"] else "kaliteli ama yayın izni beklemede"
+    if res["score"]["total"] >= editorial.REVISE:
+        return "revize gerekli"
+    return "reddedildi"
+
+
+def produce(c: Candidate, channel: Channel, src_path: Path, work: Path, *, max_windows: int = 2) -> dict:
+    """Bir kaynaktan aday pencereleri dener, en iyi kurguyu (gerekirse Part 2 ile) döndürür."""
+    g = (channel.games or {}).get(c.game) or {}
+    label = g.get("label", c.game)
+    src = clips.probe_source(clips.Source(src_path, c.game, c.key.replace(":", "-")[:40]))
+    scores = clips.activity(src, work)
+    lic_ok, lic_reason = _licence(c, channel)
+    attempts, best = [], None
+    for k, (a, b) in enumerate(editorial.candidate_windows(scores, n=max_windows)):
+        try:
+            data = editorial.analyze(src.path, a, b, game_key=c.game, game_label=label, title=c.title, work=work)
+            editorial.gate_analysis(data)
+            res = _cut(c, channel, src, scores, data, work, f"w{k}", lic_ok, lic_reason)
+        except (editorial.EditorialError, ffmpeg.FFmpegError) as exc:
+            attempts.append({"window": [a, b], "reason": str(exc)[:300]})
+            continue
+        attempts.append({"window": [a, b], "score": res["score"]["total"], "band": res["score"]["band"]})
+        if best is None or res["score"]["total"] > best["score"]["total"]:
+            best = res
+        if res["score"]["total"] >= editorial.STRONG:
+            break
+    if best is None:
+        return {"best": None, "attempts": attempts, "src": src}
+    best["status"] = _status(best)
+    # Part 1/2 yalnızca beş koşulun hepsi sağlanırsa
+    a1, plan = best["analysis"], best["plan_obj"]
+    p2 = None
+    if a1.get("ends_on_tension") and not a1.get("outcome_visible") and src.duration - plan.payoff_end >= 8:
+        a = plan.payoff_end
+        b = min(a + 60, src.duration - 0.5)
+        try:
+            ctx = f"{a1.get('visible_summary', '')}; last moment: {(a1.get('hook') or {}).get('what', '')}"
+            d2 = editorial.analyze(src.path, a, b, game_key=c.game, game_label=label, title=c.title, work=work,
+                                   context=ctx)
+            editorial.gate_analysis(d2)
+            p2 = _cut(c, channel, src, scores, d2, work, "part2", lic_ok, lic_reason)
+            p2["status"] = _status(p2)
+        except (editorial.EditorialError, ffmpeg.FFmpegError) as exc:
+            attempts.append({"window": [a, b], "part2": True, "reason": str(exc)[:300]})
+    ok, why = editorial.series_ok(best, p2)
+    best["series"] = {"used": ok, "why_not": why}
+    return {"best": best, "part2": p2 if ok else None, "attempts": attempts, "src": src}
+
+
+def _report(c: Candidate, channel: Channel, res: dict, target: Path, part: int | None, tried: list) -> dict:
+    g = (channel.games or {}).get(c.game) or {}
+    plan = res["plan_obj"]
+    target.mkdir(parents=True, exist_ok=True)
+    shutil.move(res["video"], target / "video.mp4")
+    meta = build_metadata(c, channel, int(plan.segments[0][0]), int(round(plan.segments[-1][1])), res["analysis"],
+                          part=part, titles=res["titles"], desc=res["desc"], segments=plan.segments)
+    rep = {
+        "status": res["status"],
+        "publish_ready": res["status"] == "onay bekliyor",
+        "publisher_policy": g.get("publisher_policy", "bilinmiyor"),
+        "mode": "found",
+        "game": c.game,
+        "source": c.to_dict(),
+        "start": round(plan.segments[0][0], 1), "end": round(plan.segments[-1][1], 1),
+        "layout": res["layout"],
+        "duration": round(ffmpeg.duration(target / "video.mp4"), 2),
+        "metadata": asdict(meta),
+        "editorial": {k: res[k] for k in ("analysis", "plan", "review", "signals", "score", "titles", "gates")},
+        "series": res.get("series"),
+        "video": str(target / "video.mp4"),
+        "tried_before": tried,
+    }
+    if part:
+        rep["series_part"] = part
+    (target / "report.json").write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
+    return rep
+
+
 def edit_first(channel: Channel, history: History, discovery: dict, out_dir: Path,
-               *, clip_seconds: int | None = None, max_tries: int = 8,
-               skip_titles: set | None = None, skip_keys: set | None = None) -> dict:
-    """Uygun adaylardan ilk başarıyla edinilip düzenlenebileni işler."""
-    tried = []
+               *, max_tries: int = 8, skip_titles: set | None = None, skip_keys: set | None = None,
+               max_windows: int = 2, **_ignored) -> dict:
+    """Uygun adaylardan ilk güçlü kurguyu çıkarır. Zayıf adaylar atlanır; sayıya göre üretim yok."""
+    tried, fallback = [], None
     skip_titles = skip_titles or set()
     skip_keys = skip_keys or set()
-    target_len = int(clip_seconds or channel.clip_seconds or 30)
+
     def rank(d: dict) -> int:
         return -sum(w in _norm(d.get("title", "")) for w in (" gameplay ", " match ", " win ", " 1v", " kill", " clutch "))
     for d in sorted(discovery.get("eligible", []), key=rank)[:max_tries]:
@@ -243,68 +365,26 @@ def edit_first(channel: Channel, history: History, discovery: dict, out_dir: Pat
         try:
             ext = Path(c.download_url.split("?")[0]).suffix or ".mp4"
             path = download(c, work / f"source{ext}")
-            src = clips.probe_source(clips.Source(path, c.game, c.key.replace(":", "-")[:40]))
-            length = clips.clip_length(src.duration, target_len)
-            if not length:
-                raise ProviderError(f"video çok kısa ({src.duration:.0f} sn)")
-            scores = clips.activity(src, work)
-            start = clips.best_window(scores, length)
-            if start is None:
-                raise ProviderError("uygun an bulunamadı")
-            label = ((channel.games or {}).get(c.game) or {}).get("label", c.game)
-            chk = check_gameplay(src.path, start, length, label, c.title, work)
-            if chk.ok is not True:
-                raise ProviderError(("ret: " if chk.ok is False else "beklet: ") + chk.reason)
-            # Sonuç gösterilmeden bitiyorsa seri: devamı aynı kaynaktan Part 2 (doğrulanırsa)
-            chk2 = None
-            start2 = start + length
-            length2 = min(length, int(src.duration - start2))
-            if chk.data.get("ends_mid_action") and length2 >= 10:
-                chk2 = check_gameplay(src.path, start2, length2, label, c.title, work)
-                if chk2.ok is not True:
-                    tried.append({"key": c.key + "#part2", "reason": "Part 2 hazırlanmadı: " + chk2.reason})
-                    chk2 = None
-            series = bool(chk2)
+            out = produce(c, channel, path, work, max_windows=max_windows)
+            best = out["best"]
+            if best is None:
+                tried.append({"key": c.key, "reason": "; ".join(a["reason"] for a in out["attempts"] if "reason" in a)
+                              or "uygun an yok", "attempts": out["attempts"]})
+                continue
+            if best["status"] in ("revize gerekli", "reddedildi"):
+                tried.append({"key": c.key, "reason": f"{best['status']}: {best['score']['total']}/100",
+                              "attempts": out["attempts"]})
+                continue
             stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
             target = out_dir / f"{stamp}-found-{c.game}-{c.provider}"
-            layout = render_plain(src, start, length, channel, target / "video.mp4")
-            meta = build_metadata(c, channel, start, start + length, chk.data, part=1 if series else None)
-            g = (channel.games or {}).get(c.game) or {}
-            report = {
-                "status": "onay bekliyor",
-                "publish_ready": bool(g.get("publisher_ok")),
-                "publisher_policy": g.get("publisher_policy", "bilinmiyor"),
-                "mode": "found",
-                "game": c.game,
-                "source": c.to_dict(),
-                "source_seconds": round(src.duration, 1),
-                "start": start, "end": start + length,
-                "peak_score": round(max(scores[start:start + length]), 3),
-                "layout": layout,
-                "duration": round(ffmpeg.duration(target / "video.mp4"), 2),
-                "metadata": asdict(meta),
-                "content_check": chk.data,
-                "video": str(target / "video.mp4"),
-                "tried_before": tried,
-            }
+            series = out.get("part2") is not None
+            rep = _report(c, channel, best, target, 1 if series else None, tried)
             if series:
-                t2 = out_dir / f"{stamp}-found-{c.game}-{c.provider}-part2"
-                layout2 = render_plain(src, start2, length2, channel, t2 / "video.mp4")
-                meta2 = build_metadata(c, channel, start2, start2 + length2, chk.data, part=2)
-                rep2 = dict(report, start=start2, end=start2 + length2, layout=layout2,
-                            peak_score=round(max(scores[start2:start2 + length2] or [0]), 3),
-                            duration=round(ffmpeg.duration(t2 / "video.mp4"), 2), metadata=asdict(meta2),
-                            content_check=chk2.data, video=str(t2 / "video.mp4"), series_part=2,
-                            series_of=str(target.name), tried_before=[])
-                (t2 / "report.json").write_text(json.dumps(rep2, ensure_ascii=False, indent=2), encoding="utf-8")
-                report["series_part"] = 1
-                report["series_next"] = rep2
-            (target / "report.json").write_text(
-                json.dumps({k: v for k, v in report.items() if k != "series_next"}, ensure_ascii=False, indent=2),
-                encoding="utf-8")
-            log.info("Hazır (onay bekliyor): %s", target / "video.mp4")
-            return report
-        except (ProviderError, ffmpeg.FFmpegError, requests.RequestException) as exc:
+                rep2 = _report(c, channel, out["part2"], out_dir / f"{target.name}-part2", 2, [])
+                rep["series_next"] = rep2
+            log.info("Hazır (%s): %s", rep["status"], target / "video.mp4")
+            return rep
+        except (ProviderError, ffmpeg.FFmpegError, requests.RequestException, editorial.EditorialError) as exc:
             log.warning("%s atlandı: %s", c.key, exc)
             tried.append({"key": c.key, "reason": str(exc)[:300]})
         finally:
@@ -313,9 +393,8 @@ def edit_first(channel: Channel, history: History, discovery: dict, out_dir: Pat
 
 
 def edit_many(channel: Channel, history: History, discovery: dict, out_dir: Path, count: int = 3,
-              *, clip_seconds: int | None = None) -> dict:
-    """Farklı kaynaklardan `count` taneye kadar onaya hazır video; oyunlar sırayla dönsün diye
-    her turda bir önceki oyunun adayları sona alınır."""
+              **_ignored) -> dict:
+    """En fazla `count` güçlü video. Kalite tutmazsa daha az video çıkar; sayı için zayıf video üretilmez."""
     ready, tried = [], []
     skip_titles: set = set()
     skip_keys: set = set()
@@ -324,12 +403,12 @@ def edit_many(channel: Channel, history: History, discovery: dict, out_dir: Path
         used_games = [r["game"] for r in ready]
         okg = {k for k, g in (channel.games or {}).items() if (g or {}).get("publisher_ok")}
         pool = sorted(elig, key=lambda d: (d.get("game") not in okg, used_games.count(d.get("game"))))
-        rep = edit_first(channel, history, {"eligible": pool}, out_dir, clip_seconds=clip_seconds,
-                         max_tries=12, skip_titles=skip_titles, skip_keys=skip_keys)
+        rep = edit_first(channel, history, {"eligible": pool}, out_dir, max_tries=12,
+                         skip_titles=skip_titles, skip_keys=skip_keys)
         for t in rep.get("tried_before", []) + rep.get("tried", []):
             skip_keys.add(t["key"])
             tried.append(t)
-        if rep.get("status") != "onay bekliyor":
+        if rep.get("status") not in ("onay bekliyor", "kaliteli ama yayın izni beklemede"):
             break
         nxt = rep.pop("series_next", None)
         ready.append(rep)
@@ -337,19 +416,38 @@ def edit_many(channel: Channel, history: History, discovery: dict, out_dir: Path
             ready.append(nxt)
         skip_keys.add(rep["source"]["provider"] + ":" + rep["source"]["id"])
         skip_titles.add(_norm(rep["source"]["title"]))
-    return {"status": f"{len(ready)} video onay bekliyor" if ready else "uygun video düzenlenemedi",
+    return {"status": f"{len(ready)} güçlü video" if ready else "güçlü video çıkmadı (zayıf adaylar atlandı)",
             "ready": ready, "tried": tried}
 
 
+def _editorial_md(e: dict) -> list[str]:
+    sc, tl, pl, rv = e.get("score", {}), e.get("titles", {}), e.get("plan", {}), e.get("review", {})
+    lines = [f"- Editoryal puan: **{sc.get('total', '?')}/100** ({sc.get('band', '')}); viral tahmini değildir",
+             f"- Süre: {pl.get('total', '?')} sn ({pl.get('bucket', '')}), parçalar: "
+             + ", ".join(f"{a}-{b}" for a, b in pl.get("segments", [])),
+             f"- İlk 2 sn: {rv.get('first_2s', '')}",
+             f"- En güçlü an: {(rv.get('strongest_moment') or {}).get('t', '?')}. sn, "
+             f"{(rv.get('strongest_moment') or {}).get('what', '')}",
+             f"- Sonuç: {rv.get('outcome', '') or 'görünmüyor'}"]
+    for k, c in (sc.get("criteria") or {}).items():
+        lines.append(f"  - {k}: {c['points']}/{c['max']} ({c['t']}) {c['reason']}"
+                     + (f" [{'; '.join(c['measured'])}]" if c.get("measured") else ""))
+    lines.append("- Başlıklar: A) SEO: " + str(tl.get("seo")) + " | B) Merak: " + str(tl.get("curiosity"))
+                 + " | C) Topluluk: " + str(tl.get("community")))
+    for k, gt in (e.get("gates") or {}).items():
+        lines.append(f"- Kapı {k}: {'geçti' if gt['pass'] else 'kaldı'} ({gt['reason']})")
+    return lines
+
+
 def ready_list_md(edit: dict) -> str:
-    lines = ["# Paylaşıma hazır Shorts", ""]
+    lines = ["# Onaya sunulan Shorts (yükleme yok)", ""]
     for i, r in enumerate(edit.get("ready", []), 1):
         m, s = r["metadata"], r["source"]
         folder = Path(r.get("video", "")).parent.name if r.get("video") else ""
         lines += [f"## {i}. {m['title']}", "", f"- Dosya: `{folder}.mp4`",
                   f"- Oyun: {r['game']}, süre {r['duration']} sn, kaynağın {r['start']}-{r['end']}. saniyeleri",
-                  f"- Görüntü kontrolü: {r.get('content_check', {}).get('visible_summary', '')}",
-                  "- Yayın durumu: " + ("paylaşıma hazır" if r.get("publish_ready") else "beklet (yayıncı izni belirsiz)"),
+                  f"- Durum: {r.get('status', '')}",
+                  *_editorial_md(r.get("editorial") or {}),
                   f"- Yayıncı kuralı: {r.get('publisher_policy', '')}",
                   "", "Açıklama:", "", "```", m["description"], "```", "",
                   "Etiketler: " + ", ".join(m.get("tags", [])), ""]

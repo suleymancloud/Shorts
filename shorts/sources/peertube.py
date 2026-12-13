@@ -40,6 +40,9 @@ class PeerTube:
             raise ProviderError("video adresi yok")
         v = get_json(f"https://{host}/api/v1/videos/{c.id}")
         c.download_allowed = bool(v.get("downloadEnabled", True))
+        c.title = c.title or v.get("name", "")
+        c.author = c.author or ((v.get("account") or {}).get("displayName") or "")
+        c.duration = c.duration or float(v.get("duration") or 0)
         lic = (v.get("licence") or {}).get("label")
         if lic:
             c.licence = lic

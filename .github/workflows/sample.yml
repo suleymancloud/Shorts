@@ -6,10 +6,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "tarama: video bul ve düzenle; youtube-kontrol: yalnızca YouTube anahtarlarını dene"
+        description: "tarama: video bul ve düzenle; yeniden-degerlendir: ilk dört video; youtube-kontrol: yalnızca anahtar testi"
         default: tarama
         type: choice
-        options: [tarama, youtube-kontrol]
+        options: [tarama, yeniden-degerlendir, youtube-kontrol]
 
 concurrency:
   group: sample-${{ github.event_name }}-${{ github.ref }}
@@ -50,12 +50,18 @@ jobs:
 
       # Kaynak taraması ve edit, ücretsiz Gemini kotasını harcar: her push'ta değil, elle başlatınca çalışır.
       - name: İnternetten yeniden kullanım hakkı uygun oyun videosu bul ve ilkini düzenle (yüklemesiz)
-        if: github.event_name == 'workflow_dispatch' && inputs.mode != 'youtube-kontrol'
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'tarama'
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           VIMEO_TOKEN: ${{ secrets.VIMEO_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python -m shorts discover --channel channels/bulunan.yaml --edit --count 5 --report output/discovery.json
+
+      - name: İlk dört videoyu yeni kurgu sistemiyle değerlendir (yüklemesiz)
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'yeniden-degerlendir'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m shorts -v reevaluate --channel channels/bulunan.yaml --list channels/ilk-dort.yaml --out output
 
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'workflow_dispatch' && inputs.mode != 'youtube-kontrol'
@@ -68,7 +74,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.mode != 'youtube-kontrol'
         run: |
           mkdir -p /tmp/samples
-          cp output/discovery.json output/hazir.md /tmp/samples/ 2>/dev/null || true
+          cp output/discovery.json output/hazir.md output/yeniden-degerlendirme.* /tmp/samples/ 2>/dev/null || true
           for d in output/*/; do [ -f "$d/video.mp4" ] || continue; n=$(basename "$d"); cp "$d/video.mp4" "/tmp/samples/$n.mp4"; cp "$d/report.json" "/tmp/samples/$n.json"; done
           git config user.name "shorts-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

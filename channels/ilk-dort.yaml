@@ -1,0 +1,27 @@
+# Süleyman'ın 12.12.2026'da gördüğü ilk dört video. Telefonuna 56033-56036 adlarıyla inmiş olabilir;
+# depoda bu adlar yok, aynı sırayla eşlendi. "old" o videoda kullanılan eski 30 sn'lik aralık.
+videos:
+  - name: 1-brawl-stars-frank
+    provider: internet_archive
+    id: brawlstars_2019_vinciteo00yt
+    page_url: https://archive.org/details/brawlstars_2019_vinciteo00yt
+    game: brawl
+    old: [420, 450]
+  - name: 2-brawl-stars-moddato
+    provider: internet_archive
+    id: brawl-stars-moddato-vinci-teo-00-yt
+    page_url: https://archive.org/details/brawl-stars-moddato-vinci-teo-00-yt
+    game: brawl
+    old: [229, 259]
+  - name: 3-roblox-hastane-obby
+    provider: peertube
+    id: 27159763-f9b8-41e5-9fd4-5f81d3b9945a
+    page_url: https://clip.place/videos/watch/27159763-f9b8-41e5-9fd4-5f81d3b9945a
+    game: roblox
+    old: [7, 37]
+  - name: 4-roblox-speed-run
+    provider: peertube
+    id: 1e013a79-b370-4df9-b485-41d856ec0bf9
+    page_url: https://clip.place/videos/watch/1e013a79-b370-4df9-b485-41d856ec0bf9
+    game: roblox
+    old: [197, 227]

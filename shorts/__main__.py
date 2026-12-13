@@ -140,6 +140,19 @@ def cmd_discover(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_reevaluate(a: argparse.Namespace) -> int:
+    from .reevaluate import run, save
+
+    channel = load_channel(a.channel)
+    rep = run(channel, Path(a.list), Path(a.out))
+    save(rep, Path(a.out))
+    for r in rep["videos"]:
+        n = (r.get("new") or {}).get("editorial", {}).get("score", {})
+        o = (r.get("old") or {}).get("score", {})
+        print(f"  {r['name']}: eski={o.get('total', '-')} yeni={n.get('total', '-')} {r.get('error', '')}")
+    return 0
+
+
 def cmd_yt_check(_a) -> int:
     from .upload import check_connection
     res = check_connection()
@@ -169,6 +182,11 @@ def main(argv: list[str] | None = None) -> int:
     c = sub.add_parser("check", help="Ayarları ve kuyruğu doğrula")
     c.add_argument("--channel", default="channels/oyun-rehber.yaml")
     c.set_defaults(fn=cmd_check)
+    ev = sub.add_parser("reevaluate", help="İlk dört videoyu yeni kurgu sistemiyle değerlendir (yükleme yok)")
+    ev.add_argument("--channel", default="channels/bulunan.yaml")
+    ev.add_argument("--list", default="channels/ilk-dort.yaml")
+    ev.add_argument("--out", default=str(ROOT / "output"))
+    ev.set_defaults(fn=cmd_reevaluate)
     d = sub.add_parser("discover", help="İnternette yeniden kullanım hakkı uygun oyun videosu ara (ve ilkini düzenle)")
     d.add_argument("--channel", default="channels/bulunan.yaml")
     d.add_argument("--providers", help="virgülle: peertube,wikimedia_commons,internet_archive,vimeo,youtube,dailymotion,rutube")

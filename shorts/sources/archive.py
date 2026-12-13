@@ -42,7 +42,12 @@ class InternetArchive:
             c.download_url = f"https://archive.org/download/{quote(c.id)}/{quote(f['name'])}"
             c.download_size = int(f.get("size") or 0)
             c.duration = float(f.get("length") or 0) if str(f.get("length", "")).replace(".", "").isdigit() else 0.0
-        lic = (meta.get("metadata") or {}).get("licenseurl")
+        md = meta.get("metadata") or {}
+        if not c.title:
+            c.title = str(md.get("title") or c.id)
+        if not c.author and md.get("creator"):
+            c.author = str(md["creator"] if not isinstance(md["creator"], list) else md["creator"][0])
+        lic = md.get("licenseurl")
         if lic:
             c.licence = c.licence_url = lic
         return c

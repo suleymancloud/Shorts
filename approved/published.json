@@ -4,7 +4,42 @@
     "published_at": "2026-12-13T16:07:19Z",
     "title": "Brawl Stars Scontro Finale Gaz Mücadelesi #shorts",
     "manifest": "approved/2026-12-13-brawl-son-gaz.json",
-    "vars": {"game": "brawl", "hook_kind": "hard_fight", "length_bucket": "7-15", "title_type": "seo",
-             "series": false, "editorial_score": 78}
+    "vars": {
+      "game": "brawl",
+      "hook_kind": "hard_fight",
+      "length_bucket": "7-15",
+      "title_type": "seo",
+      "series": false,
+      "editorial_score": 78,
+      "category": "oyun"
+    }
+  },
+  {
+    "youtube_id": "8GwE_guGQ7Q",
+    "published_at": "2026-12-13T19:28:59Z",
+    "title": "Gaz çemberi daralırken son hesaplaşma anı 💥 #shorts",
+    "manifest": "approved/2026-12-13-brawl-son-hesaplasma.json",
+    "vars": {
+      "game": "brawl",
+      "category": "oyun",
+      "length_bucket": "7-15",
+      "title_type": "curiosity",
+      "series": false,
+      "editorial_score": 73
+    }
+  },
+  {
+    "youtube_id": "eWDgnb6EebI",
+    "published_at": "2026-12-13T19:30:20Z",
+    "title": "Savunmanın Arasından Kaleye Kadar Gitti ⚽ #shorts",
+    "manifest": "approved/2026-12-13-brawl-ball-gol.json",
+    "vars": {
+      "game": "brawl",
+      "category": "oyun",
+      "length_bucket": "7-15",
+      "title_type": "curiosity",
+      "series": false,
+      "editorial_score": 69
+    }
   }
 ]

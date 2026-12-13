@@ -35,3 +35,13 @@ def test_publish_needs_approval(tmp_path, monkeypatch):
     monkeypatch.setattr(upload, "upload", lambda *a: pytest.fail("yüklememeli"))
     with pytest.raises(publish.NotApproved):
         publish.run(_man(tmp_path, v, approval={}), v)
+
+
+def test_description_has_no_source_block():
+    from shorts.found import credit_line
+    from shorts.sources import Candidate
+    cc0 = Candidate("a", "1", "t", "https://archive.org/x", licence="CC0", author="V")
+    by = Candidate("p", "2", "t", "https://p/x", licence="Attribution", author="Ali")
+    assert credit_line(cc0) == ""
+    line = credit_line(by)
+    assert "\n" not in line and "Ali" in line and "Değişiklik" not in line and "Kaynak video" not in line

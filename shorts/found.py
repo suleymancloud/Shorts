@@ -185,6 +185,16 @@ def _segments_note(segments) -> str:
     return f"kaynağın şu saniyeleri alındı: {rng}"
 
 
+def credit_line(c: Candidate) -> str:
+    """Süleyman, 13.12.2026: açıklamaya kaynak/lisans/değişiklik bloğu eklenmez. CC0 ve kamu malında hiç
+    yazılmaz; CC BY ve CC BY-SA'da lisans şartı olduğu için yalnızca tek kısa satır kalır."""
+    _, lic_name = classify_licence(c.licence or c.licence_url)
+    if lic_name.startswith("CC0"):
+        return ""
+    who = c.author or "kaynak video"
+    return f"Görüntü: {who} ({lic_name}, kırpıldı) {c.page_url}".strip()
+
+
 def build_metadata(c: Candidate, channel: Channel, start: int, end: int,
                    check: dict | None = None, part: int | None = None, *, titles: dict | None = None,
                    desc: str | None = None, segments: list | None = None, has_next: bool = True) -> Metadata:
@@ -207,21 +217,13 @@ def build_metadata(c: Candidate, channel: Channel, start: int, end: int,
         h = h if h.startswith("#") else f"#{h}"
         if h.lower() not in {x.lower() for x in hashtags}:
             hashtags.append(h)
-    _, lic_name = classify_licence(c.licence or c.licence_url)
-    where = _segments_note(segments) if segments else f"kaynağın {start}-{end}. saniyeleri alındı"
-    credit = [
-        f"Kaynak video: \"{src_title}\"" + (f", {c.author}" if c.author else ""),
-        c.page_url,
-        f"Lisans: {lic_name}" + (f" ({c.licence_url})" if c.licence_url.startswith("http") else ""),
-        f"Değişiklik: {where}, boş anlar kesildi ve dikey 9:16 formata getirildi. "
-        "Seslendirme, altyazı ve müzik eklenmedi.",
-    ]
+    credit = credit_line(c)
     first = desc or hooks.hook_line(check, src_title) or f"{label} oyun anı."
     if part == 1 and has_next:
         first += " Devamı Part 2'de."
     elif part == 2:
         first = f"Part 1'in devamı. {first}"
-    parts = [first, "\n".join(credit), " ".join(hashtags[:4]), str(g.get("disclaimer", "")).strip()]
+    parts = [first, credit, " ".join(hashtags[:4]), str(g.get("disclaimer", "")).strip()]
     tags: list[str] = []
     for t in [*g.get("tags", []), *channel.tags]:
         if t and t.lower() not in {x.lower() for x in tags}:

@@ -54,6 +54,9 @@ Başarı ölçütü: sistemin kendi bulduğu uygun internet videosundan otomatik
   devam görüntüsü, Part 2 kurgulanmış ve hazır, Part 1 gerilimle bitiyor, Part 2 beklenen devamı gösteriyor;
   ikisi birlikte sunulur ve açıklamada "Devamı Part 2'de" yazar), ya da (b) kaynağın devamı hiç yoksa ve video
   yarıda kalıyorsa; bu durumda "Devamı Part 2'de" yazılmaz. Başka durumda Part etiketi yok.
+- Açıklamaya "Kaynak video / Lisans / Değişiklik" bloğu eklenmez (Süleyman, 13.12.2026). CC0'da hiç kaynak
+  satırı yok; CC BY ve CC BY-SA'da lisans şartı olduğu için tek kısa "Görüntü:" satırı kalır. Yayıncı notu
+  (Supercell/Epic) kalır.
 - Her videoya üç başlık: A) SEO, B) merak, C) topluluk. Yalnızca görüntüde doğrulanan olaya dayanır
   ("1v5" gibi iddialar kanıt yoksa düşer). Açıklama oyun, karakter ve olay sözcükleri içerir; etiket doldurma yok.
 - 100 puanlık editoryal skor: hook 25, ilgi 25, tempo ve temizlik 20, kritik an ve sonuç 15, görüntü/ses 10,

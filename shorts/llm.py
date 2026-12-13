@@ -52,14 +52,7 @@ class LLMClient:
             if not cached or cached == self.model:
                 break
             self.model, self._switched = cached, True
-        payload = {
-            "model": self.model,
-            "temperature": temperature,
-            "messages": [
-                {"role": "system", "content": system},
-                {"role": "user", "content": user},
-            ],
-        }
+        payload = {"model": self.model, "temperature": temperature, "messages": _messages(self.model, system, user)}
         headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
         last: Exception | None = None
         for attempt in range(retries):
@@ -74,6 +67,16 @@ class LLMClient:
                         self.model = payload["model"] = newer
                         self._switched = True
                         r = requests.post(url, json=payload, headers=headers, timeout=self.timeout)
+                if r.status_code == 404 and self._switched:
+                    # Listede görünen ama bu anahtarla çağrılamayan model: sıradakine geç
+                    _EXHAUSTED.add(self.model)
+                    nxt = self.next_free_model()
+                    if nxt:
+                        log.warning("%s: %s bu anahtarla açılmıyor, %s deneniyor", self.name, self.model, nxt)
+                        _CHOSEN[(self.base_url, self.model)] = nxt
+                        self.model = payload["model"] = nxt
+                        payload["messages"] = _messages(nxt, system, user)
+                        continue
                 if r.status_code == 429 and "quota" in r.text.lower():
                     # Ücretsiz kota modele göre ayrı: bu modelin kotası bittiyse sıradaki ücretsiz modele geç
                     _EXHAUSTED.add(self.model)
@@ -82,6 +85,7 @@ class LLMClient:
                         log.warning("%s: %s kotası bitti, %s deneniyor", self.name, self.model, nxt)
                         _CHOSEN[(self.base_url, self.model)] = nxt
                         self.model = payload["model"] = nxt
+                        payload["messages"] = _messages(nxt, system, user)
                         continue
                 if r.status_code in (429, 500, 502, 503, 504):
                     raise RuntimeError(f"{self.name} HTTP {r.status_code}: {r.text[:200]}")
@@ -120,6 +124,15 @@ class LLMClient:
         return choose_model(self.model, ids)
 
 
+def _messages(model: str, system: str, user: str | list) -> list[dict]:
+    """Gemma sistem mesajı kabul etmiyor: sistem metni kullanıcı mesajının başına eklenir."""
+    if "gemma" not in model:
+        return [{"role": "system", "content": system}, {"role": "user", "content": user}]
+    if isinstance(user, list):
+        return [{"role": "user", "content": [{"type": "text", "text": system}, *user]}]
+    return [{"role": "user", "content": f"{system}\n\n{user}"}]
+
+
 _SKIP = ("embed", "image", "tts", "audio", "live", "vision", "lite", "nano", "guard", "aqa", "learnlm", "gemma")
 
 
@@ -144,7 +157,11 @@ def fallback_models(current: str, ids: list[str], tried: set) -> list[str]:
     skip = tuple(s for s in _SKIP if s != "lite")
     cands = [i for i in ids if i and family in i and not any(s in i for s in skip)
              and "preview" not in i and "exp" not in i and i not in tried and i != current]
-    return sorted(cands, key=lambda i: ("lite" in i, tuple(-n for n in _version(i)), len(i)))
+    cands = sorted(cands, key=lambda i: ("lite" in i, tuple(-n for n in _version(i)), len(i)))
+    # Son çare: görsel destekleyen açık Gemma modelleri (ayrı ücretsiz kota), büyükten küçüğe
+    gemma = [i for i in ids if re.fullmatch(r"gemma-\d+-\d+b-it", i) and int(re.findall(r"(\d+)b", i)[0]) >= 12
+             and i not in tried and i != current]
+    return cands + sorted(gemma, key=lambda i: tuple(-n for n in _version(i)))
 
 
 def available_clients() -> list[LLMClient]:

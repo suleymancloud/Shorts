@@ -220,6 +220,7 @@ def ask_vision(prompt: str, images: list[Path]) -> dict:
             log.warning("Görsel inceleme (%s) cevap vermedi: %s", c.name, exc)
             continue
         if data:
+            data["_model"] = c.model
             return data
     raise EditorialError("beklet: görsel inceleme yapılamadı")
 

@@ -18,3 +18,14 @@ def test_fallback_models_after_quota():
     order = fallback_models("gemini-3.8-flash", ids, {"gemini-3.8-flash"})
     assert order == ["gemini-3.5-flash", "gemini-3.8-flash-lite"]
     assert fallback_models("gemini-3.8-flash", ids, {"gemini-3.5-flash", "gemini-3.8-flash-lite"}) == []
+
+
+def test_fallback_ends_with_gemma_and_skips_tried():
+    from shorts.llm import _messages, fallback_models
+    ids = ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.7-flash-lite", "gemma-3-27b-it", "gemma-3-4b-it",
+           "gemma-3n-e4b-it", "gemma-3-12b-it"]
+    out = fallback_models("gemini-3.8-flash", ids, {"gemini-3.7-flash"})
+    assert out == ["gemini-3.7-flash-lite", "gemma-3-27b-it", "gemma-3-12b-it"]
+    msgs = _messages("gemma-3-27b-it", "SYS", [{"type": "text", "text": "u"}])
+    assert len(msgs) == 1 and msgs[0]["content"][0]["text"] == "SYS"
+    assert _messages("gemini-3.8-flash", "SYS", "u")[0]["role"] == "system"

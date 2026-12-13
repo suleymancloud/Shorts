@@ -1,9 +1,4 @@
 {
   "note": "Onay bekleyen klipler: aynı olay yeniden üretilmesin diye aralıkları burada. Bu dosya yükleme bildirimi değildir.",
-  "items": [
-    {"video_on_samples": "20261213-173816-found-brawl-internet_archive.mp4",
-     "source": {"key": "internet_archive:brawlstars_2019_vinciteo00yt", "range": [446.8, 454.2]}},
-    {"video_on_samples": "20261213-174645-found-brawl-internet_archive.mp4",
-     "source": {"key": "internet_archive:brawlstars_2019_vinciteo00yt", "range": [87.7, 99.6]}}
-  ]
+  "items": []
 }

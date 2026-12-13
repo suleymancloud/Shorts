@@ -56,3 +56,50 @@ def snapshot(available: dict[str, object | None], missing_reason: dict[str, str]
         out[k] = {"value": v, "reason": None if v is not None else
                   missing_reason.get(k) or ("API vermiyor" if src == "none" else f"{src} izni ya da verisi yok")}
     return out
+
+
+def fetch_stats(ids: list[str], api_key: str) -> dict[str, dict]:
+    """Herkese açık videoların görüntüleme/beğeni/yorum sayıları (Data API, API anahtarıyla)."""
+    import requests
+    if not ids:
+        return {}
+    r = requests.get("https://www.googleapis.com/youtube/v3/videos",
+                     params={"part": "statistics", "id": ",".join(ids), "key": api_key}, timeout=30)
+    r.raise_for_status()
+    out = {}
+    for it in r.json().get("items", []):
+        st = it.get("statistics", {})
+        out[it["id"]] = {k: (int(st[f]) if f in st else None)
+                         for k, f in (("views", "viewCount"), ("likes", "likeCount"), ("comments", "commentCount"))}
+    return out
+
+
+def measure(published: list[dict], store: dict, now: datetime, stats: dict[str, dict]) -> list[dict]:
+    """Zamanı gelen kontrol noktalarını kaydeder. `store`: {id: {"checkpoints": {...}}}; yerinde güncellenir."""
+    new = []
+    for p in published:
+        vid = p["youtube_id"]
+        pub = datetime.fromisoformat(p["published_at"].replace("Z", "+00:00"))
+        rec = store.setdefault(vid, {"title": p.get("title"), "vars": p.get("vars"), "checkpoints": {}})
+        for cp in due_checkpoints(pub, now, set(rec["checkpoints"])):
+            s = stats.get(vid)
+            snap = snapshot(s or {}, None if s else {k: "video bulunamadı ya da istatistik kapalı" for k in METRICS})
+            rec["checkpoints"][cp] = {"at": now.isoformat(timespec="seconds"),
+                                      "hours_after": round((now - pub).total_seconds() / 3600, 1), "metrics": snap}
+            new.append({"id": vid, "checkpoint": cp})
+    return new
+
+
+def report_md(store: dict) -> str:
+    lines = ["# Yayın ölçümleri", "", "Yalnızca API'nin verdiği değerler; verilmeyenler boş bırakıldı.", ""]
+    for vid, rec in store.items():
+        lines.append(f"## {rec.get('title')} (https://youtube.com/shorts/{vid})")
+        for cp, c in rec["checkpoints"].items():
+            m = c["metrics"]
+            lines.append(f"- {cp} ({c['hours_after']} sa): izlenme {m['views']['value']}, beğeni {m['likes']['value']}, "
+                         f"yorum {m['comments']['value']}; izlenme süresi ve abone değişimi: "
+                         f"{m['average_view_duration']['reason'] or m['average_view_duration']['value']}")
+        if not rec["checkpoints"]:
+            lines.append("- Henüz ölçüm zamanı gelmedi.")
+        lines.append("")
+    return "\n".join(lines)

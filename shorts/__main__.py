@@ -171,6 +171,25 @@ def cmd_publish(a) -> int:
     return 0
 
 
+def cmd_measure(a) -> int:
+    import os
+    from datetime import datetime, timezone
+
+    from . import performance
+    published = json.loads(Path(a.published).read_text(encoding="utf-8"))
+    store_p = Path(a.store)
+    store = json.loads(store_p.read_text(encoding="utf-8")) if store_p.exists() else {}
+    now = datetime.now(timezone.utc)
+    key = os.environ.get("YOUTUBE_API_KEY", "")
+    stats = performance.fetch_stats([p["youtube_id"] for p in published], key) if key else {}
+    new = performance.measure(published, store, now, stats)
+    store_p.parent.mkdir(parents=True, exist_ok=True)
+    store_p.write_text(json.dumps(store, ensure_ascii=False, indent=2), encoding="utf-8")
+    store_p.with_suffix(".md").write_text(performance.report_md(store), encoding="utf-8")
+    print(json.dumps({"new": new}, ensure_ascii=False))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     _load_dotenv()
     p = argparse.ArgumentParser(prog="shorts")
@@ -209,6 +228,10 @@ def main(argv: list[str] | None = None) -> int:
     pb.add_argument("--video", required=True)
     pb.add_argument("--out", default="output/yayin.json")
     pb.set_defaults(fn=cmd_publish)
+    ms = sub.add_parser("measure", help="Yayınlanan videoların 24 sa / 72 sa / 7 gün ölçümü")
+    ms.add_argument("--published", default="approved/published.json")
+    ms.add_argument("--store", default="output/olcum/olcumler.json")
+    ms.set_defaults(fn=cmd_measure)
     y = sub.add_parser("yt-check", help="YouTube anahtarlarını yükleme yapmadan dene")
     y.set_defaults(fn=cmd_yt_check)
     a = p.parse_args(argv)

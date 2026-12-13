@@ -6,10 +6,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "tarama: video bul ve düzenle; yeniden-degerlendir: ilk dört video; youtube-kontrol: yalnızca anahtar testi; onayli-yayin: Süleyman'ın onayladığı bildirimi yükle"
+        description: "tarama: video bul ve düzenle; yeniden-degerlendir: ilk dört video; youtube-kontrol: yalnızca anahtar testi; onayli-yayin: Süleyman'ın onayladığı bildirimi yükle; olcum: yayınlanan videoların 24 sa/72 sa/7 gün ölçümü"
         default: tarama
         type: choice
-        options: [tarama, yeniden-degerlendir, youtube-kontrol, onayli-yayin]
+        options: [tarama, yeniden-degerlendir, youtube-kontrol, onayli-yayin, olcum]
       manifest:
         description: "onayli-yayin için approved/ altındaki bildirim dosyası"
         default: ""
@@ -41,7 +41,7 @@ jobs:
         run: pip install -r requirements-dev.txt
 
       - name: Testler
-        if: inputs.mode != 'youtube-kontrol' && inputs.mode != 'onayli-yayin'
+        if: inputs.mode != 'youtube-kontrol' && inputs.mode != 'onayli-yayin' && inputs.mode != 'olcum'
         run: python -m pytest -q
 
       - name: YouTube anahtarlarını dene (yükleme yok)
@@ -67,6 +67,24 @@ jobs:
           git show "origin/samples:$f" > output/onayli.mp4
           python -m shorts -v publish --manifest "$MANIFEST" --video output/onayli.mp4 --out output/yayin.json
 
+      - name: Yayınlanan videoları ölç ve 'olcum' dalına yaz
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'olcum'
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          mkdir -p output/olcum
+          if git fetch -q origin olcum 2>/dev/null; then git show origin/olcum:olcumler.json > output/olcum/olcumler.json || true; fi
+          python -m shorts measure --published approved/published.json --store output/olcum/olcumler.json
+          cp output/olcum/olcumler.* /tmp/
+          git config user.name "shorts-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan olcum-tmp
+          git rm -rq --cached .
+          cp /tmp/olcumler.json /tmp/olcumler.md .
+          git add -f olcumler.json olcumler.md
+          git commit -qm "Ölçüm $(date -u +%F-%H%M)"
+          git push -qf origin HEAD:olcum
+
       # Kaynak taraması ve edit, ücretsiz Gemini kotasını harcar: her push'ta değil, elle başlatınca çalışır.
       - name: İnternetten yeniden kullanım hakkı uygun oyun videosu bul ve ilkini düzenle (yüklemesiz)
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'tarama'
@@ -83,14 +101,14 @@ jobs:
         run: python -m shorts -v reevaluate --channel channels/bulunan.yaml --list channels/ilk-dort.yaml --out output
 
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch' && inputs.mode != 'youtube-kontrol' && inputs.mode != 'onayli-yayin'
+        if: github.event_name == 'workflow_dispatch' && inputs.mode != 'youtube-kontrol' && inputs.mode != 'onayli-yayin' && inputs.mode != 'olcum'
         with:
           name: ornek-videolar
           path: output/
           retention-days: 14
 
       - name: Örnekleri 'samples' dalına koy
-        if: github.event_name == 'workflow_dispatch' && inputs.mode != 'youtube-kontrol' && inputs.mode != 'onayli-yayin'
+        if: github.event_name == 'workflow_dispatch' && inputs.mode != 'youtube-kontrol' && inputs.mode != 'onayli-yayin' && inputs.mode != 'olcum'
         run: |
           mkdir -p /tmp/samples
           cp output/discovery.json output/hazir.md output/yeniden-degerlendirme.* /tmp/samples/ 2>/dev/null || true

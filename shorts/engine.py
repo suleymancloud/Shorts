@@ -125,7 +125,8 @@ class Engine:
             try:
                 path, info = self.pool.fetch(c, found.download)
             except (ProviderError, requests.RequestException, OSError) as exc:
-                self.pool.set_exhausted(key, f"indirilemedi: {str(exc)[:120]}")
+                msg = str(exc)
+                self.pool.note_error(key, f"indirilemedi: {msg[:120]}", temporary="429" in msg, limit=1)
                 rec["note"] = f"indirilemedi: {str(exc)[:160]}"
                 return rec
             local["indirme"] += info["seconds"]
@@ -150,7 +151,7 @@ class Engine:
                 self.pool.set_exhausted(key, "kullanılmamış aday an kalmadı")
         except ffmpeg.FFmpegError as exc:
             rec["note"] = f"ffmpeg: {str(exc)[:160]}"
-            self.pool.set_exhausted(key, "video işlenemedi")
+            self.pool.note_error(key, "video işlenemedi")
         finally:
             shutil.rmtree(work, ignore_errors=True)
             for s, v in local.items():

@@ -45,13 +45,19 @@ def _safe(key: str) -> str:
 
 class Pool:
     def __init__(self, root: Path):
-        self.root = Path(root)
+        self.root = Path(root).resolve()  # ffmpeg başka dizinde çalışabilir: yol mutlak olmalı
         self.files = self.root / "files"
         self.index_path = self.root / "index.json"
         self.data = {"version": VERSION, "sources": {}}
         if self.index_path.exists():
             self.data = json.loads(self.index_path.read_text(encoding="utf-8"))
             self.data.setdefault("sources", {})
+        for e in self.sources.values():
+            why = str(e.get("exhausted_why", ""))
+            # geçici hatalar kaynağı kalıcı olarak kapatmaz (13.12 ilk çalışmadaki göreli yol hatası, HTTP 429)
+            if e.get("exhausted") and (why == "video işlenemedi" and not e.get("errors") or "429" in why):
+                e["exhausted"] = False
+                e.pop("exhausted_why", None)
 
     # ------------------------------------------------------------ kayıt
     @property
@@ -149,6 +155,16 @@ class Pool:
     def set_exhausted(self, key: str, why: str) -> None:
         self.sources[key]["exhausted"] = True
         self.sources[key]["exhausted_why"] = why
+
+    def note_error(self, key: str, why: str, *, temporary: bool = False, limit: int = 2) -> None:
+        """Geçici hata (HTTP 429 gibi) kaynağı kapatmaz; diğer hatalar `limit` kez olunca kapatır."""
+        e = self.sources[key]
+        e["last_error"] = why[:200]
+        if temporary:
+            return
+        e["errors"] = int(e.get("errors") or 0) + 1
+        if e["errors"] >= limit:
+            self.set_exhausted(key, why[:120])
 
     def open_sources(self) -> list[str]:
         return [k for k, e in self.sources.items() if not e.get("exhausted") and e.get("candidate")]

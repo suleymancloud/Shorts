@@ -127,3 +127,16 @@ def test_mid_score_event_revised_once_only(monkeypatch, tmp_path):
         assert r["status"] == "revize edildi, onay bekliyor"
     spans = sorted(tuple(r["event_range"]) for r in rep["ready"])
     assert all(b <= c for (_, b), (c, _) in zip(spans, spans[1:]))
+
+
+def test_pool_path_is_absolute_and_temporary_errors_do_not_close_source(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    pool = Pool(Path("pool"))
+    assert pool.root.is_absolute()
+    pool.add(_cand())
+    pool.note_error("p:1", "indirilemedi: HTTP 429", temporary=True)
+    assert "p:1" in pool.open_sources()
+    pool.note_error("p:1", "video işlenemedi")
+    assert "p:1" in pool.open_sources()  # bir kez daha denenir
+    pool.note_error("p:1", "video işlenemedi")
+    assert "p:1" not in pool.open_sources()

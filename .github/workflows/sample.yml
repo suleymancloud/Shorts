@@ -45,7 +45,7 @@ jobs:
         run: pip install -r requirements-dev.txt
 
       - name: Testler
-        if: inputs.mode != 'youtube-kontrol' && inputs.mode != 'onayli-yayin' && inputs.mode != 'olcum'
+        if: inputs.mode != 'youtube-kontrol' && inputs.mode != 'onayli-yayin' && inputs.mode != 'olcum' && inputs.mode != 'uretim'
         run: python -m pytest -q
 
       - name: YouTube anahtarlarını dene (yükleme yok)

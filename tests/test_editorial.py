@@ -73,10 +73,13 @@ def test_plan_opens_on_hook_and_cuts_dead_time():
 
 def test_plan_moves_late_hook_to_opening():
     data = {"_window": [0, 60], "hook": {"t": 40, "kind": "last_second_save"}, "setup_start": 20,
-            "climax_t": 41, "payoff_end": 45}
+            "climax_t": 41, "payoff_end": 45, "outcome_visible": True}
     plan = editorial.build_plan(data, [0.5] * 100, 100)
     assert plan.teaser and plan.segments[0][0] == pytest.approx(39.7)
     assert plan.segments[-1][1] == pytest.approx(45)
+    # Sonuç görünmüyorsa soğuk açılış yok; zaman sırası korunur
+    plan2 = editorial.build_plan({**data, "outcome_visible": False, "payoff_end": 50}, [0.5] * 100, 100)
+    assert not plan2.teaser and plan2.segments[0][0] == pytest.approx(39.7) and len(plan2.segments) == 1
 
 
 def test_plan_does_not_stretch_short_event():

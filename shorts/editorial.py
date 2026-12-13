@@ -308,9 +308,14 @@ def build_plan(data: dict, scores: list[float], src_duration: float) -> Plan:
     elif hook_t - setup <= 6:
         notes.append(f"giriş hook'a göre {hook_t - setup:.1f} sn kısaltıldı")
         setup = max(hook_t - 0.3, 0.0)
-    else:
+    elif data.get("outcome_visible") and payoff - hook_t >= 3:
+        # Sonuç gösteriliyorsa gerçek an başa alınır, ardından olay baştan akar (soğuk açılış)
         teaser = True
         notes.append(f"kaynağın {hook_t:.1f}. saniyesindeki gerçek an açılışa alındı")
+    else:
+        # Sonuç yoksa zaman sırası bozulmaz: kurgu doğrudan hook anında başlar
+        notes.append(f"zayıf giriş atlandı, kurgu {hook_t:.1f}. saniyedeki gerçek anla başlıyor")
+        setup = max(hook_t - 0.3, 0.0)
 
     protect = [(hook_t - 1.5, hook_t + 2.0), (climax - 2.0, climax + 2.0), (payoff - 1.5, payoff)]
     spans = [(float(x), float(y)) for x, y in (data.get("dead_spans") or [])

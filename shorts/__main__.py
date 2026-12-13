@@ -163,6 +163,14 @@ def cmd_yt_check(_a) -> int:
     return 0 if res["ok"] else 1
 
 
+def cmd_publish(a) -> int:
+    from . import publish
+    out = publish.run(Path(a.manifest), Path(a.video))
+    Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps(out, ensure_ascii=False))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     _load_dotenv()
     p = argparse.ArgumentParser(prog="shorts")
@@ -196,6 +204,11 @@ def main(argv: list[str] | None = None) -> int:
     d.add_argument("--out", default=str(ROOT / "output"))
     d.add_argument("--count", type=int, default=3, help="En fazla kaç video düzenlensin")
     d.set_defaults(fn=cmd_discover)
+    pb = sub.add_parser("publish", help="Onaylanmış bildirime göre tek videoyu yükle")
+    pb.add_argument("--manifest", required=True)
+    pb.add_argument("--video", required=True)
+    pb.add_argument("--out", default="output/yayin.json")
+    pb.set_defaults(fn=cmd_publish)
     y = sub.add_parser("yt-check", help="YouTube anahtarlarını yükleme yapmadan dene")
     y.set_defaults(fn=cmd_yt_check)
     a = p.parse_args(argv)

@@ -6,10 +6,14 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "tarama: video bul ve düzenle; yeniden-degerlendir: ilk dört video; youtube-kontrol: yalnızca anahtar testi"
+        description: "tarama: video bul ve düzenle; yeniden-degerlendir: ilk dört video; youtube-kontrol: yalnızca anahtar testi; onayli-yayin: Süleyman'ın onayladığı bildirimi yükle"
         default: tarama
         type: choice
-        options: [tarama, yeniden-degerlendir, youtube-kontrol]
+        options: [tarama, yeniden-degerlendir, youtube-kontrol, onayli-yayin]
+      manifest:
+        description: "onayli-yayin için approved/ altındaki bildirim dosyası"
+        default: ""
+        type: string
 
 concurrency:
   group: sample-${{ github.event_name }}-${{ github.ref }}
@@ -37,7 +41,7 @@ jobs:
         run: pip install -r requirements-dev.txt
 
       - name: Testler
-        if: inputs.mode != 'youtube-kontrol'
+        if: inputs.mode != 'youtube-kontrol' && inputs.mode != 'onayli-yayin'
         run: python -m pytest -q
 
       - name: YouTube anahtarlarını dene (yükleme yok)
@@ -47,6 +51,21 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python -m shorts yt-check
+
+      - name: Onaylanmış videoyu YouTube'a yükle (yalnızca approved/ bildirimi ve sha256 eşleşirse)
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'onayli-yayin' && inputs.manifest != ''
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          MANIFEST: ${{ inputs.manifest }}
+        run: |
+          case "$MANIFEST" in approved/*.json) ;; *) echo "bildirim approved/ altında olmalı"; exit 1;; esac
+          mkdir -p output
+          git fetch -q origin samples
+          f=$(python -c "import json,os;print(json.load(open(os.environ['MANIFEST']))['video_on_samples'])")
+          git show "origin/samples:$f" > output/onayli.mp4
+          python -m shorts -v publish --manifest "$MANIFEST" --video output/onayli.mp4 --out output/yayin.json
 
       # Kaynak taraması ve edit, ücretsiz Gemini kotasını harcar: her push'ta değil, elle başlatınca çalışır.
       - name: İnternetten yeniden kullanım hakkı uygun oyun videosu bul ve ilkini düzenle (yüklemesiz)
@@ -64,14 +83,14 @@ jobs:
         run: python -m shorts -v reevaluate --channel channels/bulunan.yaml --list channels/ilk-dort.yaml --out output
 
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch' && inputs.mode != 'youtube-kontrol'
+        if: github.event_name == 'workflow_dispatch' && inputs.mode != 'youtube-kontrol' && inputs.mode != 'onayli-yayin'
         with:
           name: ornek-videolar
           path: output/
           retention-days: 14
 
       - name: Örnekleri 'samples' dalına koy
-        if: github.event_name == 'workflow_dispatch' && inputs.mode != 'youtube-kontrol'
+        if: github.event_name == 'workflow_dispatch' && inputs.mode != 'youtube-kontrol' && inputs.mode != 'onayli-yayin'
         run: |
           mkdir -p /tmp/samples
           cp output/discovery.json output/hazir.md output/yeniden-degerlendirme.* /tmp/samples/ 2>/dev/null || true

@@ -25,7 +25,7 @@ permissions:
 jobs:
   sample:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
 
@@ -92,7 +92,7 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           VIMEO_TOKEN: ${{ secrets.VIMEO_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python -m shorts discover --channel channels/bulunan.yaml --edit --count 5 --report output/discovery.json
+        run: python -m shorts discover --channel channels/bulunan.yaml --edit --count 6 --report output/discovery.json
 
       - name: İlk dört videoyu yeni kurgu sistemiyle değerlendir (yüklemesiz)
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'yeniden-degerlendir'
@@ -110,7 +110,14 @@ jobs:
       - name: Örnekleri 'samples' dalına koy
         if: github.event_name == 'workflow_dispatch' && inputs.mode != 'youtube-kontrol' && inputs.mode != 'onayli-yayin' && inputs.mode != 'olcum'
         run: |
-          mkdir -p /tmp/samples
+          mkdir -p /tmp/samples /tmp/old
+          # Onay bekleyen son 3 günün videoları silinmesin
+          if git fetch -q origin samples 2>/dev/null; then
+            git --work-tree=/tmp/old checkout origin/samples -- . 2>/dev/null || true
+            keep=$(date -u -d '3 days ago' +%Y%m%d)
+            for f in /tmp/old/2*-found-*; do [ -f "$f" ] || continue; n=$(basename "$f"); [ "${n:0:8}" -ge "$keep" ] && cp "$f" /tmp/samples/; done
+            git reset -q
+          fi
           cp output/discovery.json output/hazir.md output/yeniden-degerlendirme.* /tmp/samples/ 2>/dev/null || true
           for d in output/*/; do [ -f "$d/video.mp4" ] || continue; n=$(basename "$d"); cp "$d/video.mp4" "/tmp/samples/$n.mp4"; cp "$d/report.json" "/tmp/samples/$n.json"; done
           git config user.name "shorts-bot"

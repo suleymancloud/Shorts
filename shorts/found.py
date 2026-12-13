@@ -280,7 +280,12 @@ def _status(res: dict, revised: bool = False) -> str:
     return "revize edildi, onay bekliyor" if revised else "revizyon denenemedi, onay bekliyor"
 
 
-def produce(c: Candidate, channel: Channel, src_path: Path, work: Path, *, max_windows: int = 3) -> dict:
+def _overlaps(a: float, b: float, used: list) -> bool:
+    return any(a < ub + 5 and b > ua - 5 for ua, ub in used)
+
+
+def produce(c: Candidate, channel: Channel, src_path: Path, work: Path, *, max_windows: int = 3,
+            avoid: list | None = None) -> dict:
     """Bir kaynaktan aday pencereleri dener, en iyi kurguyu (gerekirse Part 2 ile) döndürür."""
     g = (channel.games or {}).get(c.game) or {}
     label = g.get("label", c.game)
@@ -288,7 +293,9 @@ def produce(c: Candidate, channel: Channel, src_path: Path, work: Path, *, max_w
     scores = clips.activity(src, work)
     lic_ok, lic_reason = _licence(c, channel)
     attempts, best = [], None
-    for k, (a, b) in enumerate(editorial.candidate_windows(scores, n=max_windows)):
+    avoid = avoid or []
+    wins = [w for w in editorial.candidate_windows(scores, n=max_windows + 2 * len(avoid)) if not _overlaps(*w, avoid)]
+    for k, (a, b) in enumerate(wins[:max_windows]):
         try:
             data = editorial.analyze(src.path, a, b, game_key=c.game, game_label=label, title=c.title, work=work)
             editorial.gate_analysis(data)
@@ -359,7 +366,7 @@ def _report(c: Candidate, channel: Channel, res: dict, target: Path, part: int |
 
 def edit_first(channel: Channel, history: History, discovery: dict, out_dir: Path,
                *, max_tries: int = 8, skip_titles: set | None = None, skip_keys: set | None = None,
-               max_windows: int = 2, **_ignored) -> dict:
+               max_windows: int = 3, used: dict | None = None, **_ignored) -> dict:
     """Uygun adaylardan ilk güçlü kurguyu çıkarır. Zayıf adaylar atlanır; sayıya göre üretim yok."""
     tried, fallback = [], None
     skip_titles = skip_titles or set()
@@ -378,7 +385,7 @@ def edit_first(channel: Channel, history: History, discovery: dict, out_dir: Pat
         try:
             ext = Path(c.download_url.split("?")[0]).suffix or ".mp4"
             path = download(c, work / f"source{ext}")
-            out = produce(c, channel, path, work, max_windows=max_windows)
+            out = produce(c, channel, path, work, max_windows=max_windows, avoid=(used or {}).get(c.key, []))
             best = out["best"]
             if best is None:
                 tried.append({"key": c.key, "reason": "; ".join(a["reason"] for a in out["attempts"] if "reason" in a)
@@ -406,31 +413,42 @@ def edit_first(channel: Channel, history: History, discovery: dict, out_dir: Pat
     return {"status": "uygun video düzenlenemedi", "tried": tried}
 
 
+PER_SOURCE = 3  # uzun bir kaynaktan çakışmayan en fazla 3 ayrı an (Süleyman, 13.12.2026: günde en az 5 video)
+
+
 def edit_many(channel: Channel, history: History, discovery: dict, out_dir: Path, count: int = 3,
-              **_ignored) -> dict:
-    """En fazla `count` güçlü video. Kalite tutmazsa daha az video çıkar; sayı için zayıf video üretilmez."""
+              used: dict | None = None, **_ignored) -> dict:
+    """Yayına uygun en fazla `count` video. Kalite tutmazsa daha az çıkar; sayı için zayıf video üretilmez.
+    Uzun bir kaynaktan çakışmayan birden fazla an çıkabilir; daha önce yayınlanan aralıklar (`used`) atlanır."""
     ready, tried = [], []
     skip_titles: set = set()
     skip_keys: set = set()
+    used = {k: list(v) for k, v in (used or {}).items()}
     elig = list(discovery.get("eligible", []))
-    for _ in range(count):
+    okg = {k for k, g in (channel.games or {}).items() if (g or {}).get("publisher_ok")}
+    for _ in range(count * 3):
+        if sum(r["status"] in APPROVABLE for r in ready) >= count:
+            break
         used_games = [r["game"] for r in ready]
-        okg = {k for k, g in (channel.games or {}).items() if (g or {}).get("publisher_ok")}
         pool = sorted(elig, key=lambda d: (d.get("game") not in okg, used_games.count(d.get("game"))))
         rep = edit_first(channel, history, {"eligible": pool}, out_dir, max_tries=12,
-                         skip_titles=skip_titles, skip_keys=skip_keys)
+                         skip_titles=skip_titles, skip_keys=skip_keys, used=used)
         for t in rep.get("tried_before", []) + rep.get("tried", []):
             skip_keys.add(t["key"])
             tried.append(t)
         if rep.get("status") not in (*APPROVABLE, HELD):
             break
         nxt = rep.pop("series_next", None)
-        ready.append(rep)
-        if nxt:
-            ready.append(nxt)
-        skip_keys.add(rep["source"]["provider"] + ":" + rep["source"]["id"])
-        skip_titles.add(_norm(rep["source"]["title"]))
-    return {"status": f"{len(ready)} güçlü video" if ready else "güçlü video çıkmadı (zayıf adaylar atlandı)",
+        key = rep["source"]["provider"] + ":" + rep["source"]["id"]
+        for r in (rep, nxt):
+            if r:
+                ready.append(r)
+                used.setdefault(key, []).append((r["start"], r["end"]))
+        if rep["status"] not in APPROVABLE or len(used[key]) >= PER_SOURCE:
+            skip_keys.add(key)
+            skip_titles.add(_norm(rep["source"]["title"]))
+    n = sum(r["status"] in APPROVABLE for r in ready)
+    return {"status": f"{n} yayına uygun video" if n else "yayına uygun video çıkmadı (zayıf adaylar atlandı)",
             "ready": ready, "tried": tried}
 
 

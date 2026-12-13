@@ -40,6 +40,12 @@ GAME_EVENTS = {
             "1vX fight, objective fight (Lord/Turtle), tower dive, last-second save",
     "roblox": "hard obby jump, fail at the last moment, unexpected save, tense escape or chase, funny physics, "
               "reaching a checkpoint or the finish",
+    "fortnite": "final circle fight, last players standing, close build fight, elimination shown on screen, "
+                "Victory Royale banner, last-second escape from the storm",
+    "clash_royale": "tower destroyed in the last seconds, three-crown win, overtime finish, big spell or "
+                    "counter that swings the match, crown count changing",
+    "clash_of_clans": "three-star attack, last-second destruction percentage jump, town hall destroyed, "
+                      "big spell or hero ability that turns the attack",
 }
 DEFAULT_EVENTS = "surprising move, close fight, last-second save, funny mistake, real danger, multi kill, reflex moment"
 HOOK_KINDS = {"unexpected_event", "last_second_save", "hard_fight", "surprising_move", "funny_mistake",

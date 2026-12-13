@@ -61,12 +61,14 @@ Başarı ölçütü: sistemin kendi bulduğu uygun internet videosundan otomatik
   ve yeni kaynak aranır (13.12.2026'da 85 zorunluluğu kaldırıldı). Viral tahmini değildir;
   her puanın zaman damgalı gerekçesi olur; gerekçesiz puan sayılmaz. Lisans, teknik kalite ve yanıltmayan
   metadata ayrı geçti/kaldı kapılarıdır. Son karar Süleyman'ın onayıdır.
-- Yayın hedefi: ilk aşamada günde en az bir video; ilk 10-15 yayın deneme dönemi. Eşiği geçmeyen video sayı
+- Yayın hedefi: günde en az 5 video (Süleyman, 13.12.2026 19:47; önce 1'di); ilk 10-15 yayın deneme dönemi. Eşiği geçmeyen video sayı
   için üretilmez; uygun video yoksa yeni kaynak aranır; aynı klip küçük efekt değişiklikleriyle tekrar yayımlanmaz.
   Kullanım hakkı belirsiz video onay panelinde açıkça "yayına uygun değil" diye gösterilir.
 - Yayın akışı: onaylanan her video için approved/<tarih>-<ad>.json bildirimi (sha256, metadata, onay sözü) yazılır,
   sample.yml `onayli-yayin` moduyla yüklenir ve approved/published.json'a eklenir. Günlük zamanlama Claude Duet
   rutininden gelir (her gün 11:13 İstanbul): önce `olcum`, sonra `tarama`. Depoya cron eklenmez.
+- Uzun bir kaynaktan çakışmayan en fazla 3 ayrı an çıkabilir (aynı klip tekrar değil); yayınlanan aralıklar
+  approved/*.json `source` alanından okunup atlanır. samples dalı son 3 günün videolarını saklar.
 - Yayın sonrası öğrenme: 24 sa, 72 sa ve 7 gün sonra erken bırakma, ortalama izlenme süresi, izlenme yüzdesi,
   tekrar izleme, paylaşım, abone kazanımı (`shorts/performance.py`). API'nin vermediği ölçüm uydurulmaz;
   bir seferde az değişken değiştirilir.

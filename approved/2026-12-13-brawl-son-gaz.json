@@ -23,5 +23,12 @@
   },
   "platforms": [
     "youtube"
-  ]
+  ],
+  "source": {
+    "key": "internet_archive:brawlstars_2019_vinciteo00yt",
+    "range": [
+      596.9,
+      608.0
+    ]
+  }
 }

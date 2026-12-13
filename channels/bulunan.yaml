@@ -59,3 +59,21 @@ games:
     publisher_ok: true
     publisher_policy: "Epic Hayran İçeriği Politikası: hayranların web videolarında reklam geliri serbest, resmi değildir notu zorunlu, izin geri alınabilir (12.12.2026 okundu)"
     disclaimer: "Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic. Bu içerik resmi değildir ve Epic Games tarafından onaylanmamıştır."
+  clash_royale:
+    label: "Clash Royale"
+    queries: ["Clash Royale", "clashroyale"]
+    match: ["clash royale", "clashroyale"]
+    hashtags: ["clashroyale"]
+    tags: ["Clash Royale", "Supercell"]
+    publisher_ok: true
+    publisher_policy: "Supercell Hayran İçeriği Politikası tüm Supercell oyunlarını kapsar: oyun videoları serbest, reklam geliri serbest, resmi değildir notu zorunlu (13.12.2026)"
+    disclaimer: "Bu ürün resmi değildir ve Supercell tarafından onaylanmamıştır. Daha fazla bilgi için Supercell'in Hayran İçeriği Politikası: www.supercell.com/fan-content-policy"
+  clash_of_clans:
+    label: "Clash of Clans"
+    queries: ["Clash of Clans", "clashofclans"]
+    match: ["clash of clans", "clashofclans"]
+    hashtags: ["clashofclans"]
+    tags: ["Clash of Clans", "Supercell"]
+    publisher_ok: true
+    publisher_policy: "Supercell Hayran İçeriği Politikası tüm Supercell oyunlarını kapsar: oyun videoları serbest, reklam geliri serbest, resmi değildir notu zorunlu (13.12.2026)"
+    disclaimer: "Bu ürün resmi değildir ve Supercell tarafından onaylanmamıştır. Daha fazla bilgi için Supercell'in Hayran İçeriği Politikası: www.supercell.com/fan-content-policy"

@@ -132,7 +132,12 @@ def cmd_discover(a: argparse.Namespace) -> int:
     for c in rep["eligible"][:10]:
         print(f"  ✓ {c['provider']} {c['game']} {c['title'][:70]!r} {c['licence']} {c['page_url']}")
     if a.edit:
-        rep["edit"] = edit_many(channel, history, rep, Path(a.out), count=a.count)
+        used: dict = {}
+        for m in sorted((ROOT / "approved").glob("*.json")):
+            src = json.loads(m.read_text(encoding="utf-8")).get("source") if m.name != "published.json" else None
+            if src:
+                used.setdefault(src["key"], []).append(tuple(src["range"]))
+        rep["edit"] = edit_many(channel, history, rep, Path(a.out), count=a.count, used=used)
         print("Düzenleme:", rep["edit"].get("status"))
         (Path(a.out) / "hazir.md").write_text(ready_list_md(rep["edit"]), encoding="utf-8")
     out.write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")

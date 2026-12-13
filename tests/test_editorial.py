@@ -288,3 +288,23 @@ def test_part1_only_when_source_has_no_continuation(monkeypatch, tmp_path):
     assert rep.get("series", {}).get("part1_only"), rep
     assert "Part 1" in rep["metadata"]["title"]
     assert "Devamı Part 2" not in rep["metadata"]["description"]
+
+
+@needs_ffmpeg
+def test_many_clips_from_one_long_source_without_overlap(monkeypatch, tmp_path):
+    """Uzun bir kaynaktan çakışmayan birden fazla an; daha önce yayınlanan aralık atlanır."""
+    from test_clips import _fake_gameplay
+    ch = load_channel("channels/bulunan.yaml")
+    src = tmp_path / "src.mp4"
+    _fake_gameplay(src, secs=(5, 140, 5))
+    monkeypatch.setattr(found, "download", lambda c, dest: shutil.copy(src, dest) and dest)
+    monkeypatch.setattr(found.clips, "activity", lambda s, w: [0.6] * int(s.duration))
+    monkeypatch.setattr(editorial, "ask_vision", fake_vision())
+    elig = [Candidate("p", "1", "Brawl Stars gameplay", "https://x", licence="Attribution", game="brawl",
+                      download_url="https://x/f.mp4", download_allowed=True, verdict="uygun").to_dict()]
+    out = found.edit_many(ch, History(tmp_path / "h.json"), {"eligible": elig}, tmp_path / "out", count=5)
+    spans = [(r["start"], r["end"]) for r in out["ready"]]
+    assert 2 <= len(spans) <= found.PER_SOURCE, out
+    for i, (a, b) in enumerate(spans):
+        for c, d in spans[i + 1:]:
+            assert b <= c or d <= a

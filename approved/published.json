@@ -41,5 +41,49 @@
       "series": false,
       "editorial_score": 69
     }
+  },
+  {
+    "youtube_id": "slPJBKLiuX0",
+    "title": "Can 1 Ball Become 300? #shorts",
+    "published_at": "2026-12-13T20:49:47Z",
+    "manifest": "approved/2026-12-13-procedural-multiply-569204.json",
+    "vars": {
+      "category": "procedural",
+      "format": "multiply",
+      "procedural_id": "multiply-569204"
+    }
+  },
+  {
+    "youtube_id": "sQkQtQUGd88",
+    "title": "Which Ball Will Win? #shorts",
+    "published_at": "2026-12-13T20:49:49Z",
+    "manifest": "approved/2026-12-13-procedural-race-162913.json",
+    "vars": {
+      "category": "procedural",
+      "format": "race",
+      "procedural_id": "race-162913"
+    }
+  },
+  {
+    "youtube_id": "0Lao-9VTL00",
+    "title": "Will All 37 Shapes Fit? #shorts",
+    "published_at": "2026-12-13T20:49:54Z",
+    "manifest": "approved/2026-12-13-procedural-fit-163173.json",
+    "vars": {
+      "category": "procedural",
+      "format": "fit",
+      "procedural_id": "fit-163173"
+    }
+  },
+  {
+    "youtube_id": "vpZuuMS1b20",
+    "title": "Can It Break All 5 Rings? #shorts",
+    "published_at": "2026-12-13T20:50:00Z",
+    "manifest": "approved/2026-12-13-procedural-escape-518043.json",
+    "vars": {
+      "category": "procedural",
+      "format": "escape",
+      "procedural_id": "escape-518043"
+    }
   }
 ]

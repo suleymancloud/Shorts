@@ -76,6 +76,21 @@ Başarı ölçütü: sistemin kendi bulduğu uygun internet videosundan otomatik
   tekrar izleme, paylaşım, abone kazanımı (`shorts/performance.py`). API'nin vermediği ölçüm uydurulmaz;
   bir seferde az değişken değiştirilir.
 
+## Üretim modeli: tek kaynak → çok olay → toplu onay (Süleyman, 13.12.2026 18:31 UTC, değiştirme)
+
+- Her Shorts için ayrı internet taraması yapılmaz. Önce kaynak havuzundaki (`shorts/pool.py`, Actions'ta
+  `havuz` dalı + önbellek) kullanılmamış anlara bakılır; havuzda uygun olay kalmazsa yeni kaynak aranır.
+- Bir kaynak bir kez indirilir; kaynak kimliği ve sha256 havuz dizininde saklanır. Aynı dosya başka kimlikle
+  gelirse ikinci kopya tutulmaz.
+- Videonun tamamındaki hareket tepeleri aday olaydır (`shorts/engine.py`). Daha önce kullanılan bir olayla
+  çakışan kurgu render edilmeden atlanır: aynı mücadele farklı efektle ikinci video yapılmaz.
+- 65-79 puan alan olay bir kez revize edilir (pencere genişletilip yeniden kesilir), iyi olan tutulur.
+  Puan uğruna aynı sahneden benzer içerik üretilmez. Süre 7-60 sn, olaya göre; sabit değil.
+- Uygun kaynak bulunur bulunmaz analiz ve render başlar; hedef (5-10) dolunca tarama durur; toplam süre sınırı var.
+- Tarama, indirme, analiz ve render süreleri ayrı ölçülür ve onay listesine yazılır (`onay-listesi.md`).
+- Onay bekleyen kliplerin aralıkları `approved/bekleyen.json` içinde; yayınlananlar `approved/*.json`.
+- Actions dakikası harcamamak için depo değişkeni `SHORTS_RUNNER=self-hosted` ile kendi sunucusunda koşar.
+
 ## Geliştirme kuralları
 - Çalışma dalı `claude/otonom-shorts-pipeline`; `main`'e doğrudan itme ve birleştirme yok.
 - Anahtarlar yalnızca GitHub Secrets'ta; depoya gizli bilgi yazılmaz.

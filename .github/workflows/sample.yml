@@ -6,10 +6,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "tarama: video bul ve düzenle; yeniden-degerlendir: ilk dört video; youtube-kontrol: yalnızca anahtar testi; onayli-yayin: Süleyman'ın onayladığı bildirimi yükle; olcum: yayınlanan videoların 24 sa/72 sa/7 gün ölçümü"
-        default: tarama
+        description: "uretim: havuz önce, tek kaynaktan çok olay, toplu onay listesi; tarama: eski akış (video başına tarama); yeniden-degerlendir: ilk dört video; youtube-kontrol: yalnızca anahtar testi; onayli-yayin: Süleyman'ın onayladığı bildirimi yükle; olcum: yayınlanan videoların 24 sa/72 sa/7 gün ölçümü"
+        default: uretim
         type: choice
-        options: [tarama, yeniden-degerlendir, youtube-kontrol, onayli-yayin, olcum]
+        options: [uretim, tarama, yeniden-degerlendir, youtube-kontrol, onayli-yayin, olcum]
       manifest:
         description: "onayli-yayin için approved/ altındaki bildirim dosyası"
         default: ""
@@ -24,8 +24,12 @@ permissions:
 
 jobs:
   sample:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    # Kendi sunucusunda koşan bir GitHub runner kurulursa depo değişkeni SHORTS_RUNNER=self-hosted yapılır;
+    # o zaman Actions dakikası harcanmaz ve havuz diski kalıcı olur.
+    runs-on: ${{ vars.SHORTS_RUNNER || 'ubuntu-24.04' }}
+    timeout-minutes: 75
+    env:
+      SHORTS_POOL: ${{ vars.SHORTS_POOL_DIR || 'pool' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -35,7 +39,7 @@ jobs:
           cache: pip
 
       - name: ffmpeg kur
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
 
       - name: Bağımlılıklar
         run: pip install -r requirements-dev.txt
@@ -85,6 +89,42 @@ jobs:
           git commit -qm "Ölçüm $(date -u +%F-%H%M)"
           git push -qf origin HEAD:olcum
 
+      # Havuz: kaynak dosyaları önbellekte (bir kez indirilir), dizin 'havuz' dalında
+      - name: Kaynak havuzu dosyalarını önbellekten al
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'uretim' && vars.SHORTS_RUNNER == ''
+        uses: actions/cache@v4
+        with:
+          path: pool/files
+          key: havuz-${{ github.run_id }}
+          restore-keys: havuz-
+
+      - name: Tek kaynaktan çok olay üret, toplu onay listesi yaz (yüklemesiz)
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'uretim'
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          VIMEO_TOKEN: ${{ secrets.VIMEO_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          mkdir -p "$SHORTS_POOL" output
+          if git fetch -q origin havuz 2>/dev/null; then git show origin/havuz:index.json > "$SHORTS_POOL/index.json" || true; fi
+          git fetch -q origin samples 2>/dev/null && git show origin/samples:discovery.json > output/onceki-tarama.json 2>/dev/null || true
+          python -m shorts engine --channel channels/bulunan.yaml --pool "$SHORTS_POOL" --seed output/onceki-tarama.json \
+            --target 8 --budget-min 40 --out output
+
+      - name: Havuz dizinini 'havuz' dalına yaz
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.mode == 'uretim'
+        run: |
+          [ -f "$SHORTS_POOL/index.json" ] || exit 0
+          [ -f output/discovery.json ] || cp output/onceki-tarama.json output/discovery.json 2>/dev/null || true
+          git config user.name "shorts-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          i=$(git hash-object -w "$SHORTS_POOL/index.json")
+          entries="100644 blob $i\tindex.json"
+          if [ -f output/havuz.md ]; then r=$(git hash-object -w output/havuz.md); entries="$entries\n100644 blob $r\tREADME.md"; fi
+          tree=$(printf "$entries\n" | git mktree)
+          commit=$(git commit-tree "$tree" -m "Havuz $(date -u +%F-%H%M)")
+          git push -qf origin "$commit:refs/heads/havuz"
+
       # Kaynak taraması ve edit, ücretsiz Gemini kotasını harcar: her push'ta değil, elle başlatınca çalışır.
       - name: İnternetten yeniden kullanım hakkı uygun oyun videosu bul ve ilkini düzenle (yüklemesiz)
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'tarama'
@@ -118,7 +158,7 @@ jobs:
             for f in /tmp/old/2*-found-*; do [ -f "$f" ] || continue; n=$(basename "$f"); [ "${n:0:8}" -ge "$keep" ] && cp "$f" /tmp/samples/; done
             git reset -q
           fi
-          cp output/discovery.json output/hazir.md output/yeniden-degerlendirme.* /tmp/samples/ 2>/dev/null || true
+          cp output/discovery.json output/hazir.md output/yeniden-degerlendirme.* output/onay-listesi.* output/havuz.md /tmp/samples/ 2>/dev/null || true
           for d in output/*/; do [ -f "$d/video.mp4" ] || continue; n=$(basename "$d"); cp "$d/video.mp4" "/tmp/samples/$n.mp4"; cp "$d/report.json" "/tmp/samples/$n.json"; done
           git config user.name "shorts-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

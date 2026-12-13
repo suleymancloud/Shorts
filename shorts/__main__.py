@@ -145,6 +145,34 @@ def cmd_discover(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_engine(a: argparse.Namespace) -> int:
+    """Tek kaynak → çok olay → çok render → toplu onay (havuz önce, gerekirse tarama)."""
+    import json
+
+    from .engine import Engine, approval_list_md, seed_from_discovery, seed_used
+    from .pool import Pool
+    from .state import History
+
+    channel = load_channel(a.channel)
+    pool = Pool(Path(a.pool))
+    if a.seed and Path(a.seed).exists():
+        n = seed_from_discovery(pool, json.loads(Path(a.seed).read_text(encoding="utf-8")))
+        print(f"Havuza önceki taramadan {n} kaynak eklendi (yeniden tarama yok)")
+    seed_used(pool, ROOT)
+    pool.save()
+    provs = [x.strip() for x in (a.providers or "").split(",") if x.strip()]
+    eng = Engine(channel, History(), pool, Path(a.out), target=a.target, per_source=a.per_source,
+                 budget_s=a.budget_min * 60)
+    rep = eng.run(providers=provs, scan=not a.no_scan)
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "onay-listesi.json").write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
+    (out / "onay-listesi.md").write_text(approval_list_md(rep), encoding="utf-8")
+    (out / "havuz.md").write_text(pool.summary_md(), encoding="utf-8")
+    print(approval_list_md(rep))
+    return 0
+
+
 def cmd_reevaluate(a: argparse.Namespace) -> int:
     from .reevaluate import run, save
 
@@ -228,6 +256,17 @@ def main(argv: list[str] | None = None) -> int:
     d.add_argument("--out", default=str(ROOT / "output"))
     d.add_argument("--count", type=int, default=3, help="En fazla kaç video düzenlensin")
     d.set_defaults(fn=cmd_discover)
+    en = sub.add_parser("engine", help="Tek kaynaktan çok olay: havuz önce, gerekirse tarama; toplu onay listesi")
+    en.add_argument("--channel", default="channels/bulunan.yaml")
+    en.add_argument("--pool", default=str(ROOT / "pool"))
+    en.add_argument("--seed", help="Önceki tarama raporu (discovery.json): kaynakları yeniden taramadan havuza ekler")
+    en.add_argument("--providers", default="internet_archive,peertube,wikimedia_commons,vimeo,youtube,dailymotion")
+    en.add_argument("--no-scan", action="store_true", help="Yalnızca havuzdaki kaynaklar")
+    en.add_argument("--target", type=int, default=8, help="Onaya sunulacak Shorts hedefi")
+    en.add_argument("--per-source", type=int, default=12, help="Bir kaynaktan en fazla kaç onaylık Shorts")
+    en.add_argument("--budget-min", type=float, default=40, help="Toplam süre sınırı (dakika)")
+    en.add_argument("--out", default=str(ROOT / "output"))
+    en.set_defaults(fn=cmd_engine)
     pb = sub.add_parser("publish", help="Onaylanmış bildirime göre tek videoyu yükle")
     pb.add_argument("--manifest", required=True)
     pb.add_argument("--video", required=True)

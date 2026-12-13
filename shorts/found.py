@@ -12,6 +12,7 @@ import logging
 import re
 import shutil
 import tempfile
+import time
 from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
@@ -232,18 +233,33 @@ def build_metadata(c: Candidate, channel: Channel, start: int, end: int,
                     str(channel.category_id), channel.language)
 
 
+class SameEvent(editorial.EditorialError):
+    """Kurgu, aynı kaynaktan daha önce kullanılan bir olayla çakışıyor."""
+
+
 def _cut(c: Candidate, channel: Channel, src: clips.Source, scores: list[float], data: dict, work: Path,
-         name: str, licence_ok: bool, licence_reason: str) -> dict:
-    """Analizden kurguya, incelemeye, puana ve kapılara: bir pencerenin tam sonucu."""
+         name: str, licence_ok: bool, licence_reason: str, avoid: list | None = None,
+         timings: dict | None = None) -> dict:
+    """Analizden kurguya, incelemeye, puana ve kapılara: bir pencerenin tam sonucu.
+    `avoid` verilirse kurgu bu aralıklarla çakıştığında render yapılmadan SameEvent atılır."""
     g = (channel.games or {}).get(c.game) or {}
     label = g.get("label", c.game)
     plan = editorial.build_plan(data, scores, src.duration)
+    lo, hi = plan.segments[0][0], plan.segments[-1][1]
+    if avoid and any(lo < ub and hi > ua for ua, ub in avoid):
+        raise SameEvent(f"aynı olay: {lo:.0f}-{hi:.0f} sn daha önce kullanılan bir klip ile çakışıyor")
     video = work / name / "video.mp4"
+    t = time.monotonic()
     layout = editorial.render_plan(src, plan, channel, video)
     sig = editorial.edit_signals(video, work)
+    if timings is not None:
+        timings["render"] = timings.get("render", 0.0) + time.monotonic() - t
+    t = time.monotonic()
     rev = editorial.review(video, game_label=label, total=plan.total,
                            hook=str((data.get("hook") or {}).get("what", "")), outcome=data.get("outcome", ""),
                            work=work)
+    if timings is not None:
+        timings["analiz"] = timings.get("analiz", 0.0) + time.monotonic() - t
     sc = editorial.score(rev, sig)
     tl = editorial.titles(rev, data, label, c.title)
     gt = editorial.gates(licence_ok=licence_ok, licence_reason=licence_reason, signals=sig, tl=tl,

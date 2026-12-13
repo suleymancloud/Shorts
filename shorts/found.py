@@ -208,7 +208,8 @@ def credit_line(c: Candidate) -> str:
 
 def build_metadata(c: Candidate, channel: Channel, start: int, end: int,
                    check: dict | None = None, part: int | None = None, *, titles: dict | None = None,
-                   desc: str | None = None, segments: list | None = None, has_next: bool = True) -> Metadata:
+                   desc: str | None = None, segments: list | None = None, has_next: bool = True,
+                   tags: list[str] | None = None) -> Metadata:
     g = (channel.games or {}).get(c.game) or {}
     label = g.get("label", c.game)
     src_title = re.sub(r"\s+", " ", re.sub(r"[_]+", " ", c.title)).strip()
@@ -234,12 +235,16 @@ def build_metadata(c: Candidate, channel: Channel, start: int, end: int,
         first += " Devamı Part 2'de."
     elif part == 2:
         first = f"Part 1'in devamı. {first}"
-    parts = [first, credit, " ".join(hashtags[:4]), str(g.get("disclaimer", "")).strip()]
-    tags: list[str] = []
-    for t in [*g.get("tags", []), *channel.tags]:
-        if t and t.lower() not in {x.lower() for x in tags}:
-            tags.append(t)
-    return Metadata(title[:100], "\n\n".join(p for p in parts if p)[:4900], tags,
+    # İncelemenin ekranda doğrulanan etiketlerinden ikisi hashtag olur (karakter, mod ya da olay)
+    base = {t.lower() for t in [*g.get("tags", []), *channel.tags]}
+    extra = [f"#{re.sub(r'[^0-9a-zçğıöşü]', '', t.lower())}" for t in (tags or []) if t.lower() not in base]
+    hashtags = list(dict.fromkeys([*hashtags[:2], *[h for h in extra if len(h) > 2][:2], *hashtags[2:]]))
+    parts = [first, credit, " ".join(hashtags[:5]), str(g.get("disclaimer", "")).strip()]
+    tags_out: list[str] = []
+    for t in [*(tags or []), *g.get("tags", []), *channel.tags]:
+        if t and t.lower() not in {x.lower() for x in tags_out}:
+            tags_out.append(t)
+    return Metadata(title[:100], "\n\n".join(p for p in parts if p)[:4900], tags_out[:15],
                     str(channel.category_id), channel.language)
 
 
@@ -275,7 +280,8 @@ def _cut(c: Candidate, channel: Channel, src: clips.Source, scores: list[float],
     gt = editorial.gates(licence_ok=licence_ok, licence_reason=licence_reason, signals=sig, tl=tl,
                          disclaimer=str(g.get("disclaimer", "")), has_audio=src.has_audio)
     return {"analysis": data, "plan": plan.to_dict(), "plan_obj": plan, "review": rev, "signals": sig, "score": sc,
-            "titles": tl, "gates": gt, "desc": editorial.description_line(rev, data, c.title), "video": str(video),
+            "titles": tl, "gates": gt, "desc": editorial.description_line(rev, data, c.title),
+            "tags": editorial.tag_list(rev, data, c.title, [*g.get("tags", []), *channel.tags]), "video": str(video),
             "layout": layout}
 
 
@@ -369,7 +375,7 @@ def _report(c: Candidate, channel: Channel, res: dict, target: Path, part: int |
     shutil.move(res["video"], target / "video.mp4")
     meta = build_metadata(c, channel, int(plan.segments[0][0]), int(round(plan.segments[-1][1])), res["analysis"],
                           part=part, titles=res["titles"], desc=res["desc"], segments=plan.segments,
-                          has_next=has_next)
+                          has_next=has_next, tags=res.get("tags"))
     rep = {
         "status": res["status"],
         "publish_ready": res["status"] in APPROVABLE,

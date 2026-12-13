@@ -102,7 +102,10 @@ Score it like a strict editor (this is not a viral prediction):
 "titles": {{"seo": "Turkish search title with game, character and event, max 60 chars",
   "curiosity": "Turkish curiosity title, max 55 chars, one emoji allowed",
   "community": "Turkish community/discussion title, max 55 chars"}},
-"description_tr": "one or two Turkish sentences using game, character and event words, max 200 chars, no hashtags",
+"description_tr": "two Turkish sentences, max 220 chars, no hashtags: first a curiosity hook about the visible
+  moment using game, character and event words; second a question that invites a comment (what would the viewer do,
+  who would win, was it luck or skill)",
+"tags": "5-8 short search tags (Turkish or English) for the game, the visible characters or mode and the event",
 Title rules: state only events visible in the frames; no invented numbers, "1v5", kills, wins or ranks; never
 "part" or "bölüm"; short and natural."""
 
@@ -523,6 +526,28 @@ def description_line(rev: dict, data: dict, src_title: str) -> str | None:
     if any(c.lower().replace(" ", "") not in ev.replace(" ", "") for c in hooks.CLAIM_RE.findall(t)):
         return None
     return t[:220]
+
+
+GENERIC_TAGS = {"gameplay", "oyun", "oyun anı", "mobile game", "mobil oyun", "highlights", "clutch", "epic",
+                "funny", "komik", "win", "fail", "moment", "shorts", "gaming", "esports", "pro", "1v1"}
+
+
+def tag_list(rev: dict, data: dict, src_title: str, base: list[str]) -> list[str]:
+    """Oyunun sabit etiketleri + incelemenin önerdiği etiketlerden ekranda görünenler (kanıt metninde geçen ya da
+    genel oyun kelimesi olanlar). Görüntüde olmayan karakter veya olay etiketi eklenmez."""
+    ev = evidence(data, rev, src_title).replace(" ", "")
+    out: list[str] = []
+    seen: set[str] = set()
+    for t in [*base, *(rev.get("tags") or [])]:
+        t = re.sub(r"[#\n\r]", "", str(t)).strip()[:30]
+        k = t.lower()
+        if not t or k in seen:
+            continue
+        if t not in base and k not in GENERIC_TAGS and any(w not in ev for w in k.split()):
+            continue
+        seen.add(k)
+        out.append(t)
+    return out[:12]
 
 
 def gates(*, licence_ok: bool, licence_reason: str, signals: dict, tl: dict, disclaimer: str,

@@ -130,5 +130,23 @@
       "editorial_score": 66,
       "description_style": "merak+soru"
     }
+  },
+  {
+    "youtube_id": "SA-wvWHtOtY",
+    "published_at": "2026-12-14T17:06:26Z",
+    "title": "Bu Miya'yı Kimse Durduramadı! 😱 Vahşi Penta Kill #shorts",
+    "manifest": "approved/2026-12-14-mlbb-miya-vahsi.json",
+    "vars": {
+      "game": "mlbb",
+      "category": "oyun",
+      "length_bucket": "30-60",
+      "title_type": "hook",
+      "series": false,
+      "editorial_score": null,
+      "description_style": "merak+soru",
+      "source": "kendi-kayit",
+      "hook": "son-5sn-basa",
+      "end_card": "takip-et"
+    }
   }
 ]

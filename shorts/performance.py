@@ -81,9 +81,15 @@ def measure(published: list[dict], store: dict, now: datetime, stats: dict[str, 
         vid = p["youtube_id"]
         pub = datetime.fromisoformat(p["published_at"].replace("Z", "+00:00"))
         rec = store.setdefault(vid, {"title": p.get("title"), "vars": p.get("vars"), "checkpoints": {}})
-        for cp in due_checkpoints(pub, now, set(rec["checkpoints"])):
-            s = stats.get(vid)
-            snap = snapshot(s or {}, None if s else {k: "video bulunamadı ya da istatistik kapalı" for k in METRICS})
+        s = stats.get(vid)
+        if not s:
+            # İstatistik gelmediyse (API anahtarı yok ya da video bulunamadı) kontrol noktası boş kaydedilmez;
+            # bir sonraki ölçümde yeniden denenir.
+            continue
+        done = {k for k, c in rec["checkpoints"].items()
+                if ((c.get("metrics") or {}).get("views") or {}).get("value") is not None}
+        for cp in due_checkpoints(pub, now, done):
+            snap = snapshot(s)
             rec["checkpoints"][cp] = {"at": now.isoformat(timespec="seconds"),
                                       "hours_after": round((now - pub).total_seconds() / 3600, 1), "metrics": snap}
             new.append({"id": vid, "checkpoint": cp})

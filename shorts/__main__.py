@@ -215,6 +215,9 @@ def cmd_measure(a) -> int:
     now = datetime.now(timezone.utc)
     key = os.environ.get("YOUTUBE_API_KEY", "")
     stats = performance.fetch_stats([p["youtube_id"] for p in published], key) if key else {}
+    if not key:
+        print("YOUTUBE_API_KEY tanımlı değil: izlenme/beğeni/yorum alınamadı, kontrol noktaları sonraki ölçüme kaldı",
+              file=sys.stderr)
     new = performance.measure(published, store, now, stats)
     store_p.parent.mkdir(parents=True, exist_ok=True)
     store_p.write_text(json.dumps(store, ensure_ascii=False, indent=2), encoding="utf-8")

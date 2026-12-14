@@ -24,3 +24,18 @@ def test_experiment_vars():
     v = performance.experiment_vars(rep)
     assert v == {"game": "brawl", "hook_kind": "hard_fight", "length_bucket": "7-15 sn", "title_type": "curiosity",
                  "series": False, "editorial_score": 88}
+
+
+def test_measure_without_stats_keeps_checkpoint_due():
+    from datetime import datetime, timezone
+    from shorts.performance import measure
+    pub = [{"youtube_id": "abc", "published_at": "2026-12-13T16:07:00Z", "title": "t", "vars": {}}]
+    now = datetime(2026, 12, 14, 17, 0, tzinfo=timezone.utc)
+    store: dict = {}
+    assert measure(pub, store, now, {}) == []
+    assert store["abc"]["checkpoints"] == {}
+    # an earlier empty checkpoint is retried once stats exist
+    store["abc"]["checkpoints"]["24h"] = {"metrics": {"views": {"value": None, "reason": "video bulunamadı ya da istatistik kapalı"}}}
+    new = measure(pub, store, now, {"abc": {"views": 12, "likes": 1, "comments": 0}})
+    assert new == [{"id": "abc", "checkpoint": "24h"}]
+    assert store["abc"]["checkpoints"]["24h"]["metrics"]["views"]["value"] == 12

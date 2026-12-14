@@ -19,6 +19,6 @@ def test_measure_records_due_checkpoints_once():
 def test_measure_never_invents_missing_stats():
     store = {}
     now = datetime(2026, 12, 21, 0, 0, tzinfo=timezone.utc)
-    new = performance.measure(PUB, store, now, {})
-    assert {n["checkpoint"] for n in new} == {"24h", "72h", "7d"}
-    assert all(v["value"] is None for v in store["v1"]["checkpoints"]["7d"]["metrics"].values())
+    # İstatistik yoksa hiçbir değer uydurulmaz ve kontrol noktası boş kaydedilmez (sonra yeniden denenir).
+    assert performance.measure(PUB, store, now, {}) == []
+    assert store["v1"]["checkpoints"] == {}

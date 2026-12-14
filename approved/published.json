@@ -85,5 +85,50 @@
       "format": "escape",
       "procedural_id": "escape-518043"
     }
+  },
+  {
+    "youtube_id": "GgGDEO6HJUQ",
+    "published_at": "2026-12-14T05:14:28Z",
+    "title": "Brawl Stars: Kale önünde kimler kapışıyor? 😱 #shorts",
+    "manifest": "approved/2026-12-14-brawl-ball-kale-onu.json",
+    "vars": {
+      "game": "brawl",
+      "category": "oyun",
+      "length_bucket": "7-15",
+      "title_type": "curiosity",
+      "series": false,
+      "editorial_score": 71,
+      "description_style": "merak+soru"
+    }
+  },
+  {
+    "youtube_id": "PTgDekn3-sE",
+    "published_at": "2026-12-14T05:13:26Z",
+    "title": "Brawl Stars: Siege robotu durdurulabilecek mi? 🤖 #shorts",
+    "manifest": "approved/2026-12-14-brawl-siege-robot.json",
+    "vars": {
+      "game": "brawl",
+      "category": "oyun",
+      "length_bucket": "30-60",
+      "title_type": "curiosity",
+      "series": false,
+      "editorial_score": 70,
+      "description_style": "merak+soru"
+    }
+  },
+  {
+    "youtube_id": "nEWgvY5Hd1M",
+    "published_at": "2026-12-14T05:14:32Z",
+    "title": "Brawl Stars: Showdown çölünde kim ayakta kalacak? 🎯 #shorts",
+    "manifest": "approved/2026-12-14-brawl-showdown-col.json",
+    "vars": {
+      "game": "brawl",
+      "category": "oyun",
+      "length_bucket": "30-60",
+      "title_type": "curiosity",
+      "series": false,
+      "editorial_score": 66,
+      "description_style": "merak+soru"
+    }
   }
 ]

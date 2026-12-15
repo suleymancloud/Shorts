@@ -148,5 +148,35 @@
       "hook": "son-5sn-basa",
       "end_card": "takip-et"
     }
+  },
+  {
+    "youtube_id": "_yFsBeZ5gro",
+    "published_at": "2026-12-15T08:34:00Z",
+    "title": "Brawl Stars: Frank son çatışmada hayatta kalabilecek mi? 💥 #shorts",
+    "manifest": "approved/2026-12-14-brawl-frank-son-catisma.json",
+    "vars": {
+      "game": "brawl",
+      "category": "oyun",
+      "length_bucket": "7-15",
+      "title_type": "curiosity",
+      "series": false,
+      "editorial_score": 65,
+      "description_style": "merak+soru"
+    }
+  },
+  {
+    "youtube_id": "D5nuTXECLaE",
+    "published_at": "2026-12-15T08:34:00Z",
+    "title": "Brawl Stars: Engellerin arasında sıkışan rakip kaçamadı 💥 #shorts",
+    "manifest": "approved/2026-12-14-brawl-engel-arasi.json",
+    "vars": {
+      "game": "brawl",
+      "category": "oyun",
+      "length_bucket": "7-15",
+      "title_type": "curiosity",
+      "series": false,
+      "editorial_score": 65,
+      "description_style": "merak+soru"
+    }
   }
 ]

@@ -117,6 +117,10 @@ class Engine:
         rec = {"key": key, "title": c.title, "game": c.game, "events": 0, "approvable": 0, "held": 0,
                "low": 0, "skipped_same": 0, "failed": 0, "timings": {}}
         self.sources_log.append(rec)
+        if found.UNSAFE_RE.search(c.title or ""):
+            self.pool.set_exhausted(key, "uygunsuz içerik (başlık)")
+            rec["note"] = "atlandı: uygunsuz içerik"
+            return rec
         if found.MOD_RE.search(c.title or ""):
             self.pool.set_exhausted(key, "modlu ya da özel sunucu oyunu")
             rec["note"] = "atlandı: modlu ya da özel sunucu"

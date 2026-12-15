@@ -153,3 +153,10 @@ def test_run_only_selected_games(monkeypatch, tmp_path):
     monkeypatch.setattr(eng, "process", lambda key: seen.append(key))
     eng.run(scan=False, games={"roblox"})
     assert seen == ["p:2"]
+
+
+def test_unsafe_titles_never_processed():
+    for t in ["F*cking My Sister In Roblox", "Ronnie Mcnutt ( Roblox Animation)", "roblox nsfw"]:
+        assert found.UNSAFE_RE.search(t), t
+    for t in ["Roblox obby gameplay", "Brawl Stars funny moments", "Roblox Doors", "Fall Guys"]:
+        assert not found.UNSAFE_RE.search(t), t

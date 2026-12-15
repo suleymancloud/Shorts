@@ -189,6 +189,8 @@ def render_plain(src: clips.Source, start: float, length: float, channel: Channe
 
 
 MOD_RE = re.compile(r"\b(mod|modded|moddato|modlu|mods|private server|özel sunucu|null'?s|hack|hile)\b", re.I)
+# Cinsel, şok edici ya da intihar içerikli kaynaklar hiç indirilmez (başlığa göre; 15.12.2026)
+UNSAFE_RE = re.compile(r"(f[\W_]*[u*][\W_]*c?k(?:ing)?|\bsex|nsfw|porn|nude|hentai|\bgore\b|suicide|intihar|ronnie\s*mc\s*nutt)", re.I)
 
 
 def _segments_note(segments) -> str:
@@ -412,6 +414,9 @@ def edit_first(channel: Channel, history: History, discovery: dict, out_dir: Pat
         if _norm(d.get("title", "")) in skip_titles or d.get("provider", "") + ":" + d.get("id", "") in skip_keys:
             continue
         c = Candidate(**d)
+        if UNSAFE_RE.search(c.title or ""):
+            tried.append({"key": c.key, "reason": "atlandı: uygunsuz içerik"})
+            continue
         if MOD_RE.search(c.title or ""):
             tried.append({"key": c.key, "reason": "beklet: modlu ya da özel sunucu oyunu (yayıncı kuralına aykırı olabilir)"})
             continue

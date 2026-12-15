@@ -6,10 +6,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "uretim: havuz önce, tek kaynaktan çok olay, toplu onay listesi; tarama: eski akış (video başına tarama); yeniden-degerlendir: ilk dört video; youtube-kontrol: yalnızca anahtar testi; onayli-yayin: Süleyman'ın onayladığı bildirimi yükle; olcum: yayınlanan videoların 24 sa/72 sa/7 gün ölçümü"
+        description: "uretim: havuz önce, tek kaynaktan çok olay, toplu onay listesi; tarama: eski akış (video başına tarama); yeniden-degerlendir: ilk dört video; youtube-kontrol: yalnızca anahtar testi; onayli-yayin: Süleyman'ın onayladığı bildirimi yükle; olcum: yayınlanan videoların 24 sa/72 sa/7 gün ölçümü; gorsel-kontrol: görsel inceleme modellerini küçük bir test görseliyle dene"
         default: uretim
         type: choice
-        options: [uretim, tarama, yeniden-degerlendir, youtube-kontrol, onayli-yayin, olcum]
+        options: [uretim, tarama, yeniden-degerlendir, youtube-kontrol, onayli-yayin, olcum, gorsel-kontrol]
       manifest:
         description: "onayli-yayin için approved/ altındaki bildirim dosyası"
         default: ""
@@ -57,8 +57,15 @@ jobs:
         run: pip install -r requirements-dev.txt
 
       - name: Testler
-        if: inputs.mode != 'youtube-kontrol' && inputs.mode != 'onayli-yayin' && inputs.mode != 'olcum' && inputs.mode != 'uretim'
+        if: inputs.mode != 'youtube-kontrol' && inputs.mode != 'onayli-yayin' && inputs.mode != 'olcum' && inputs.mode != 'uretim' && inputs.mode != 'gorsel-kontrol'
         run: python -m pytest -q
+
+      - name: Görsel inceleme modellerini dene (yükleme yok)
+        if: inputs.mode == 'gorsel-kontrol'
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m shorts vision-check
 
       - name: YouTube anahtarlarını dene (yükleme yok)
         if: inputs.mode == 'youtube-kontrol'
@@ -157,14 +164,14 @@ jobs:
         run: python -m shorts -v reevaluate --channel channels/bulunan.yaml --list channels/ilk-dort.yaml --out output
 
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch' && inputs.mode != 'youtube-kontrol' && inputs.mode != 'onayli-yayin' && inputs.mode != 'olcum'
+        if: github.event_name == 'workflow_dispatch' && inputs.mode != 'youtube-kontrol' && inputs.mode != 'onayli-yayin' && inputs.mode != 'olcum' && inputs.mode != 'gorsel-kontrol'
         with:
           name: ornek-videolar
           path: output/
           retention-days: 14
 
       - name: Örnekleri 'samples' dalına koy
-        if: github.event_name == 'workflow_dispatch' && inputs.mode != 'youtube-kontrol' && inputs.mode != 'onayli-yayin' && inputs.mode != 'olcum'
+        if: github.event_name == 'workflow_dispatch' && inputs.mode != 'youtube-kontrol' && inputs.mode != 'onayli-yayin' && inputs.mode != 'olcum' && inputs.mode != 'gorsel-kontrol'
         run: |
           mkdir -p /tmp/samples /tmp/old
           # Onay bekleyen son 3 günün videoları silinmesin

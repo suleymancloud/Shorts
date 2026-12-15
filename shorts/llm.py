@@ -80,6 +80,10 @@ class LLMClient:
                         self.model = payload["model"] = newer
                         self._switched = True
                         r = requests.post(url, json=payload, headers=headers, timeout=self.timeout)
+                if r.status_code in (404, 410) and self.max_image_bytes:
+                    # Görsel model bu uçta yok ya da emekli: tekrar denemeden sıradakine geçilsin
+                    _EXHAUSTED.add(self.model)
+                    raise LLMUnavailable(f"{self.name} {self.model} HTTP {r.status_code}: {r.text[:300]}")
                 if r.status_code == 404 and self._switched:
                     # Listede görünen ama bu anahtarla çağrılamayan model: sıradakine geç
                     _EXHAUSTED.add(self.model)
@@ -104,6 +108,8 @@ class LLMClient:
                     raise RuntimeError(f"{self.name} HTTP {r.status_code}: {r.text[:200]}")
                 r.raise_for_status()
                 return r.json()["choices"][0]["message"].get("content") or ""
+            except LLMUnavailable:
+                raise
             except Exception as exc:  # noqa: BLE001
                 last = exc
                 log.warning("%s deneme %d başarısız: %s", self.name, attempt + 1, str(exc)[:200])
@@ -207,8 +213,10 @@ def vision_clients() -> list[LLMClient]:
     clients: list[LLMClient] = []
     for name in order:
         if name == "nvidia" and env("NVIDIA_API_KEY"):
-            models = [m for m in (env("NVIDIA_VISION_MODEL") or "").split(",") if m.strip()]
-            for m in dict.fromkeys([*(x.strip() for x in models), *NVIDIA_VISION_MODELS]):
+            models = [m.strip() for m in (env("NVIDIA_VISION_MODEL") or "").split(",") if m.strip()]
+            for m in dict.fromkeys([*models, *nvidia_vision_models(env("NVIDIA_API_KEY") or "")]):
+                if m in _EXHAUSTED:
+                    continue
                 clients.append(LLMClient("nvidia", PRESETS["nvidia"][0], env("NVIDIA_API_KEY") or "", m,
                                          _switched=True, max_image_bytes=NVIDIA_MAX_IMAGE_BYTES))
         elif name == "gemini" and env("GEMINI_API_KEY"):
@@ -218,6 +226,44 @@ def vision_clients() -> list[LLMClient]:
             clients.append(LLMClient("custom", env("LLM_BASE_URL") or "", env("LLM_API_KEY") or "",
                                      env("LLM_MODEL", "gpt-4o-mini") or ""))
     return clients
+
+
+_VL_RE = re.compile(r"(?:^|[-/_.])(?:vl|vlm|vision|omni|multimodal|maverick|scout|pixtral)(?:$|[-/_.\d])|"
+                    r"mistral-(?:large|medium|small)-3|ministral-3|gemma-[34]|qwen\d(?:\.\d)?-vl|kimi-k2\.5|"
+                    r"cosmos-reason", re.I)
+_VL_SKIP = re.compile(r"embed|rerank|guard|safety|parse|ocr|retriever|clip|siglip|tts|asr|audio|reward|nv-dinov|"
+                      r"grounding|segment|detector|paddle|deplot|kosmos|neva-22b|fuyu", re.I)
+_VL_LIST: dict = {}
+
+
+def pick_vision_ids(ids: list[str]) -> list[str]:
+    """NVIDIA katalog listesinden görsel girdi alması muhtemel sohbet modellerini sırala:
+    önce bilinen iyi modeller (bulunanlar), sonra adı görsel modele benzeyenler, büyükten küçüğe."""
+    known = [m for m in NVIDIA_VISION_MODELS if m in ids]
+    rest = [i for i in ids if i not in known and _VL_RE.search(i) and not _VL_SKIP.search(i)]
+
+    def size(i: str) -> float:
+        m = re.findall(r"(\d+(?:\.\d+)?)b(?![a-z])", i.lower())
+        return float(m[0]) if m else 0.0
+
+    rest.sort(key=lambda i: (-size(i), i))
+    return known + rest
+
+
+def nvidia_vision_models(api_key: str) -> list[str]:
+    """Anahtarla erişilebilen NVIDIA modellerinden görsel olanlar; liste alınamazsa sabit liste."""
+    if "ids" not in _VL_LIST:
+        ids: list[str] = []
+        try:
+            r = requests.get(PRESETS["nvidia"][0] + "/models", headers={"Authorization": f"Bearer {api_key}"},
+                             timeout=30)
+            r.raise_for_status()
+            ids = [str(m.get("id", "")) for m in r.json().get("data", [])]
+        except Exception as exc:  # noqa: BLE001
+            log.warning("nvidia model listesi alınamadı: %s", exc)
+        _VL_LIST["ids"] = pick_vision_ids(ids) if ids else list(NVIDIA_VISION_MODELS)
+        log.info("nvidia görsel model adayları: %s", ", ".join(_VL_LIST["ids"][:12]))
+    return list(_VL_LIST["ids"])
 
 
 def fit_images(content: list, max_bytes: int) -> list:
@@ -251,4 +297,32 @@ def fit_images(content: list, max_bytes: int) -> list:
             im = im.resize((max(32, int(im.width * 0.8)), max(32, int(im.height * 0.8))))
         out.append({"type": "image_url",
                     "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(data).decode()}})
+    return out
+
+
+def vision_check(limit: int = 12) -> list[tuple[str, str, str]]:
+    """Görsel istemcileri küçük bir test görseliyle dener: (sağlayıcı, model, sonuç). Anahtar yazdırılmaz."""
+    import base64
+    import io
+
+    from PIL import Image, ImageDraw, ImageFont
+
+    im = Image.new("RGB", (320, 160), "white")
+    d = ImageDraw.Draw(im)
+    try:
+        font = ImageFont.truetype("DejaVuSans-Bold.ttf", 72)
+    except OSError:
+        font = ImageFont.load_default()
+    d.text((60, 40), "47", fill="black", font=font)
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=85)
+    content = [{"type": "text", "text": "What number is written in the image? Answer with digits only."},
+               {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()}}]
+    out = []
+    for c in vision_clients()[:limit]:
+        try:
+            ans = (c.chat("You read images.", content, temperature=0.0, retries=1) or "").strip()
+            out.append((c.name, c.model, "çalışıyor" if "47" in ans else f"cevap yanlış: {ans[:40]!r}"))
+        except Exception as exc:  # noqa: BLE001
+            out.append((c.name, c.model, f"hata: {str(exc)[:160]}"))
     return out

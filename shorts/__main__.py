@@ -203,6 +203,18 @@ def cmd_yt_check(_a) -> int:
     return 0 if res["ok"] else 1
 
 
+def cmd_vision_check(_a) -> int:
+    from .llm import vision_check
+
+    rows = vision_check()
+    if not rows:
+        print("Görsel inceleme anahtarı yok (NVIDIA_API_KEY / GEMINI_API_KEY)")
+        return 1
+    for prov, model, res in rows:
+        print(f"{prov:7} {model:55} {res}")
+    return 0 if any(r[2] == "çalışıyor" for r in rows) else 1
+
+
 def cmd_publish(a) -> int:
     from . import publish
     out = publish.run(Path(a.manifest), Path(a.video))
@@ -313,6 +325,8 @@ def main(argv: list[str] | None = None) -> int:
     pr.add_argument("--hd", default="", help="Kayıttaki bir videoyu 1080x1920 yeniden üret")
     pr.add_argument("--out", default="out/procedural")
     pr.set_defaults(fn=cmd_procedural)
+    vc = sub.add_parser("vision-check", help="Görsel inceleme modellerini küçük bir test görseliyle dene")
+    vc.set_defaults(fn=cmd_vision_check)
     y = sub.add_parser("yt-check", help="YouTube anahtarlarını yükleme yapmadan dene")
     y.set_defaults(fn=cmd_yt_check)
     a = p.parse_args(argv)

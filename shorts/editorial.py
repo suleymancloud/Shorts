@@ -24,7 +24,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 from . import ffmpeg, hooks
-from .llm import LLMUnavailable, available_clients
+from .llm import LLMUnavailable, vision_clients
 
 log = logging.getLogger(__name__)
 
@@ -219,18 +219,18 @@ def _parse(text: str) -> dict:
 
 
 def ask_vision(prompt: str, images: list[Path]) -> dict:
-    clients = [c for c in available_clients() if c.name in ("gemini", "custom")]
+    clients = vision_clients()
     if not clients:
-        raise VisionUnavailable("beklet: görsel inceleme için GEMINI_API_KEY yok")
+        raise VisionUnavailable("beklet: görsel inceleme için GEMINI_API_KEY yok (NVIDIA_API_KEY de yok)")
     content: list = [{"type": "text", "text": prompt}]
     for im in images:
         content.append({"type": "image_url",
                         "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(im.read_bytes()).decode()}})
     for c in clients:
         try:
-            data = _parse(c.chat(SYSTEM, content, temperature=0.0, retries=4) or "")
+            data = _parse(c.chat(SYSTEM, content, temperature=0.0, retries=2 if c.name == "nvidia" else 4) or "")
         except (LLMUnavailable, ValueError) as exc:
-            log.warning("Görsel inceleme (%s) cevap vermedi: %s", c.name, exc)
+            log.warning("Görsel inceleme (%s %s) cevap vermedi: %s", c.name, c.model, exc)
             continue
         if data:
             data["_model"] = c.model

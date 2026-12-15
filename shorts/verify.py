@@ -16,7 +16,7 @@ import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
-from .llm import LLMUnavailable, available_clients
+from .llm import LLMUnavailable, vision_clients
 
 log = logging.getLogger(__name__)
 
@@ -70,7 +70,7 @@ def _parse(text: str) -> dict:
 
 
 def check_gameplay(video: Path, start: float, length: float, game_label: str, title: str, work: Path) -> Check:
-    clients = [c for c in available_clients() if c.name in ("gemini", "custom")]
+    clients = vision_clients()
     if not clients:
         return Check(None, "görüntü doğrulaması için GEMINI_API_KEY yok", {})
     frames = sample_frames(video, start, length, work)

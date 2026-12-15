@@ -116,6 +116,7 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           VIMEO_TOKEN: ${{ secrets.VIMEO_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         run: |
           mkdir -p "$SHORTS_POOL" output
           if git fetch -q origin havuz 2>/dev/null; then git show origin/havuz:index.json > "$SHORTS_POOL/index.json" || true; fi
@@ -145,12 +146,14 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           VIMEO_TOKEN: ${{ secrets.VIMEO_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         run: python -m shorts discover --channel channels/bulunan.yaml --edit --count 6 --report output/discovery.json
 
       - name: İlk dört videoyu yeni kurgu sistemiyle değerlendir (yüklemesiz)
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'yeniden-degerlendir'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         run: python -m shorts -v reevaluate --channel channels/bulunan.yaml --list channels/ilk-dort.yaml --out output
 
       - uses: actions/upload-artifact@v4

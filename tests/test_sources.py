@@ -61,7 +61,7 @@ class FakeProv:
 
 def test_verify_without_key(monkeypatch, tmp_path):
     from shorts import verify
-    for k in ("GEMINI_API_KEY", "LLM_BASE_URL", "LLM_API_KEY"):
+    for k in ("GEMINI_API_KEY", "NVIDIA_API_KEY", "LLM_BASE_URL", "LLM_API_KEY"):
         monkeypatch.delenv(k, raising=False)
     r = verify.check_gameplay(tmp_path / "x.mp4", 0, 10, "Roblox", "t", tmp_path)
     assert r.ok is None

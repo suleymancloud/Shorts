@@ -31,6 +31,16 @@ PRESETS = {
 }
 
 
+# Görsel inceleme modelleri (OpenAI uyumlu, image_url kabul eder). NVIDIA'da sıradaki model
+# bir öncekine erişilemezse denenir. NVIDIA_VISION_MODEL ile başa başka model eklenebilir.
+NVIDIA_VISION_MODELS = (
+    "mistralai/mistral-large-3-675b-instruct-2512",
+    "meta/llama-4-maverick-17b-128e-instruct",
+    "nvidia/nemotron-nano-12b-v2-vl",
+)
+NVIDIA_MAX_IMAGE_BYTES = 180_000  # barındırılan uçta satır içi (base64) görsel için güvenli üst sınır
+
+
 class LLMUnavailable(RuntimeError):
     pass
 
@@ -43,6 +53,7 @@ class LLMClient:
     model: str
     timeout: int = 180
     _switched: bool = False
+    max_image_bytes: int | None = None
 
     def chat(self, system: str, user: str | list, *, temperature: float = 0.9, retries: int = 3) -> str:
         """`user` düz metin ya da OpenAI biçiminde içerik listesi (metin + image_url) olabilir."""
@@ -52,6 +63,8 @@ class LLMClient:
             if not cached or cached == self.model:
                 break
             self.model, self._switched = cached, True
+        if self.max_image_bytes and isinstance(user, list):
+            user = fit_images(user, self.max_image_bytes)
         payload = {"model": self.model, "temperature": temperature, "messages": _messages(self.model, system, user)}
         headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
         last: Exception | None = None
@@ -180,3 +193,62 @@ def available_clients() -> list[LLMClient]:
             model = env(f"{name.upper()}_MODEL", model) or model
             clients.append(LLMClient(name, base, key, model))
     return clients
+
+
+def vision_clients() -> list[LLMClient]:
+    """Görsel inceleme yapabilen istemciler, tercih sırasıyla.
+
+    Varsayılan sıra: nvidia (NVIDIA_API_KEY), gemini (GEMINI_API_KEY), custom (LLM_BASE_URL).
+    VISION_PROVIDERS=gemini,nvidia gibi bir değerle sıra değiştirilebilir. Her NVIDIA modeli ayrı
+    istemcidir: biri açılmazsa ya da cevap vermezse sıradaki denenir. Model listesi değiştirilmez
+    (metin modeline düşülmez), çünkü görsel istekte metin modeli işe yaramaz.
+    """
+    order = [p.strip() for p in (env("VISION_PROVIDERS") or "nvidia,gemini,custom").split(",") if p.strip()]
+    clients: list[LLMClient] = []
+    for name in order:
+        if name == "nvidia" and env("NVIDIA_API_KEY"):
+            models = [m for m in (env("NVIDIA_VISION_MODEL") or "").split(",") if m.strip()]
+            for m in dict.fromkeys([*(x.strip() for x in models), *NVIDIA_VISION_MODELS]):
+                clients.append(LLMClient("nvidia", PRESETS["nvidia"][0], env("NVIDIA_API_KEY") or "", m,
+                                         _switched=True, max_image_bytes=NVIDIA_MAX_IMAGE_BYTES))
+        elif name == "gemini" and env("GEMINI_API_KEY"):
+            base, key_env, model = PRESETS["gemini"]
+            clients.append(LLMClient("gemini", base, env(key_env) or "", env("GEMINI_MODEL", model) or model))
+        elif name == "custom" and env("LLM_BASE_URL") and env("LLM_API_KEY"):
+            clients.append(LLMClient("custom", env("LLM_BASE_URL") or "", env("LLM_API_KEY") or "",
+                                     env("LLM_MODEL", "gpt-4o-mini") or ""))
+    return clients
+
+
+def fit_images(content: list, max_bytes: int) -> list:
+    """Satır içi JPEG görselleri `max_bytes` altına indirir (önce kalite, sonra boyut)."""
+    import base64
+    import io
+
+    from PIL import Image
+
+    out = []
+    for part in content:
+        url = ((part or {}).get("image_url") or {}).get("url", "") if isinstance(part, dict) else ""
+        if not url.startswith("data:image/") or ";base64," not in url:
+            out.append(part)
+            continue
+        raw = base64.b64decode(url.split(";base64,", 1)[1])
+        if len(raw) <= max_bytes:
+            out.append(part)
+            continue
+        im = Image.open(io.BytesIO(raw)).convert("RGB")
+        data = raw
+        for _ in range(8):
+            for q in (80, 70, 60):
+                buf = io.BytesIO()
+                im.save(buf, "JPEG", quality=q)
+                data = buf.getvalue()
+                if len(data) <= max_bytes:
+                    break
+            if len(data) <= max_bytes:
+                break
+            im = im.resize((max(32, int(im.width * 0.8)), max(32, int(im.height * 0.8))))
+        out.append({"type": "image_url",
+                    "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode(data).decode()}})
+    return out

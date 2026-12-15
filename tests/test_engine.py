@@ -140,3 +140,16 @@ def test_pool_path_is_absolute_and_temporary_errors_do_not_close_source(tmp_path
     assert "p:1" in pool.open_sources()  # bir kez daha denenir
     pool.note_error("p:1", "video işlenemedi")
     assert "p:1" not in pool.open_sources()
+
+
+def test_run_only_selected_games(monkeypatch, tmp_path):
+    ch = load_channel("channels/bulunan.yaml")
+    pool = Pool(tmp_path / "pool")
+    rb = Candidate("p", "2", "Roblox obby", "https://x", licence="CC0", game="roblox",
+                   download_url="https://x/2.mp4", download_allowed=True, verdict="uygun")
+    engine.seed_from_discovery(pool, {"eligible": [_cand().to_dict(), rb.to_dict()]})
+    seen = []
+    eng = engine.Engine(ch, History(tmp_path / "h.json"), pool, tmp_path / "out", target=10)
+    monkeypatch.setattr(eng, "process", lambda key: seen.append(key))
+    eng.run(scan=False, games={"roblox"})
+    assert seen == ["p:2"]

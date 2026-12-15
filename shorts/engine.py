@@ -265,8 +265,11 @@ class Engine:
                     break
                 self.process(key)
 
-    def run(self, *, providers: list[str] | None = None, scan: bool = True) -> dict:
-        for key in self._order(self.pool.open_sources()):
+    def run(self, *, providers: list[str] | None = None, scan: bool = True, games: set[str] | None = None) -> dict:
+        keys = self.pool.open_sources()
+        if games:
+            keys = [k for k in keys if ((self.pool.sources[k].get("candidate") or {}).get("game")) in games]
+        for key in self._order(keys):
             if self.done():
                 break
             self.process(key)

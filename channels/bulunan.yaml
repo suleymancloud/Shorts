@@ -34,7 +34,7 @@ games:
     disclaimer: "Bu video bağımsız bir hayran içeriğidir; Moonton ile bağlantılı değildir ve Moonton tarafından onaylanmamıştır."
   roblox:
     label: "Roblox"
-    queries: ["Roblox", "Roblox gameplay"]
+    queries: ["Roblox", "Roblox gameplay", "Roblox obby", "Roblox Doors", "Roblox BedWars", "Roblox Blox Fruits", "Roblox tower defense", "Roblox funny moments"]
     match: ["roblox"]
     hashtags: ["roblox"]
     tags: ["Roblox"]

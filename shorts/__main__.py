@@ -154,6 +154,13 @@ def cmd_engine(a: argparse.Namespace) -> int:
     from .state import History
 
     channel = load_channel(a.channel)
+    games = {g.strip() for g in (a.games or "").split(",") if g.strip()}
+    if games:
+        unknown = games - set(channel.games or {})
+        if unknown:
+            print(f"Kanalda olmayan oyun: {', '.join(sorted(unknown))}", file=sys.stderr)
+            return 2
+        channel.games = {k: v for k, v in channel.games.items() if k in games}
     pool = Pool(Path(a.pool))
     if a.seed and Path(a.seed).exists():
         n = seed_from_discovery(pool, json.loads(Path(a.seed).read_text(encoding="utf-8")))
@@ -163,7 +170,7 @@ def cmd_engine(a: argparse.Namespace) -> int:
     provs = [x.strip() for x in (a.providers or "").split(",") if x.strip()]
     eng = Engine(channel, History(), pool, Path(a.out), target=a.target, per_source=a.per_source,
                  budget_s=a.budget_min * 60, per_query=a.per_query, resolve_limit=a.resolve_limit)
-    rep = eng.run(providers=provs, scan=not a.no_scan)
+    rep = eng.run(providers=provs, scan=not a.no_scan, games=games or None)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "onay-listesi.json").write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -287,6 +294,7 @@ def main(argv: list[str] | None = None) -> int:
     en.add_argument("--budget-min", type=float, default=40, help="Toplam süre sınırı (dakika)")
     en.add_argument("--per-query", type=int, default=30, help="Sağlayıcı başına sorgu sonucu")
     en.add_argument("--resolve-limit", type=int, default=12, help="Sağlayıcı başına ayrıntısına bakılacak aday")
+    en.add_argument("--games", default="", help="Yalnızca bu oyunlar (virgülle, kanal anahtarları), örn. roblox")
     en.add_argument("--out", default=str(ROOT / "output"))
     en.set_defaults(fn=cmd_engine)
     pb = sub.add_parser("publish", help="Onaylanmış bildirime göre tek videoyu yükle")

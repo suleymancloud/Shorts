@@ -84,6 +84,7 @@ class Engine:
                  per_query: int = 30, resolve_limit: int = 12):
         self.channel, self.history, self.pool, self.out = channel, history, pool, Path(out_dir)
         self.per_query, self.resolve_limit = per_query, resolve_limit
+        self.vision_down = ""
         self.target, self.per_source, self.budget = target, per_source, budget_s
         self.max_windows = max_windows_per_source
         self.clock = Clock()
@@ -97,7 +98,7 @@ class Engine:
         return sum(r["status"] in found.APPROVABLE for r in self.ready)
 
     def done(self) -> bool:
-        return self.approvable() >= self.target or self.clock.elapsed() > self.budget
+        return bool(self.vision_down) or self.approvable() >= self.target or self.clock.elapsed() > self.budget
 
     def _label(self, c: Candidate) -> str:
         return ((self.channel.games or {}).get(c.game) or {}).get("label", c.game)
@@ -153,7 +154,8 @@ class Engine:
                 if res is None:
                     continue
                 self._emit(c, res, rec)
-            if not event_windows(scores, src.duration, used=self.pool.used(key), tried=self.pool.tried(key)):
+            if not self.vision_down and not event_windows(scores, src.duration, used=self.pool.used(key),
+                                                          tried=self.pool.tried(key)):
                 self.pool.set_exhausted(key, "kullanılmamış aday an kalmadı")
         except ffmpeg.FFmpegError as exc:
             rec["note"] = f"ffmpeg: {str(exc)[:160]}"
@@ -186,6 +188,11 @@ class Engine:
         except found.SameEvent as exc:
             rec["skipped_same"] += 1
             self.pool.record_tried(c.key, win, str(exc))
+            return None
+        except editorial.VisionUnavailable as exc:
+            # geçici: pencere denenmiş sayılmaz, kaynak kapanmaz; bu çalışma burada durur
+            self.vision_down = str(exc)
+            rec["note"] = "görsel inceleme yapılamadı (kota ya da geçici hata); kaynak açık kaldı"
             return None
         except (editorial.EditorialError, ffmpeg.FFmpegError) as exc:
             rec["failed"] += 1
@@ -285,7 +292,8 @@ class Engine:
     def report(self) -> dict:
         n = self.approvable()
         return {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-                "status": f"{n} Shorts onaya hazır" if n else "onaya hazır Shorts çıkmadı",
+                "status": (f"{n} Shorts onaya hazır" if n else "onaya hazır Shorts çıkmadı")
+                + (f" (görsel inceleme durdu: {self.vision_down})" if self.vision_down else ""),
                 "target": self.target, "timings": self.clock.as_dict(), "sources": self.sources_log,
                 "scan": self.scan_log, "ready": self.ready}
 

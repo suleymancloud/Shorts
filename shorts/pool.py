@@ -43,6 +43,10 @@ def _safe(key: str) -> str:
     return re.sub(r"[^A-Za-z0-9._-]+", "-", key)[:90]
 
 
+def _vision_down(reason: str) -> bool:
+    return "görsel inceleme yapılamadı" in reason or "GEMINI_API_KEY yok" in reason
+
+
 class Pool:
     def __init__(self, root: Path):
         self.root = Path(root).resolve()  # ffmpeg başka dizinde çalışabilir: yol mutlak olmalı
@@ -53,6 +57,16 @@ class Pool:
             self.data = json.loads(self.index_path.read_text(encoding="utf-8"))
             self.data.setdefault("sources", {})
         for e in self.sources.values():
+            # görsel inceleme yapılamadığı için denenmiş sayılan pencereler geri açılır (15.12 kota hatası)
+            reasons = e.get("tried_reasons") or []
+            if reasons and len(reasons) == len(e.get("tried") or []):
+                keep = [i for i, r in enumerate(reasons) if not _vision_down(r)]
+                if len(keep) < len(reasons):
+                    e["tried"] = [e["tried"][i] for i in keep]
+                    e["tried_reasons"] = [reasons[i] for i in keep]
+                    if e.get("exhausted_why") == "kullanılmamış aday an kalmadı":
+                        e["exhausted"] = False
+                        e.pop("exhausted_why", None)
             why = str(e.get("exhausted_why", ""))
             # geçici hatalar kaynağı kalıcı olarak kapatmaz (13.12 ilk çalışmadaki göreli yol hatası, HTTP 429)
             if e.get("exhausted") and (why == "video işlenemedi" and not e.get("errors") or "429" in why):

@@ -132,6 +132,10 @@ class EditorialError(RuntimeError):
     """Aday bu pencerede kullanılamaz (neden mesajda)."""
 
 
+class VisionUnavailable(EditorialError):
+    """Görsel inceleme modeli geçici olarak yok (kota, 503, anahtar yok): pencere denenmiş sayılmaz."""
+
+
 # ---------------------------------------------------------------- aday pencereler
 
 def candidate_windows(scores: list[float], *, n: int = 3, lead: int = 35, tail: int = 20,
@@ -217,7 +221,7 @@ def _parse(text: str) -> dict:
 def ask_vision(prompt: str, images: list[Path]) -> dict:
     clients = [c for c in available_clients() if c.name in ("gemini", "custom")]
     if not clients:
-        raise EditorialError("beklet: görsel inceleme için GEMINI_API_KEY yok")
+        raise VisionUnavailable("beklet: görsel inceleme için GEMINI_API_KEY yok")
     content: list = [{"type": "text", "text": prompt}]
     for im in images:
         content.append({"type": "image_url",
@@ -231,7 +235,7 @@ def ask_vision(prompt: str, images: list[Path]) -> dict:
         if data:
             data["_model"] = c.model
             return data
-    raise EditorialError("beklet: görsel inceleme yapılamadı")
+    raise VisionUnavailable("beklet: görsel inceleme yapılamadı")
 
 
 # ---------------------------------------------------------------- 1. anlam incelemesi

@@ -160,3 +160,28 @@ def test_unsafe_titles_never_processed():
         assert found.UNSAFE_RE.search(t), t
     for t in ["Roblox obby gameplay", "Brawl Stars funny moments", "Roblox Doors", "Fall Guys"]:
         assert not found.UNSAFE_RE.search(t), t
+
+
+def test_vision_down_does_not_burn_windows(tmp_path):
+    pool = Pool(tmp_path / "pool")
+    engine.seed_from_discovery(pool, {"eligible": [_cand().to_dict()]})
+    pool.record_tried("p:1", (10, 20), "beklet: görsel inceleme yapılamadı")
+    pool.record_tried("p:1", (30, 40), "ret: oyun içi görüntü değil")
+    pool.set_exhausted("p:1", "kullanılmamış aday an kalmadı")
+    pool.save()
+    p2 = Pool(tmp_path / "pool")
+    e = p2.sources["p:1"]
+    assert e["tried"] == [[30.0, 40.0]] and not e["exhausted"]
+
+
+def test_engine_stops_when_vision_down(monkeypatch, tmp_path):
+    ch = load_channel("channels/bulunan.yaml")
+    eng = engine.Engine(ch, History(tmp_path / "h.json"), Pool(tmp_path / "pool"), tmp_path / "out")
+    def boom(*a, **k):
+        raise editorial.VisionUnavailable("beklet: görsel inceleme yapılamadı")
+    monkeypatch.setattr(eng, "_analyze_cut", boom)
+    rec = {"failed": 0, "skipped_same": 0}
+    engine.seed_from_discovery(eng.pool, {"eligible": [_cand().to_dict()]})
+    assert eng._event(_cand(), None, None, (0, 10), tmp_path, "o0", True, "", "Brawl", {}, rec) is None
+    assert eng.done() and rec["failed"] == 0 and eng.pool.tried("p:1") == []
+    assert "görsel inceleme durdu" in eng.report()["status"]

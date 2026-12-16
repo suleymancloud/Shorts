@@ -28,6 +28,7 @@ from pathlib import Path
 import requests
 
 from . import clips, editorial, ffmpeg, found
+from .sources.registry import DISABLED
 from .config import Channel
 from .pool import Pool, sha256_file
 from .sources import Candidate, ProviderError
@@ -250,7 +251,7 @@ class Engine:
 
     # ------------------------------------------------------------ tarama
     def scan(self, providers: list[str]) -> None:
-        for prov in providers:
+        for prov in [p for p in providers if p not in DISABLED]:
             if self.done():
                 break
             t = time.monotonic()
@@ -277,7 +278,8 @@ class Engine:
                 self.process(key)
 
     def run(self, *, providers: list[str] | None = None, scan: bool = True, games: set[str] | None = None) -> dict:
-        keys = self.pool.open_sources()
+        keys = [k for k in self.pool.open_sources()
+                if (self.pool.sources[k].get("candidate") or {}).get("provider") not in DISABLED]
         if games:
             keys = [k for k in keys if ((self.pool.sources[k].get("candidate") or {}).get("game")) in games]
         for key in self._order(keys):
@@ -302,6 +304,8 @@ def seed_from_discovery(pool: Pool, discovery: dict) -> int:
     n = 0
     for d in discovery.get("eligible", []):
         c = Candidate(**d)
+        if c.provider in DISABLED:
+            continue
         if c.key not in pool.sources:
             pool.add(c)
             n += 1

@@ -299,7 +299,7 @@ def main(argv: list[str] | None = None) -> int:
     en.add_argument("--channel", default="channels/bulunan.yaml")
     en.add_argument("--pool", default=str(ROOT / "pool"))
     en.add_argument("--seed", help="Önceki tarama raporu (discovery.json): kaynakları yeniden taramadan havuza ekler")
-    en.add_argument("--providers", default="internet_archive,peertube,wikimedia_commons,vimeo,youtube,dailymotion")
+    en.add_argument("--providers", default="internet_archive,peertube,vimeo,youtube,dailymotion")
     en.add_argument("--no-scan", action="store_true", help="Yalnızca havuzdaki kaynaklar")
     en.add_argument("--target", type=int, default=8, help="Onaya sunulacak Shorts hedefi")
     en.add_argument("--per-source", type=int, default=12, help="Bir kaynaktan en fazla kaç onaylık Shorts")

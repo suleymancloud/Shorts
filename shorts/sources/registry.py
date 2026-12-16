@@ -9,5 +9,9 @@ from .peertube import PeerTube
 PROVIDERS = {p.name: p for p in (PeerTube, Commons, InternetArchive, Vimeo, YouTube, Dailymotion, Rutube)}
 
 
+# Süleyman'ın isteği (16.12): Wikimedia Commons kaynak olarak kullanılmaz
+DISABLED = {"wikimedia_commons"}
+
+
 def all_providers(names: list[str] | None = None):
-    return [PROVIDERS[n]() for n in (names or list(PROVIDERS))]
+    return [PROVIDERS[n]() for n in (names or list(PROVIDERS)) if n not in DISABLED]

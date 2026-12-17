@@ -270,8 +270,14 @@ class Engine:
                     self.pool.add(c)
                     new.append(c.key)
             self.pool.save()
+            reasons: dict[str, int] = {}
+            for d in (rep.get("held") or []) + (rep.get("rejected_sample") or []):
+                r = str((d or {}).get("reason", ""))[:80]
+                reasons[r] = reasons.get(r, 0) + 1
+            top = sorted(reasons.items(), key=lambda kv: -kv[1])[:4]
             self.scan_log.append({"provider": prov, "seconds": round(secs, 1), "eligible": len(rep.get("eligible", [])),
-                                  "new": len(new)})
+                                  "new": len(new), "counts": rep.get("counts", {}),
+                                  "game_matches": rep.get("game_matches"), "top_reasons": top})
             for key in self._order(new):  # bulunur bulunmaz işle
                 if self.done():
                     break
@@ -330,7 +336,15 @@ def approval_list_md(rep: dict) -> str:
     lines = [f"# Toplu onay listesi ({rep['at'][:16].replace('T', ' ')} UTC)", "",
              f"Durum: {rep['status']} (hedef {rep['target']})", "",
              f"Süreler: tarama {t['tarama']} sn, indirme {t['indirme']} sn, analiz {t['analiz']} sn, "
-             f"render {t['render']} sn, toplam {t['toplam']} sn", "", "## Kaynaklar", ""]
+             f"render {t['render']} sn, toplam {t['toplam']} sn", "", "## Tarama", ""]
+    for sc in rep.get("scan", []):
+        if "error" in sc:
+            lines.append(f"- {sc['provider']}: hata: {sc['error']}")
+            continue
+        why = "; ".join(f"{r} ({n})" for r, n in sc.get("top_reasons", []))
+        lines.append(f"- {sc['provider']}: {sc.get('game_matches', '-')} oyun eşleşmesi, sayılar {sc.get('counts', {})}, "
+                     f"uygun {sc['eligible']}, yeni {sc['new']}, {sc['seconds']} sn" + (f"; nedenler: {why}" if why else ""))
+    lines += ["", "## Kaynaklar", ""]
     for s in rep["sources"]:
         dl = s.get("download") or {}
         how = "havuzdan" if dl.get("reused") else ("indirildi" if dl else "-")

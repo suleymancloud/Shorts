@@ -1,0 +1,222 @@
+{
+  "at": "2026-12-17T13:44:29+00:00",
+  "status": "onaya hazır Shorts çıkmadı",
+  "target": 8,
+  "timings": {
+    "tarama": 268.1,
+    "indirme": 4.0,
+    "analiz": 26.8,
+    "render": 0.0,
+    "toplam": 358.5
+  },
+  "sources": [
+    {
+      "key": "internet_archive:arlott-build-mobile-legends",
+      "title": "Best Arlott build 2023 :: Items, Emblems & Strategy [Mobile Legends]",
+      "game": "mlbb",
+      "events": 0,
+      "approvable": 0,
+      "held": 0,
+      "low": 0,
+      "skipped_same": 0,
+      "failed": 2,
+      "timings": {
+        "tarama": 0.0,
+        "indirme": 1.5,
+        "analiz": 3.8,
+        "render": 0.0
+      },
+      "download": {
+        "reused": false,
+        "seconds": 1.488291743000019,
+        "sha256": "3531dfc1ae32586dc5ba2c27748f986dde5a452e876e9eff99f9d665924028cc",
+        "redownload": false
+      },
+      "windows": 2
+    },
+    {
+      "key": "internet_archive:MLBB-2",
+      "title": "MLBB #2",
+      "game": "mlbb",
+      "events": 0,
+      "approvable": 0,
+      "held": 0,
+      "low": 0,
+      "skipped_same": 0,
+      "failed": 1,
+      "timings": {
+        "tarama": 0.0,
+        "indirme": 1.2,
+        "analiz": 22.5,
+        "render": 0.0
+      },
+      "download": {
+        "reused": false,
+        "seconds": 1.23350412100001,
+        "sha256": "8621eb04eaa862b8ff56fe3bf69e667139f2ba69c6977d0e6b8f5abf91270c36",
+        "redownload": false
+      },
+      "windows": 1
+    },
+    {
+      "key": "internet_archive:mlbb-1",
+      "title": "mlbb #1",
+      "game": "mlbb",
+      "events": 0,
+      "approvable": 0,
+      "held": 0,
+      "low": 0,
+      "skipped_same": 0,
+      "failed": 1,
+      "timings": {
+        "tarama": 0.0,
+        "indirme": 1.3,
+        "analiz": 0.4,
+        "render": 0.0
+      },
+      "download": {
+        "reused": false,
+        "seconds": 1.2760283210000125,
+        "sha256": "ab78db7aef337f7fbb363b6c904451dfc76bac49c2c147ae3ad557c7415ccd1b",
+        "redownload": false
+      },
+      "windows": 1
+    }
+  ],
+  "scan": [
+    {
+      "provider": "internet_archive",
+      "seconds": 41.6,
+      "eligible": 31,
+      "new": 3,
+      "counts": {
+        "uygun": 31,
+        "beklet": 124,
+        "ret": 253
+      },
+      "game_matches": 246,
+      "top_reasons": [
+        [
+          "bu turda ayrıntısına bakılmadı (sınır)",
+          59
+        ],
+        [
+          "ticari kullanım yasak (NC)",
+          20
+        ],
+        [
+          "değiştirme yasak (ND)",
+          10
+        ],
+        [
+          "dosya çok büyük (652 MB)",
+          1
+        ]
+      ]
+    },
+    {
+      "provider": "peertube",
+      "seconds": 58.1,
+      "eligible": 18,
+      "new": 0,
+      "counts": {
+        "uygun": 18,
+        "beklet": 80,
+        "ret": 178
+      },
+      "game_matches": 103,
+      "top_reasons": [
+        [
+          "bu turda ayrıntısına bakılmadı (sınır)",
+          60
+        ],
+        [
+          "süre uygun değil (11 sn)",
+          1
+        ],
+        [
+          "süre uygun değil (13 sn)",
+          1
+        ],
+        [
+          "süre uygun değil (7 sn)",
+          1
+        ]
+      ]
+    },
+    {
+      "provider": "vimeo",
+      "seconds": 143.5,
+      "eligible": 0,
+      "new": 0,
+      "counts": {
+        "uygun": 0,
+        "beklet": 463,
+        "ret": 221
+      },
+      "game_matches": 514,
+      "top_reasons": [
+        [
+          "CC BY-SA, ama platform indirmeye izin vermiyor",
+          27
+        ],
+        [
+          "CC BY, ama platform indirmeye izin vermiyor",
+          18
+        ],
+        [
+          "CC0 / kamu malı, ama platform indirmeye izin vermiyor",
+          15
+        ],
+        [
+          "süre uygun değil (14 sn)",
+          7
+        ]
+      ]
+    },
+    {
+      "provider": "youtube",
+      "seconds": 0.0,
+      "eligible": 0,
+      "new": 0,
+      "counts": {
+        "uygun": 0,
+        "beklet": 0,
+        "ret": 0
+      },
+      "game_matches": 0,
+      "top_reasons": []
+    },
+    {
+      "provider": "dailymotion",
+      "seconds": 24.7,
+      "eligible": 0,
+      "new": 0,
+      "counts": {
+        "uygun": 0,
+        "beklet": 884,
+        "ret": 77
+      },
+      "game_matches": 942,
+      "top_reasons": [
+        [
+          "lisans belirtilmemiş",
+          60
+        ],
+        [
+          "süre uygun değil (11 sn)",
+          6
+        ],
+        [
+          "süre uygun değil (10 sn)",
+          6
+        ],
+        [
+          "süre uygun değil (5 sn)",
+          6
+        ]
+      ]
+    }
+  ],
+  "ready": []
+}

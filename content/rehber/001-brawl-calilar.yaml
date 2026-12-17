@@ -1,0 +1,20 @@
+title: "Brawl Stars'ta çalıları böyle kullan"
+hook: "Çalıda saklanmak yetmez"
+game: brawl
+topic: "Brawl Stars: çalıları akıllıca kullanmak"
+description: "Brawl Stars'ta çalılarda saklanmanın ve çalı kontrol etmenin püf noktaları."
+tags: [Brawl Stars çalı, Brawl Stars taktik]
+scenes:
+  - text: "Brawl Stars'ta çalıya girdin, kimse seni görmüyor sanıyorsun. Ama çoğu oyuncu burada hata yapıyor."
+    keyword: "ÇALI TUZAĞI"
+  - text: "Çalıdayken saldırırsan ya da rakip çok yakına gelirse yerin hemen ortaya çıkar."
+    keyword: "SALDIRMA"
+    stock_query: "teen playing mobile game"
+  - text: "O yüzden çalıda sabırlı ol. Rakibi yakına çek, sonra tek seferde baskın yap."
+    keyword: "SABIR"
+  - text: "Rakip tarafsa, önündeki çalıya körlemesine girme. Önce içine birkaç atış yap, çalıyı kontrol et."
+    keyword: "ÇALIYI KONTROL ET"
+  - text: "Birinin çalıdan çıkacağını hissettiysen takım arkadaşına da haber ver."
+    keyword: "HABER VER"
+  - text: "Daha fazla taktik için takip et."
+    keyword: "TAKİP ET"

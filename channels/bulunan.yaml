@@ -1,0 +1,106 @@
+# Kanal profili: internette bulunan, yeniden kullanım hakkı uygun oyun videolarından Shorts
+# Kaynaklar: shorts/sources/ (PeerTube, Wikimedia Commons, Internet Archive, Vimeo, YouTube,
+# Dailymotion, RUTUBE). Uygun = ticari kullanım ve türev serbest (CC0, CC BY, CC BY-SA) VE
+# platform indirmeye izin veriyor. Seslendirme, altyazı ve müzik eklenmez; yalnızca oyunun sesi kalır.
+# Yayın yalnızca Süleyman'ın onayından sonra yapılır.
+slug: bulunan
+name: "Oyun Anları"
+mode: found
+language: tr
+clip_seconds: 30
+fg_aspect: 1.4
+hashtags: ["shorts", "gaming"]
+tags: ["oyun", "gaming", "shorts"]
+category_id: "20"
+
+games:
+  brawl:
+    label: "Brawl Stars"
+    queries: ["Brawl Stars", "brawlstars", "Brawl Stars gameplay", "Brawl Stars showdown", "Brawl Stars brawl ball"]
+    match: ["brawl stars", "brawlstars"]
+    hashtags: ["brawlstars"]
+    tags: ["Brawl Stars", "Supercell"]
+    publisher_ok: true
+    publisher_policy: "Supercell Hayran İçeriği Politikası: oyun videoları serbest, reklam geliri serbest, resmi değildir notu zorunlu (12.12.2026 okundu)"
+    disclaimer: "Bu ürün resmi değildir ve Supercell tarafından onaylanmamıştır. Daha fazla bilgi için Supercell'in Hayran İçeriği Politikası: www.supercell.com/fan-content-policy"
+  mlbb:
+    label: "Mobile Legends"
+    queries: ["Mobile Legends", "MLBB", "Mobile Legends Bang Bang", "MLBB gameplay"]
+    match: ["mobile legends", "mlbb", "mobilelegends"]
+    hashtags: ["mlbb", "mobilelegends"]
+    tags: ["Mobile Legends", "MLBB"]
+    publisher_ok: false
+    publisher_policy: "Moonton için yayımlanmış bir hayran içeriği politikası bulunamadı (12.12.2026); belirsiz, beklet"
+    disclaimer: "Bu video bağımsız bir hayran içeriğidir; Moonton ile bağlantılı değildir ve Moonton tarafından onaylanmamıştır."
+  roblox:
+    label: "Roblox"
+    queries: ["Roblox", "Roblox gameplay", "Roblox obby", "Roblox Doors", "Roblox BedWars", "Roblox Blox Fruits", "Roblox tower defense", "Roblox funny moments"]
+    match: ["roblox"]
+    hashtags: ["roblox"]
+    tags: ["Roblox"]
+    publisher_ok: false
+    publisher_policy: "Roblox Kullanım Koşulları Roblox içeriğinin platform dışında kullanımını açık izne bağlıyor; video için açık lisans bulunamadı (12.12.2026); belirsiz, beklet"
+    disclaimer: "Bu video bağımsız bir hayran içeriğidir; Roblox Corporation ile bağlantılı değildir ve Roblox tarafından onaylanmamıştır."
+  minecraft:
+    label: "Minecraft"
+    queries: ["Minecraft"]
+    match: ["minecraft"]
+    hashtags: ["minecraft"]
+    tags: ["Minecraft"]
+    publisher_ok: false
+    publisher_policy: "Minecraft kuralları videonun kendi oynanışın olmasını ve yorum gibi özgün katkı eklenmesini istiyor; başkasının yorumsuz kaydı bu şartı karşılamıyor (12.12.2026)"
+    disclaimer: "Resmi bir Minecraft ürünü değildir. Mojang veya Microsoft tarafından onaylanmamıştır ve onlarla bağlantılı değildir."
+  fortnite:
+    label: "Fortnite"
+    queries: ["Fortnite", "Fortnite gameplay", "Fortnite battle royale"]
+    match: ["fortnite"]
+    hashtags: ["fortnite"]
+    tags: ["Fortnite"]
+    publisher_ok: true
+    publisher_policy: "Epic Hayran İçeriği Politikası: hayranların web videolarında reklam geliri serbest, resmi değildir notu zorunlu, izin geri alınabilir (12.12.2026 okundu)"
+    disclaimer: "Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic. Bu içerik resmi değildir ve Epic Games tarafından onaylanmamıştır."
+  clash_royale:
+    label: "Clash Royale"
+    queries: ["Clash Royale", "clashroyale", "Clash Royale gameplay"]
+    match: ["clash royale", "clashroyale"]
+    hashtags: ["clashroyale"]
+    tags: ["Clash Royale", "Supercell"]
+    publisher_ok: true
+    publisher_policy: "Supercell Hayran İçeriği Politikası tüm Supercell oyunlarını kapsar: oyun videoları serbest, reklam geliri serbest, resmi değildir notu zorunlu (13.12.2026)"
+    disclaimer: "Bu ürün resmi değildir ve Supercell tarafından onaylanmamıştır. Daha fazla bilgi için Supercell'in Hayran İçeriği Politikası: www.supercell.com/fan-content-policy"
+  clash_of_clans:
+    label: "Clash of Clans"
+    queries: ["Clash of Clans", "clashofclans", "Clash of Clans attack"]
+    match: ["clash of clans", "clashofclans"]
+    hashtags: ["clashofclans"]
+    tags: ["Clash of Clans", "Supercell"]
+    publisher_ok: true
+    publisher_policy: "Supercell Hayran İçeriği Politikası tüm Supercell oyunlarını kapsar: oyun videoları serbest, reklam geliri serbest, resmi değildir notu zorunlu (13.12.2026)"
+    disclaimer: "Bu ürün resmi değildir ve Supercell tarafından onaylanmamıştır. Daha fazla bilgi için Supercell'in Hayran İçeriği Politikası: www.supercell.com/fan-content-policy"
+  rocket_league:
+    label: "Rocket League"
+    queries: ["Rocket League", "Rocket League gameplay"]
+    match: ["rocket league", "rocketleague"]
+    hashtags: ["rocketleague"]
+    tags: ["Rocket League"]
+    publisher_ok: true
+    publisher_policy: "Epic Hayran İçeriği Politikası tüm Epic oyunlarını kapsar (Bölüm 1.2): web videolarında reklam geliri serbest, resmi değildir notu zorunlu (14.12.2026 okundu)"
+    disclaimer: "Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic. Bu içerik resmi değildir ve Epic Games tarafından onaylanmamıştır."
+  fall_guys:
+    label: "Fall Guys"
+    queries: ["Fall Guys", "Fall Guys gameplay"]
+    match: ["fall guys", "fallguys"]
+    hashtags: ["fallguys"]
+    tags: ["Fall Guys"]
+    publisher_ok: true
+    publisher_policy: "Epic Hayran İçeriği Politikası tüm Epic oyunlarını kapsar (Bölüm 1.2): web videolarında reklam geliri serbest, resmi değildir notu zorunlu (14.12.2026 okundu)"
+    disclaimer: "Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic. Bu içerik resmi değildir ve Epic Games tarafından onaylanmamıştır."
+  pubg:
+    label: "PUBG"
+    queries: ["PUBG", "PUBG Mobile", "PUBG gameplay", "BGMI"]
+    match: ["pubg", "battlegrounds", "bgmi"]
+    hashtags: ["pubg", "pubgmobile"]
+    tags: ["PUBG", "PUBG Mobile"]
+    publisher_ok: false
+    publisher_policy: "Krafton için yayımlanmış bir hayran videosu politikası bulunamadı; basın varlık politikası yalnızca ticari olmayan basın kullanımına izin veriyor (14.12.2026); belirsiz, beklet"
+    disclaimer: "Bu video bağımsız bir hayran içeriğidir; KRAFTON ile bağlantılı değildir ve KRAFTON tarafından onaylanmamıştır."

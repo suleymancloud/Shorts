@@ -1,0 +1,18 @@
+title: "Roblox obby'lerde daha iyi zıplamanın 3 yolu"
+hook: "Obby'de hep düşüyorsan izle"
+game: roblox
+topic: "Roblox: obby oyunlarında daha iyi zıplamak"
+description: "Roblox obby oyunlarında zıplamaları kaçırmamak için üç basit ipucu."
+tags: [Roblox obby, Roblox ipuçları]
+scenes:
+  - text: "Roblox'ta obby oynarken hep aynı yerden mi düşüyorsun? Şu üç şeyi dene."
+    keyword: "HEP DÜŞÜYOR MUSUN?"
+  - text: "Bir: kamerayı ayarla. Zıplamadan önce kamerayı yandan bak, mesafeyi daha iyi görürsün."
+    keyword: "KAMERA"
+  - text: "İki: acele etme. Platformun tam kenarına kadar yürü, sonra zıpla. Erken zıplamak en sık yapılan hata."
+    keyword: "KENARDAN ZIPLA"
+    stock_query: "child playing computer game"
+  - text: "Üç: hareketli platformlarda bir tur izle. Ritmi gördükten sonra atla."
+    keyword: "RİTMİ İZLE"
+  - text: "Bir de kontrol noktalarına ulaşınca derin nefes al, acele etme. Daha fazla ipucu için takip et."
+    keyword: "TAKİP ET"

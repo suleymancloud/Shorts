@@ -1,0 +1,182 @@
+[
+  {
+    "youtube_id": "4VakZHKjJkw",
+    "published_at": "2026-12-13T16:07:19Z",
+    "title": "Brawl Stars Scontro Finale Gaz Mücadelesi #shorts",
+    "manifest": "approved/2026-12-13-brawl-son-gaz.json",
+    "vars": {
+      "game": "brawl",
+      "hook_kind": "hard_fight",
+      "length_bucket": "7-15",
+      "title_type": "seo",
+      "series": false,
+      "editorial_score": 78,
+      "category": "oyun"
+    }
+  },
+  {
+    "youtube_id": "8GwE_guGQ7Q",
+    "published_at": "2026-12-13T19:28:59Z",
+    "title": "Gaz çemberi daralırken son hesaplaşma anı 💥 #shorts",
+    "manifest": "approved/2026-12-13-brawl-son-hesaplasma.json",
+    "vars": {
+      "game": "brawl",
+      "category": "oyun",
+      "length_bucket": "7-15",
+      "title_type": "curiosity",
+      "series": false,
+      "editorial_score": 73
+    }
+  },
+  {
+    "youtube_id": "eWDgnb6EebI",
+    "published_at": "2026-12-13T19:30:20Z",
+    "title": "Savunmanın Arasından Kaleye Kadar Gitti ⚽ #shorts",
+    "manifest": "approved/2026-12-13-brawl-ball-gol.json",
+    "vars": {
+      "game": "brawl",
+      "category": "oyun",
+      "length_bucket": "7-15",
+      "title_type": "curiosity",
+      "series": false,
+      "editorial_score": 69
+    }
+  },
+  {
+    "youtube_id": "slPJBKLiuX0",
+    "title": "Can 1 Ball Become 300? #shorts",
+    "published_at": "2026-12-13T20:49:47Z",
+    "manifest": "approved/2026-12-13-procedural-multiply-569204.json",
+    "vars": {
+      "category": "procedural",
+      "format": "multiply",
+      "procedural_id": "multiply-569204"
+    }
+  },
+  {
+    "youtube_id": "sQkQtQUGd88",
+    "title": "Which Ball Will Win? #shorts",
+    "published_at": "2026-12-13T20:49:49Z",
+    "manifest": "approved/2026-12-13-procedural-race-162913.json",
+    "vars": {
+      "category": "procedural",
+      "format": "race",
+      "procedural_id": "race-162913"
+    }
+  },
+  {
+    "youtube_id": "0Lao-9VTL00",
+    "title": "Will All 37 Shapes Fit? #shorts",
+    "published_at": "2026-12-13T20:49:54Z",
+    "manifest": "approved/2026-12-13-procedural-fit-163173.json",
+    "vars": {
+      "category": "procedural",
+      "format": "fit",
+      "procedural_id": "fit-163173"
+    }
+  },
+  {
+    "youtube_id": "vpZuuMS1b20",
+    "title": "Can It Break All 5 Rings? #shorts",
+    "published_at": "2026-12-13T20:50:00Z",
+    "manifest": "approved/2026-12-13-procedural-escape-518043.json",
+    "vars": {
+      "category": "procedural",
+      "format": "escape",
+      "procedural_id": "escape-518043"
+    }
+  },
+  {
+    "youtube_id": "GgGDEO6HJUQ",
+    "published_at": "2026-12-14T05:14:28Z",
+    "title": "Brawl Stars: Kale önünde kimler kapışıyor? 😱 #shorts",
+    "manifest": "approved/2026-12-14-brawl-ball-kale-onu.json",
+    "vars": {
+      "game": "brawl",
+      "category": "oyun",
+      "length_bucket": "7-15",
+      "title_type": "curiosity",
+      "series": false,
+      "editorial_score": 71,
+      "description_style": "merak+soru"
+    }
+  },
+  {
+    "youtube_id": "PTgDekn3-sE",
+    "published_at": "2026-12-14T05:13:26Z",
+    "title": "Brawl Stars: Siege robotu durdurulabilecek mi? 🤖 #shorts",
+    "manifest": "approved/2026-12-14-brawl-siege-robot.json",
+    "vars": {
+      "game": "brawl",
+      "category": "oyun",
+      "length_bucket": "30-60",
+      "title_type": "curiosity",
+      "series": false,
+      "editorial_score": 70,
+      "description_style": "merak+soru"
+    }
+  },
+  {
+    "youtube_id": "nEWgvY5Hd1M",
+    "published_at": "2026-12-14T05:14:32Z",
+    "title": "Brawl Stars: Showdown çölünde kim ayakta kalacak? 🎯 #shorts",
+    "manifest": "approved/2026-12-14-brawl-showdown-col.json",
+    "vars": {
+      "game": "brawl",
+      "category": "oyun",
+      "length_bucket": "30-60",
+      "title_type": "curiosity",
+      "series": false,
+      "editorial_score": 66,
+      "description_style": "merak+soru"
+    }
+  },
+  {
+    "youtube_id": "SA-wvWHtOtY",
+    "published_at": "2026-12-14T17:06:26Z",
+    "title": "Bu Miya'yı Kimse Durduramadı! 😱 Vahşi Penta Kill #shorts",
+    "manifest": "approved/2026-12-14-mlbb-miya-vahsi.json",
+    "vars": {
+      "game": "mlbb",
+      "category": "oyun",
+      "length_bucket": "30-60",
+      "title_type": "hook",
+      "series": false,
+      "editorial_score": null,
+      "description_style": "merak+soru",
+      "source": "kendi-kayit",
+      "hook": "son-5sn-basa",
+      "end_card": "takip-et"
+    }
+  },
+  {
+    "youtube_id": "_yFsBeZ5gro",
+    "published_at": "2026-12-15T08:34:00Z",
+    "title": "Brawl Stars: Frank son çatışmada hayatta kalabilecek mi? 💥 #shorts",
+    "manifest": "approved/2026-12-14-brawl-frank-son-catisma.json",
+    "vars": {
+      "game": "brawl",
+      "category": "oyun",
+      "length_bucket": "7-15",
+      "title_type": "curiosity",
+      "series": false,
+      "editorial_score": 65,
+      "description_style": "merak+soru"
+    }
+  },
+  {
+    "youtube_id": "D5nuTXECLaE",
+    "published_at": "2026-12-15T08:34:00Z",
+    "title": "Brawl Stars: Engellerin arasında sıkışan rakip kaçamadı 💥 #shorts",
+    "manifest": "approved/2026-12-14-brawl-engel-arasi.json",
+    "vars": {
+      "game": "brawl",
+      "category": "oyun",
+      "length_bucket": "7-15",
+      "title_type": "curiosity",
+      "series": false,
+      "editorial_score": 65,
+      "description_style": "merak+soru"
+    }
+  }
+]

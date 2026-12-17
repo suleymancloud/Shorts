@@ -1,0 +1,20 @@
+title: "Roblox'ta takılmayı (lag) azaltmanın yolları"
+hook: "Roblox kasıyor mu?"
+game: roblox
+topic: "Roblox: oyunda takılma (lag) nasıl azaltılır"
+description: "Roblox'ta oyun takılıyorsa ayarlardan ve cihazından yapabileceğin basit şeyler."
+tags: [Roblox lag, Roblox kasma, Roblox ayarlar]
+scenes:
+  - text: "Roblox'ta tam zıplayacakken oyun takılıyor mu? Önce şu basit ayarları dene."
+    keyword: "LAG?"
+  - text: "Oyun içi menüyü aç, ayarlarda grafik modunu manuele al ve grafik kalitesini birkaç kademe düşür."
+    keyword: "GRAFİĞİ DÜŞÜR"
+  - text: "Arka planda açık kalan uygulamaları kapat. Telefonda bu, çoğu zaman fark yaratır."
+    keyword: "UYGULAMALARI KAPAT"
+    stock_query: "smartphone close apps"
+  - text: "İnternetin zayıfsa modeme yaklaş ya da aynı anda video izleyen başka cihaz varsa onu durdur."
+    keyword: "İNTERNETİ RAHATLAT"
+  - text: "Bazı oyunlar çok kalabalık sunucularda daha çok takılır. Daha az kişili bir sunucu dene."
+    keyword: "SUNUCU DEĞİŞTİR"
+  - text: "Daha fazla ipucu için takip et."
+    keyword: "TAKİP ET"

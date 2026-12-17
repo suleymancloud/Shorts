@@ -28,6 +28,8 @@ def classify_licence(text: str) -> tuple[str, str]:
         return OK, "CC0 / kamu malı"
     if re.search(r"by-sa|attribution[ -]*share[ -]?alike", tokens):
         return OK, "CC BY-SA"
+    if t == "by":  # Vimeo API'nin CC BY için verdiği kısa kod
+        return OK, "CC BY"
     if re.search(r"\bcc[ -]?by\b|licenses/by/|\battribution\b|creativecommon", tokens):
         return OK, "CC BY"
     return HOLD, f"tanınmayan lisans: {text[:60]}"

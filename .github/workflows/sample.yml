@@ -130,7 +130,7 @@ jobs:
           git fetch -q origin samples 2>/dev/null && git show origin/samples:discovery.json > output/onceki-tarama.json 2>/dev/null || true
           python -m shorts engine --channel channels/bulunan.yaml --pool "$SHORTS_POOL" --seed output/onceki-tarama.json \
             --target "${{ inputs.hedef || 8 }}" --budget-min "${{ inputs.sure_dk || 40 }}" \
-            --per-query "${{ inputs.hedef > 12 && 50 || 30 }}" --resolve-limit "${{ inputs.hedef > 12 && 40 || 12 }}" --games "${{ inputs.oyunlar }}" --out output
+            --per-query "${{ inputs.hedef > 12 && 50 || 30 }}" --resolve-limit "${{ inputs.hedef > 12 && 60 || 40 }}" --games "${{ inputs.oyunlar }}" --out output
 
       - name: Havuz dizinini 'havuz' dalına yaz
         if: always() && github.event_name == 'workflow_dispatch' && inputs.mode == 'uretim'

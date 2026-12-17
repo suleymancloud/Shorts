@@ -84,3 +84,12 @@ def test_discover_finds_eligible(monkeypatch, tmp_path):
     monkeypatch.setattr(found, "all_providers", lambda names=None: [FakeProv()])
     rep = found.discover(ch, History(tmp_path / "h.json"))
     assert rep["counts"][OK] >= 1 and all(c["game"] == "brawl" for c in rep["eligible"])
+
+
+def test_vimeo_short_licence_codes():
+    from shorts.sources.rights import classify_licence
+    assert classify_licence("by") == (OK, "CC BY")
+    assert classify_licence("by-sa")[1] == "CC BY-SA"
+    assert classify_licence("by-nc")[1] == "ticari kullanım yasak (NC)"
+    assert classify_licence("by-nd")[1] == "değiştirme yasak (ND)"
+    assert classify_licence("cc0")[1] == "CC0 / kamu malı"

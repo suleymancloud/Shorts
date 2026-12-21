@@ -104,3 +104,30 @@ games:
     publisher_ok: false
     publisher_policy: "Krafton için yayımlanmış bir hayran videosu politikası bulunamadı; basın varlık politikası yalnızca ticari olmayan basın kullanımına izin veriyor (14.12.2026); belirsiz, beklet"
     disclaimer: "Bu video bağımsız bir hayran içeriğidir; KRAFTON ile bağlantılı değildir ve KRAFTON tarafından onaylanmamıştır."
+  apex:
+    label: "Apex Legends"
+    queries: ["Apex Legends", "Apex Legends gameplay", "Apex Legends battle royale"]
+    match: ["apex legends", "apexlegends"]
+    hashtags: ["apexlegends"]
+    tags: ["Apex Legends", "EA"]
+    publisher_ok: true
+    publisher_policy: "EA içerik politikası: YouTube/Twitch ortaklık programıyla reklam geliri serbest; satış, ödeme duvarı, hile, yayın öncesi içerik ve EA logosuyla onay ima etmek yasak (21.12.2026 okundu)"
+    disclaimer: "Bu video bağımsız bir hayran içeriğidir; Electronic Arts ile bağlantılı değildir ve EA tarafından onaylanmamıştır."
+  halo:
+    label: "Halo"
+    queries: ["Halo Infinite", "Halo gameplay", "Halo multiplayer", "Halo MCC"]
+    match: ["halo infinite", "halo 3", "halo 4", "halo 5", "halo reach", "halo mcc", "halo master chief", "halo multiplayer", "halo gameplay"]
+    hashtags: ["halo", "haloinfinite"]
+    tags: ["Halo", "Xbox"]
+    publisher_ok: true
+    publisher_policy: "Microsoft Oyun İçeriği Kullanım Kuralları: YouTube reklam geliri serbest, üç parçalı Microsoft notu ve kurallara bağlantı zorunlu, başlık Microsoft onayı ima edemez (21.12.2026 okundu)"
+    disclaimer: "Halo © Microsoft Corporation. Bu video Microsoft'un \"Game Content Usage Rules\" kuralları kapsamında Halo görüntüleriyle hazırlanmıştır ve Microsoft tarafından onaylanmamıştır, Microsoft ile bağlantılı değildir. https://www.xbox.com/en-US/developers/rules"
+  sea_of_thieves:
+    label: "Sea of Thieves"
+    queries: ["Sea of Thieves", "Sea of Thieves gameplay"]
+    match: ["sea of thieves", "seaofthieves"]
+    hashtags: ["seaofthieves"]
+    tags: ["Sea of Thieves", "Xbox"]
+    publisher_ok: true
+    publisher_policy: "Microsoft Oyun İçeriği Kullanım Kuralları: YouTube reklam geliri serbest, üç parçalı Microsoft notu ve kurallara bağlantı zorunlu, başlık Microsoft onayı ima edemez (21.12.2026 okundu)"
+    disclaimer: "Sea of Thieves © Microsoft Corporation. Bu video Microsoft'un \"Game Content Usage Rules\" kuralları kapsamında Sea of Thieves görüntüleriyle hazırlanmıştır ve Microsoft tarafından onaylanmamıştır, Microsoft ile bağlantılı değildir. https://www.xbox.com/en-US/developers/rules"

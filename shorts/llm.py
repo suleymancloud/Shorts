@@ -104,6 +104,17 @@ class LLMClient:
                         self.model = payload["model"] = nxt
                         payload["messages"] = _messages(nxt, system, user)
                         continue
+                if (r.status_code == 503 and "generativelanguage" in self.base_url
+                        and ("demand" in r.text.lower() or "unavailable" in r.text.lower())):
+                    # Gemini'de bu model aşırı yoğun: aynı modeli beklemek yerine sıradaki ücretsiz modele geç
+                    _EXHAUSTED.add(self.model)
+                    nxt = self.next_free_model()
+                    if nxt:
+                        log.warning("%s: %s çok yoğun (503), %s deneniyor", self.name, self.model, nxt)
+                        _CHOSEN[(self.base_url, self.model)] = nxt
+                        self.model = payload["model"] = nxt
+                        payload["messages"] = _messages(nxt, system, user)
+                        continue
                 if r.status_code in (429, 500, 502, 503, 504):
                     raise RuntimeError(f"{self.name} HTTP {r.status_code}: {r.text[:200]}")
                 r.raise_for_status()

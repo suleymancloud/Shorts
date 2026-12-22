@@ -29,3 +29,35 @@ def test_fallback_ends_with_gemma_and_skips_tried():
     msgs = _messages("gemma-3-27b-it", "SYS", [{"type": "text", "text": "u"}])
     assert len(msgs) == 1 and msgs[0]["content"][0]["text"] == "SYS"
     assert _messages("gemini-3.8-flash", "SYS", "u")[0]["role"] == "system"
+
+
+def test_gemini_overloaded_model_switches_to_next(monkeypatch):
+    from shorts import llm
+
+    class R:
+        def __init__(self, code, text="", data=None):
+            self.status_code, self.text, self._d = code, text, data
+
+        def json(self):
+            return self._d
+
+        def raise_for_status(self):
+            pass
+
+    calls = []
+
+    def post(url, json, headers, timeout):
+        calls.append(json["model"])
+        if json["model"] == "gemini-3.8-flash":
+            return R(503, '{"error":{"message":"This model is currently experiencing high demand","status":"UNAVAILABLE"}}')
+        return R(200, data={"choices": [{"message": {"content": "ok"}}]})
+
+    monkeypatch.setattr(llm.requests, "post", post)
+    monkeypatch.setattr(llm.time, "sleep", lambda s: None)
+    monkeypatch.setattr(llm.LLMClient, "_model_ids", lambda self: ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.8-flash-lite"])
+    llm._EXHAUSTED.clear()
+    c = llm.LLMClient("gemini", "https://generativelanguage.googleapis.com/v1beta/openai", "k", "gemini-3.8-flash")
+    c._switched = True
+    assert c.chat("s", "u") == "ok"
+    assert calls == ["gemini-3.8-flash", "gemini-3.7-flash"]
+    llm._EXHAUSTED.clear()

@@ -124,6 +124,16 @@ class LLMClient:
             except Exception as exc:  # noqa: BLE001
                 last = exc
                 log.warning("%s deneme %d başarısız: %s", self.name, attempt + 1, str(exc)[:200])
+                if isinstance(exc, requests.Timeout) and "generativelanguage" in self.base_url:
+                    # Gemini'de bu model cevap vermiyor: sıradaki ücretsiz modele geç
+                    _EXHAUSTED.add(self.model)
+                    nxt = self.next_free_model()
+                    if nxt:
+                        log.warning("%s: %s zaman aşımı, %s deneniyor", self.name, self.model, nxt)
+                        _CHOSEN[(self.base_url, self.model)] = nxt
+                        self.model = payload["model"] = nxt
+                        payload["messages"] = _messages(nxt, system, user)
+                        continue
                 time.sleep(min(60, 8 * (attempt + 1)) if "429" in str(exc) else 2 * (attempt + 1))
         raise LLMUnavailable(f"{self.name} cevap vermedi: {last}")
 

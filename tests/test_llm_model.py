@@ -61,3 +61,34 @@ def test_gemini_overloaded_model_switches_to_next(monkeypatch):
     assert c.chat("s", "u") == "ok"
     assert calls == ["gemini-3.8-flash", "gemini-3.7-flash"]
     llm._EXHAUSTED.clear()
+
+
+def test_gemini_timeout_switches_to_next(monkeypatch):
+    from shorts import llm
+
+    class R:
+        status_code, text = 200, ""
+
+        def json(self):
+            return {"choices": [{"message": {"content": "ok"}}]}
+
+        def raise_for_status(self):
+            pass
+
+    calls = []
+
+    def post(url, json, headers, timeout):
+        calls.append(json["model"])
+        if json["model"] == "gemini-3.8-flash":
+            raise llm.requests.ReadTimeout("Read timed out")
+        return R()
+
+    monkeypatch.setattr(llm.requests, "post", post)
+    monkeypatch.setattr(llm.time, "sleep", lambda s: None)
+    monkeypatch.setattr(llm.LLMClient, "_model_ids", lambda self: ["gemini-3.8-flash", "gemini-3.7-flash"])
+    llm._EXHAUSTED.clear(); llm._CHOSEN.clear()
+    c = llm.LLMClient("gemini", "https://generativelanguage.googleapis.com/v1beta/openai", "k", "gemini-3.8-flash")
+    c._switched = True
+    assert c.chat("s", "u") == "ok"
+    assert calls == ["gemini-3.8-flash", "gemini-3.7-flash"]
+    llm._EXHAUSTED.clear(); llm._CHOSEN.clear()

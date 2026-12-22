@@ -1,0 +1,198 @@
+{
+  "4VakZHKjJkw": {
+    "title": "Brawl Stars Scontro Finale Gaz Mücadelesi #shorts",
+    "vars": {
+      "game": "brawl",
+      "hook_kind": "hard_fight",
+      "length_bucket": "7-15",
+      "title_type": "seo",
+      "series": false,
+      "editorial_score": 78
+    },
+    "checkpoints": {
+      "24h": {
+        "at": "2026-12-14T17:09:09+00:00",
+        "hours_after": 25.0,
+        "metrics": {
+          "views": {
+            "value": null,
+            "reason": "video bulunamadı ya da istatistik kapalı"
+          },
+          "likes": {
+            "value": null,
+            "reason": "video bulunamadı ya da istatistik kapalı"
+          },
+          "comments": {
+            "value": null,
+            "reason": "video bulunamadı ya da istatistik kapalı"
+          },
+          "average_view_duration": {
+            "value": null,
+            "reason": "video bulunamadı ya da istatistik kapalı"
+          },
+          "average_view_percentage": {
+            "value": null,
+            "reason": "video bulunamadı ya da istatistik kapalı"
+          },
+          "shares": {
+            "value": null,
+            "reason": "video bulunamadı ya da istatistik kapalı"
+          },
+          "subscribers_gained": {
+            "value": null,
+            "reason": "video bulunamadı ya da istatistik kapalı"
+          },
+          "early_drop_off": {
+            "value": null,
+            "reason": "video bulunamadı ya da istatistik kapalı"
+          },
+          "rewatches": {
+            "value": null,
+            "reason": "video bulunamadı ya da istatistik kapalı"
+          }
+        }
+      }
+    }
+  },
+  "8GwE_guGQ7Q": {
+    "title": "Gaz çemberi daralırken son hesaplaşma anı 💥 #shorts",
+    "vars": {
+      "game": "brawl",
+      "category": "oyun",
+      "length_bucket": "7-15",
+      "title_type": "curiosity",
+      "series": false,
+      "editorial_score": 73
+    },
+    "checkpoints": {}
+  },
+  "eWDgnb6EebI": {
+    "title": "Savunmanın Arasından Kaleye Kadar Gitti ⚽ #shorts",
+    "vars": {
+      "game": "brawl",
+      "category": "oyun",
+      "length_bucket": "7-15",
+      "title_type": "curiosity",
+      "series": false,
+      "editorial_score": 69
+    },
+    "checkpoints": {}
+  },
+  "slPJBKLiuX0": {
+    "title": "Can 1 Ball Become 300? #shorts",
+    "vars": {
+      "category": "procedural",
+      "format": "multiply",
+      "procedural_id": "multiply-569204"
+    },
+    "checkpoints": {}
+  },
+  "sQkQtQUGd88": {
+    "title": "Which Ball Will Win? #shorts",
+    "vars": {
+      "category": "procedural",
+      "format": "race",
+      "procedural_id": "race-162913"
+    },
+    "checkpoints": {}
+  },
+  "0Lao-9VTL00": {
+    "title": "Will All 37 Shapes Fit? #shorts",
+    "vars": {
+      "category": "procedural",
+      "format": "fit",
+      "procedural_id": "fit-163173"
+    },
+    "checkpoints": {}
+  },
+  "vpZuuMS1b20": {
+    "title": "Can It Break All 5 Rings? #shorts",
+    "vars": {
+      "category": "procedural",
+      "format": "escape",
+      "procedural_id": "escape-518043"
+    },
+    "checkpoints": {}
+  },
+  "GgGDEO6HJUQ": {
+    "title": "Brawl Stars: Kale önünde kimler kapışıyor? 😱 #shorts",
+    "vars": {
+      "game": "brawl",
+      "category": "oyun",
+      "length_bucket": "7-15",
+      "title_type": "curiosity",
+      "series": false,
+      "editorial_score": 71,
+      "description_style": "merak+soru"
+    },
+    "checkpoints": {}
+  },
+  "PTgDekn3-sE": {
+    "title": "Brawl Stars: Siege robotu durdurulabilecek mi? 🤖 #shorts",
+    "vars": {
+      "game": "brawl",
+      "category": "oyun",
+      "length_bucket": "30-60",
+      "title_type": "curiosity",
+      "series": false,
+      "editorial_score": 70,
+      "description_style": "merak+soru"
+    },
+    "checkpoints": {}
+  },
+  "nEWgvY5Hd1M": {
+    "title": "Brawl Stars: Showdown çölünde kim ayakta kalacak? 🎯 #shorts",
+    "vars": {
+      "game": "brawl",
+      "category": "oyun",
+      "length_bucket": "30-60",
+      "title_type": "curiosity",
+      "series": false,
+      "editorial_score": 66,
+      "description_style": "merak+soru"
+    },
+    "checkpoints": {}
+  },
+  "SA-wvWHtOtY": {
+    "title": "Bu Miya'yı Kimse Durduramadı! 😱 Vahşi Penta Kill #shorts",
+    "vars": {
+      "game": "mlbb",
+      "category": "oyun",
+      "length_bucket": "30-60",
+      "title_type": "hook",
+      "series": false,
+      "editorial_score": null,
+      "description_style": "merak+soru",
+      "source": "kendi-kayit",
+      "hook": "son-5sn-basa",
+      "end_card": "takip-et"
+    },
+    "checkpoints": {}
+  },
+  "_yFsBeZ5gro": {
+    "title": "Brawl Stars: Frank son çatışmada hayatta kalabilecek mi? 💥 #shorts",
+    "vars": {
+      "game": "brawl",
+      "category": "oyun",
+      "length_bucket": "7-15",
+      "title_type": "curiosity",
+      "series": false,
+      "editorial_score": 65,
+      "description_style": "merak+soru"
+    },
+    "checkpoints": {}
+  },
+  "D5nuTXECLaE": {
+    "title": "Brawl Stars: Engellerin arasında sıkışan rakip kaçamadı 💥 #shorts",
+    "vars": {
+      "game": "brawl",
+      "category": "oyun",
+      "length_bucket": "7-15",
+      "title_type": "curiosity",
+      "series": false,
+      "editorial_score": 65,
+      "description_style": "merak+soru"
+    },
+    "checkpoints": {}
+  }
+}

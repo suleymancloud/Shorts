@@ -68,9 +68,18 @@ class LLMClient:
         payload = {"model": self.model, "temperature": temperature, "messages": _messages(self.model, system, user)}
         headers = {"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"}
         last: Exception | None = None
-        for attempt in range(retries):
+        attempt = switches = 0
+        while attempt < retries:
+            if switches > 8:
+                break
             try:
+                if self.base_url in _PROVIDER_DOWN:
+                    raise LLMUnavailable(f"{self.name} bu çalışmada kapalı: {_PROVIDER_DOWN[self.base_url]}")
                 r = requests.post(url, json=payload, headers=headers, timeout=self.timeout)
+                if r.status_code == 503 and "content safety screening" in r.text.lower():
+                    # NVIDIA'nın güvenlik taraması kapalıyken hiçbir model cevap vermiyor: bu çalışmada NVIDIA'yı atla
+                    _PROVIDER_DOWN[self.base_url] = r.text[:120]
+                    raise LLMUnavailable(f"{self.name} HTTP 503: {r.text[:200]}")
                 if r.status_code == 404 and not self._switched:
                     # Model emekliye ayrılmış olabilir: sağlayıcının listesinden güncel olanı seç
                     newer = self.pick_model()
@@ -93,6 +102,7 @@ class LLMClient:
                         _CHOSEN[(self.base_url, self.model)] = nxt
                         self.model = payload["model"] = nxt
                         payload["messages"] = _messages(nxt, system, user)
+                        switches += 1
                         continue
                 if r.status_code == 429 and "quota" in r.text.lower():
                     # Ücretsiz kota modele göre ayrı: bu modelin kotası bittiyse sıradaki ücretsiz modele geç
@@ -103,6 +113,7 @@ class LLMClient:
                         _CHOSEN[(self.base_url, self.model)] = nxt
                         self.model = payload["model"] = nxt
                         payload["messages"] = _messages(nxt, system, user)
+                        switches += 1
                         continue
                 if (r.status_code == 503 and "generativelanguage" in self.base_url
                         and ("demand" in r.text.lower() or "unavailable" in r.text.lower())):
@@ -114,6 +125,7 @@ class LLMClient:
                         _CHOSEN[(self.base_url, self.model)] = nxt
                         self.model = payload["model"] = nxt
                         payload["messages"] = _messages(nxt, system, user)
+                        switches += 1
                         continue
                 if r.status_code in (429, 500, 502, 503, 504):
                     raise RuntimeError(f"{self.name} HTTP {r.status_code}: {r.text[:200]}")
@@ -133,8 +145,10 @@ class LLMClient:
                         _CHOSEN[(self.base_url, self.model)] = nxt
                         self.model = payload["model"] = nxt
                         payload["messages"] = _messages(nxt, system, user)
+                        switches += 1
                         continue
                 time.sleep(min(60, 8 * (attempt + 1)) if "429" in str(exc) else 2 * (attempt + 1))
+                attempt += 1
         raise LLMUnavailable(f"{self.name} cevap vermedi: {last}")
 
     def next_free_model(self) -> str | None:
@@ -162,6 +176,9 @@ class LLMClient:
             log.warning("%s model listesi alınamadı: %s", self.name, exc)
             return None
         return choose_model(self.model, ids)
+
+
+_PROVIDER_DOWN: dict[str, str] = {}
 
 
 def _messages(model: str, system: str, user: str | list) -> list[dict]:

@@ -92,3 +92,63 @@ def test_gemini_timeout_switches_to_next(monkeypatch):
     assert c.chat("s", "u") == "ok"
     assert calls == ["gemini-3.8-flash", "gemini-3.7-flash"]
     llm._EXHAUSTED.clear(); llm._CHOSEN.clear()
+
+
+def test_nvidia_safety_outage_skips_provider(monkeypatch):
+    from shorts import llm
+
+    class R:
+        status_code, text = 503, '{"error":{"message":"content safety screening is temporarily unavailable"}}'
+
+    calls = []
+
+    def post(url, json, headers, timeout):
+        calls.append(json["model"])
+        return R()
+
+    monkeypatch.setattr(llm.requests, "post", post)
+    monkeypatch.setattr(llm.time, "sleep", lambda s: None)
+    llm._PROVIDER_DOWN.clear()
+    base = "https://integrate.api.nvidia.com/v1"
+    a = llm.LLMClient("nvidia", base, "k", "m1")
+    b = llm.LLMClient("nvidia", base, "k", "m2")
+    import pytest
+    with pytest.raises(llm.LLMUnavailable):
+        a.chat("s", "u")
+    with pytest.raises(llm.LLMUnavailable):
+        b.chat("s", "u")
+    assert calls == ["m1"]
+    llm._PROVIDER_DOWN.clear()
+
+
+def test_model_switches_do_not_use_up_retries(monkeypatch):
+    from shorts import llm
+
+    class R:
+        def __init__(self, code, text="", data=None):
+            self.status_code, self.text, self._d = code, text, data
+
+        def json(self):
+            return self._d
+
+        def raise_for_status(self):
+            pass
+
+    busy = {"gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-flash-latest"}
+    calls = []
+
+    def post(url, json, headers, timeout):
+        calls.append(json["model"])
+        if json["model"] in busy:
+            return R(503, '{"error":{"message":"high demand","status":"UNAVAILABLE"}}')
+        return R(200, data={"choices": [{"message": {"content": "ok"}}]})
+
+    monkeypatch.setattr(llm.requests, "post", post)
+    monkeypatch.setattr(llm.time, "sleep", lambda s: None)
+    monkeypatch.setattr(llm.LLMClient, "_model_ids", lambda self: [*busy, "gemini-3.5-flash"])
+    llm._EXHAUSTED.clear(); llm._CHOSEN.clear(); llm._PROVIDER_DOWN.clear()
+    c = llm.LLMClient("gemini", "https://generativelanguage.googleapis.com/v1beta/openai", "k", "gemini-3.8-flash")
+    c._switched = True
+    assert c.chat("s", "u") == "ok"
+    assert calls[-1] == "gemini-3.5-flash"
+    llm._EXHAUSTED.clear(); llm._CHOSEN.clear()

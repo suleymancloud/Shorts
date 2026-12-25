@@ -178,5 +178,35 @@
       "editorial_score": 65,
       "description_style": "merak+soru"
     }
+  },
+  {
+    "youtube_id": "5rQu8mB4q9Q",
+    "published_at": "2026-12-25T18:21:52Z",
+    "title": "Halo: Tam Önünde Beliren Düşmana Karşı Ne Yapılır? 💥 #shorts",
+    "manifest": "approved/2026-12-25-halo-promethean-knight.json",
+    "vars": {
+      "game": "halo",
+      "category": "oyun",
+      "hook_kind": "hard_fight",
+      "length_bucket": "7-15",
+      "title_type": "curiosity",
+      "series": false,
+      "editorial_score": 80
+    }
+  },
+  {
+    "youtube_id": "96SWYw9HQR4",
+    "published_at": "2026-12-25T18:22:02Z",
+    "title": "Halo: Bu dar tünellerden sağ çıkabilir mi? 🚀 #shorts",
+    "manifest": "approved/2026-12-25-halo-tunel-surusu.json",
+    "vars": {
+      "game": "halo",
+      "category": "oyun",
+      "hook_kind": "real_danger",
+      "length_bucket": "40-60",
+      "title_type": "curiosity",
+      "series": false,
+      "editorial_score": 76
+    }
   }
 ]

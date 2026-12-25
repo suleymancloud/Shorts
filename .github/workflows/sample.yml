@@ -124,6 +124,7 @@ jobs:
           VIMEO_TOKEN: ${{ secrets.VIMEO_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          SHORTS_MIN_LEN: "20"
         run: |
           mkdir -p "$SHORTS_POOL" output
           if git fetch -q origin havuz 2>/dev/null; then git show origin/havuz:index.json > "$SHORTS_POOL/index.json" || true; fi

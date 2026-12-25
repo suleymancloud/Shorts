@@ -102,7 +102,7 @@ games:
     hashtags: ["pubg", "pubgmobile"]
     tags: ["PUBG", "PUBG Mobile"]
     publisher_ok: false
-    publisher_policy: "Krafton için yayımlanmış bir hayran videosu politikası bulunamadı; basın varlık politikası yalnızca ticari olmayan basın kullanımına izin veriyor (14.12.2026); belirsiz, beklet"
+    publisher_policy: "Krafton Davranış Kuralları 4(5): KRAFTON onayı olmadan oyun hizmetiyle kâr elde edilemez; basın varlık politikası yalnızca ticari olmayan basın kullanımı (25.12.2026 okundu); KRAFTON Creator Network yalnız seçili Batı bölgelerinde; beklet"
     disclaimer: "Bu video bağımsız bir hayran içeriğidir; KRAFTON ile bağlantılı değildir ve KRAFTON tarafından onaylanmamıştır."
   apex:
     label: "Apex Legends"
@@ -113,15 +113,7 @@ games:
     publisher_ok: true
     publisher_policy: "EA içerik politikası: YouTube/Twitch ortaklık programıyla reklam geliri serbest; satış, ödeme duvarı, hile, yayın öncesi içerik ve EA logosuyla onay ima etmek yasak (21.12.2026 okundu)"
     disclaimer: "Bu video bağımsız bir hayran içeriğidir; Electronic Arts ile bağlantılı değildir ve EA tarafından onaylanmamıştır."
-  halo:
-    label: "Halo"
-    queries: ["Halo Infinite", "Halo gameplay", "Halo multiplayer", "Halo MCC"]
-    match: ["halo infinite", "halo 3", "halo 4", "halo 5", "halo reach", "halo mcc", "halo master chief", "halo multiplayer", "halo gameplay"]
-    hashtags: ["halo"]
-    tags: ["Halo", "Xbox"]
-    publisher_ok: true
-    publisher_policy: "Microsoft Oyun İçeriği Kullanım Kuralları: YouTube reklam geliri serbest, üç parçalı Microsoft notu ve kurallara bağlantı zorunlu, başlık Microsoft onayı ima edemez (21.12.2026 okundu)"
-    disclaimer: "Halo © Microsoft Corporation. Bu video Microsoft'un \"Game Content Usage Rules\" kuralları kapsamında Halo görüntüleriyle hazırlanmıştır ve Microsoft tarafından onaylanmamıştır, Microsoft ile bağlantılı değildir. https://www.xbox.com/en-US/developers/rules"
+  # halo: Süleyman 25.12.2026 "Halo istemiyorum"; kanaldan çıkarıldı.
   sea_of_thieves:
     label: "Sea of Thieves"
     queries: ["Sea of Thieves", "Sea of Thieves gameplay"]
@@ -131,3 +123,21 @@ games:
     publisher_ok: true
     publisher_policy: "Microsoft Oyun İçeriği Kullanım Kuralları: YouTube reklam geliri serbest, üç parçalı Microsoft notu ve kurallara bağlantı zorunlu, başlık Microsoft onayı ima edemez (21.12.2026 okundu)"
     disclaimer: "Sea of Thieves © Microsoft Corporation. Bu video Microsoft'un \"Game Content Usage Rules\" kuralları kapsamında Sea of Thieves görüntüleriyle hazırlanmıştır ve Microsoft tarafından onaylanmamıştır, Microsoft ile bağlantılı değildir. https://www.xbox.com/en-US/developers/rules"
+  metin2:
+    label: "Metin2"
+    queries: ["Metin2", "Metin2 gameplay", "Metin 2", "Metin2 PvP"]
+    match: ["metin2", "metin 2"]
+    hashtags: ["metin2"]
+    tags: ["Metin2"]
+    publisher_ok: false
+    publisher_policy: "Gameforge Genel Kullanım Koşulları 1.5, 3.2.1 ve 6.1: izinsiz ticari kullanım ve içeriğin çoğaltılması/yayılması yasak; video için ayrı izin metni bulunamadı (25.12.2026 okundu); beklet"
+    disclaimer: "Bu video bağımsız bir hayran içeriğidir; Gameforge ile bağlantılı değildir ve Gameforge tarafından onaylanmamıştır."
+  knight_online:
+    label: "Knight Online"
+    queries: ["Knight Online", "Knight Online gameplay", "Knight Online PvP"]
+    match: ["knight online"]
+    hashtags: ["knightonline"]
+    tags: ["Knight Online"]
+    publisher_ok: false
+    publisher_policy: "Yayıncı NTTGame / geliştirici Noah System ve Mgame için yayımlanmış bir video politikası bulunamadı (25.12.2026); belirsiz, beklet"
+    disclaimer: "Bu video bağımsız bir hayran içeriğidir; NTTGame, Noah System ve Mgame ile bağlantılı değildir ve onlar tarafından onaylanmamıştır."

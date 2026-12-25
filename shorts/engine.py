@@ -286,8 +286,9 @@ class Engine:
     def run(self, *, providers: list[str] | None = None, scan: bool = True, games: set[str] | None = None) -> dict:
         keys = [k for k in self.pool.open_sources()
                 if (self.pool.sources[k].get("candidate") or {}).get("provider") not in DISABLED]
-        if games:
-            keys = [k for k in keys if ((self.pool.sources[k].get("candidate") or {}).get("game")) in games]
+        # Kanalda artık olmayan oyunun (ör. Halo, Süleyman 25.12.2026) havuzdaki kaynakları kullanılmaz.
+        allowed = set(games) if games else set(self.channel.games or {})
+        keys = [k for k in keys if ((self.pool.sources[k].get("candidate") or {}).get("game")) in allowed]
         for key in self._order(keys):
             if self.done():
                 break

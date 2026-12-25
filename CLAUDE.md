@@ -76,6 +76,13 @@ Başarı ölçütü: sistemin kendi bulduğu uygun internet videosundan otomatik
   tekrar izleme, paylaşım, abone kazanımı (`shorts/performance.py`). API'nin vermediği ölçüm uydurulmaz;
   bir seferde az değişken değiştirilir.
 
+## Oyun seçimi ve süre (Süleyman, 25.12.2026 18:41 UTC, değiştirme)
+- Halo istenmiyor: kanaldan çıkarıldı; havuzdaki Halo kaynakları kullanılmaz (engine yalnız kanaldaki oyunları işler).
+- İstenen oyunlar: PUBG, Mobile Legends, Metin2, Knight Online, Brawl Stars ve benzeri popüler oyunlar.
+  Yayıncı izni yalnız Brawl Stars'ta açık (Supercell); PUBG (Krafton), MLBB (Moonton), Metin2 (Gameforge),
+  Knight Online (NTTGame) için izin bulunamadı ya da koşullar ticari kullanımı yasaklıyor: beklet.
+- Oyun klipleri mümkünse 20 sn ve üstü: üretim akışı SHORTS_MIN_LEN=20 ile koşar; daha kısa olay uzatılmaz, reddedilir.
+
 ## Üretim modeli: tek kaynak → çok olay → toplu onay (Süleyman, 13.12.2026 18:31 UTC, değiştirme)
 
 - Her Shorts için ayrı internet taraması yapılmaz. Önce kaynak havuzundaki (`shorts/pool.py`, Actions'ta

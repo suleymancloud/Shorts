@@ -18,6 +18,7 @@ from __future__ import annotations
 import base64
 import json
 import logging
+import os
 import re
 import subprocess
 from dataclasses import asdict, dataclass, field
@@ -28,7 +29,10 @@ from .llm import LLMUnavailable, vision_clients
 
 log = logging.getLogger(__name__)
 
-MIN_LEN, MAX_LEN = 7.0, 60.0
+# Süleyman 25.12.2026: oyun klipleri mümkünse 20 sn ve üstü. Üretim akışı SHORTS_MIN_LEN=20 ile çalışır;
+# kısa olay uzatılmaz, reddedilir. Aday pencere eşiği 7 sn kalır.
+WINDOW_MIN = 7.0
+MIN_LEN, MAX_LEN = float(os.environ.get("SHORTS_MIN_LEN", "7")), 60.0
 BUCKETS = [(7, 15), (15, 25), (25, 40), (40, 60)]
 STRONG, REVISE = 80, 65  # Süleyman, 13.12.2026 05:05: 80+ onaya, 65-79 revize edip onaya, <65 yayınlama
 DEAD_SCORE = 0.12
@@ -142,7 +146,7 @@ def candidate_windows(scores: list[float], *, n: int = 3, lead: int = 35, tail: 
                       separation: int = 40) -> list[tuple[int, int]]:
     """Hareket/ses tepelerinin çevresinde en fazla `n` aday pencere (yalnızca aday; anlamı model belirler)."""
     m = len(scores)
-    if m < MIN_LEN:
+    if m < WINDOW_MIN:
         return []
     sm = [sum(scores[max(0, i - 1):i + 2]) / len(scores[max(0, i - 1):i + 2]) for i in range(m)]
     order = sorted(range(m), key=lambda i: -sm[i])
@@ -156,7 +160,7 @@ def candidate_windows(scores: list[float], *, n: int = 3, lead: int = 35, tail: 
     for p in peaks:
         a = max(0, p - lead)
         b = min(m, p + tail)
-        if b - a >= MIN_LEN:
+        if b - a >= WINDOW_MIN:
             out.append((a, b))
     return out
 

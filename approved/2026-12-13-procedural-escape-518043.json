@@ -1,0 +1,41 @@
+{
+  "video_on_samples": "procedural-escape-518043-1080.mp4",
+  "sha256": "88fc31f5532176a114d58477769997e234e2eaa8394c1690c04b469a235e436a",
+  "privacy": "public",
+  "metadata": {
+    "title": "Can It Break All 5 Rings? #shorts",
+    "description": "Original physics simulation: a ball inside 5 spinning rings; each ring breaks when the ball gets past it. The result at the end is what the simulation produced.\n\n#satisfying #physics #simulation #shorts",
+    "tags": [
+      "satisfying",
+      "physics",
+      "simulation",
+      "shorts"
+    ],
+    "category_id": "24",
+    "language": "en"
+  },
+  "approval": {
+    "by": "Süleyman",
+    "at": "2026-12-13T20:43:12Z",
+    "words": "Top çoğaltma, 300 top / Renkli top yarışı / 37 şekil sığacak mı / 5 halkayı kırma"
+  },
+  "platforms": [
+    "youtube"
+  ],
+  "procedural": {
+    "id": "escape-518043",
+    "seed": 518043,
+    "spec": {
+      "format": "escape",
+      "rule": "shatter",
+      "shape": "hexagon",
+      "gravity": 500,
+      "rings": 5,
+      "balls": 1,
+      "limit": 36,
+      "collide": true
+    },
+    "sim_hash": "be7c9c0517ee42950e0fde83ea3b49c29ed7d1dfbe8251bee9c2e3c576d181c8",
+    "result": "2 OF 5 BROKEN"
+  }
+}

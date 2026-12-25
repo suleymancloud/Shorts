@@ -1,0 +1,18 @@
+title: "Roblox'ta bedava Robux tuzağına düşme"
+hook: "Bedava Robux diye bir şey yok"
+game: roblox
+topic: "Roblox: bedava Robux dolandırıcılıklarından korunmak"
+description: "Roblox'ta bedava Robux vaat eden dolandırıcılıklardan hesabını nasıl korursun."
+tags: [Roblox bedava Robux, Roblox dolandırıcılık, Roblox hesap güvenliği]
+scenes:
+  - text: "Bir site ya da oyuncu sana bedava Robux mu vaat etti? Dur, bu büyük ihtimalle hesabını çalmak için kurulmuş bir tuzak."
+    keyword: "BEDAVA ROBUX?"
+  - text: "Robux'u yalnızca Roblox'un kendi uygulamasından, sitesinden ya da resmi hediye kartlarından alabilirsin."
+    keyword: "SADECE RESMİ"
+  - text: "Şifreni kimseyle paylaşma. En yakın arkadaşın bile olsa, oyun içinde isteyen biri olsa da."
+    keyword: "ŞİFRE SENDE KALSIN"
+    stock_query: "kid using tablet game"
+  - text: "Hesap ayarlarından iki adımlı doğrulamayı aç. Şifren ele geçse bile hesabına girmek zorlaşır."
+    keyword: "İKİ ADIMLI DOĞRULAMA"
+  - text: "Bu videoyu bedava Robux arayan bir arkadaşına gönder. Daha fazla ipucu için takip et."
+    keyword: "PAYLAŞ"

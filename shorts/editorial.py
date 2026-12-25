@@ -542,10 +542,13 @@ def tag_list(rev: dict, data: dict, src_title: str, base: list[str]) -> list[str
     ev = evidence(data, rev, src_title).replace(" ", "")
     out: list[str] = []
     seen: set[str] = set()
-    for t in [*base, *(rev.get("tags") or [])]:
+    extra = rev.get("tags") or []
+    if isinstance(extra, str):  # model bazen listeyi virgüllü tek metin olarak veriyor
+        extra = re.split(r"[,;\n]", extra)
+    for t in [*base, *extra]:
         t = re.sub(r"[#\n\r]", "", str(t)).strip()[:30]
         k = t.lower()
-        if not t or k in seen:
+        if len(t) < 2 or k in seen:
             continue
         if t not in base and k not in GENERIC_TAGS and any(w not in ev for w in k.split()):
             continue

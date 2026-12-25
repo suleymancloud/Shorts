@@ -117,7 +117,7 @@ games:
     label: "Halo"
     queries: ["Halo Infinite", "Halo gameplay", "Halo multiplayer", "Halo MCC"]
     match: ["halo infinite", "halo 3", "halo 4", "halo 5", "halo reach", "halo mcc", "halo master chief", "halo multiplayer", "halo gameplay"]
-    hashtags: ["halo", "haloinfinite"]
+    hashtags: ["halo"]
     tags: ["Halo", "Xbox"]
     publisher_ok: true
     publisher_policy: "Microsoft Oyun İçeriği Kullanım Kuralları: YouTube reklam geliri serbest, üç parçalı Microsoft notu ve kurallara bağlantı zorunlu, başlık Microsoft onayı ima edemez (21.12.2026 okundu)"

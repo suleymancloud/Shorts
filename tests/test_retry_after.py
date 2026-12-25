@@ -40,3 +40,12 @@ def test_metadata_uses_review_tags():
     assert "#shelly" in m.description and "#brawlstars" in m.description
     assert "Shelly" in m.tags and "Brawl Stars" in m.tags
     assert "Supercell" in m.description  # disclaimer kalır
+
+
+def test_tag_list_splits_string_tags_and_drops_letters():
+    from shorts import editorial
+    data = {"visible_summary": "Halo Promethean combat", "characters_seen": []}
+    rev = {"tags": "Halo, Promethean"}
+    out = editorial.tag_list(rev, data, "Halo 4 gameplay", ["Halo", "Xbox"])
+    assert out == ["Halo", "Xbox", "Promethean"]
+    assert all(len(t) > 1 for t in out)

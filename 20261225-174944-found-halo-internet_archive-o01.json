@@ -1,0 +1,281 @@
+{
+  "status": "onay bekliyor",
+  "publish_ready": true,
+  "publisher_policy": "Microsoft Oyun İçeriği Kullanım Kuralları: YouTube reklam geliri serbest, üç parçalı Microsoft notu ve kurallara bağlantı zorunlu, başlık Microsoft onayı ima edemez (21.12.2026 okundu)",
+  "mode": "found",
+  "game": "halo",
+  "source": {
+    "provider": "internet_archive",
+    "id": "2020-11-27-halo-the-master-chief-collection-pc-halo-4-part-8",
+    "title": "[2020-11-27] Halo: The Master Chief Collection (PC): Halo 4 (Part 8)",
+    "page_url": "https://archive.org/details/2020-11-27-halo-the-master-chief-collection-pc-halo-4-part-8",
+    "author": "Xusder",
+    "author_url": "",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "duration": 4011.05,
+    "description": "Originally uploaded to YouTube: 2020-11-27 Includes original video sources! Description: #HaloMCC Campaign missions: \"Midnight\", \"Epilogue\" It's...done. The Master Chief Collection is complete. What a ride! Too bad there's no Halo 5, but I might just catch myself up with some YouTube videos before Halo Infinite comes out next year. Anyways, like I said, December is gonna be a real busy month. So it's time for me to take a small break and enjoy the last few days of November. 00:00:00 - Video Intr",
+    "tags": [
+      "Xusder",
+      "YouTube",
+      "Halo: The Master Chief Collection",
+      "Halo 4",
+      "PC",
+      "Let's Play",
+      "Video Games",
+      "Raw Source Video"
+    ],
+    "download_url": "https://archive.org/download/2020-11-27-halo-the-master-chief-collection-pc-halo-4-part-8/2020-11-27%20-%20HaloMCC%20-%20Halo%204%20Part%208/2020-11-27%2009-09-37.mp4",
+    "download_size": 405696987,
+    "download_allowed": true,
+    "game": "halo",
+    "verdict": "uygun",
+    "reason": "CC BY",
+    "extra": {}
+  },
+  "start": 1616.4,
+  "end": 1623.8,
+  "layout": "yatay",
+  "duration": 7.4,
+  "metadata": {
+    "title": "Halo: Tam Önünde Beliren Düşmana Karşı Ne Yapılır? 💥 #shorts",
+    "description": "Halo'da koridorda ilerlerken aniden dibimizde biten Promethean Knight ile yakın çatışmaya girdik. Siz böyle bir pusu anında geri mi çekilirdiniz yoksa ateş açmaya devam mı ederdiniz?\n\nGörüntü: Xusder (CC BY, kırpıldı) https://archive.org/details/2020-11-27-halo-the-master-chief-collection-pc-halo-4-part-8\n\n#halo #shorts #halo4 #prometheanknight #gaming\n\nHalo © Microsoft Corporation. Bu video Microsoft'un \"Game Content Usage Rules\" kuralları kapsamında Halo görüntüleriyle hazırlanmıştır ve Microsoft tarafından onaylanmamıştır, Microsoft ile bağlantılı değildir. https://www.xbox.com/en-US/developers/rules",
+    "tags": [
+      "Halo",
+      "Xbox",
+      "oyun",
+      "gaming",
+      "shorts",
+      "halo 4",
+      "promethean knight",
+      "halo gameplay",
+      "halo campaign"
+    ],
+    "category_id": "20",
+    "language": "tr"
+  },
+  "editorial": {
+    "analysis": {
+      "is_in_game_footage": true,
+      "game_seen": "Halo 4",
+      "real_people_visible": false,
+      "overlay_text_or_watermark": false,
+      "modded_or_private_server": false,
+      "visible_summary": "First-person gameplay fighting a Promethean Knight and using Promethean Vision.",
+      "characters_seen": [],
+      "mode_seen": "Campaign",
+      "events": [
+        {
+          "confidence": 0.9,
+          "t": 1616.7,
+          "type": "combat",
+          "what": "Promethean Knight appears ahead"
+        },
+        {
+          "confidence": 0.95,
+          "t": 1621.5,
+          "type": "kill",
+          "what": "Promethean Knight is destroyed in an explosion"
+        },
+        {
+          "confidence": 0.9,
+          "t": 1628.6,
+          "type": "ability",
+          "what": "Player activates Promethean Vision"
+        }
+      ],
+      "hook": {
+        "kind": "hard_fight",
+        "t": 1616.7,
+        "what": "Player confronts a Promethean Knight at close range"
+      },
+      "setup_start": 1614.3,
+      "climax_t": 1621.5,
+      "payoff_end": 1623.8,
+      "outcome_visible": true,
+      "outcome": "Promethean Knight is defeated",
+      "dead_spans": [
+        [
+          1582.0,
+          1614.3
+        ],
+        [
+          1624.5,
+          1637.0
+        ]
+      ],
+      "ends_on_tension": false,
+      "continues_previous": false,
+      "confidence": 0.9,
+      "_model": "gemini-flash-latest",
+      "_window": [
+        1582,
+        1637
+      ]
+    },
+    "plan": {
+      "segments": [
+        [
+          1616.4,
+          1623.8
+        ]
+      ],
+      "teaser": false,
+      "hook_t": 1616.7,
+      "climax_t": 1621.5,
+      "payoff_end": 1623.8,
+      "total": 7.4,
+      "bucket": "7-15 sn",
+      "cuts": [],
+      "notes": [
+        "giriş hook'a göre 2.4 sn kısaltıldı"
+      ]
+    },
+    "review": {
+      "scores": {
+        "hook": {
+          "points": 16,
+          "t": "0.0s - 2.0s",
+          "reason": "The player is firing down a corridor at a distant Promethean enemy, showing immediate combat but standard corridor shooting."
+        },
+        "interest": {
+          "points": 21,
+          "t": "2.2s - 4.5s",
+          "reason": "A Promethean Knight teleports and charges directly into point-blank range of the player, creating a sudden high-threat encounter."
+        },
+        "pace": {
+          "points": 18,
+          "t": "0.0s - 7.4s",
+          "reason": "Very concise 7.4s edit that escalates directly from firing at distance to a close-range ambush and immediate kill."
+        },
+        "payoff": {
+          "points": 13,
+          "t": "5.2s - 6.7s",
+          "reason": "The Knight disintegrates in a fiery explosion and a weapon pickup prompt appears where it stood, clearly showing the kill."
+        },
+        "av_quality": {
+          "points": 7,
+          "t": "0.0s - 7.4s",
+          "reason": "Clear gameplay capture and intact HUD, though it uses standard horizontal letterboxing with heavy blurred borders."
+        },
+        "title_fit": {
+          "points": 5,
+          "t": "0.0s - 7.4s",
+          "reason": "Titles accurately reflect Halo combat against a Promethean Knight at close range."
+        }
+      },
+      "first_2s": "The player fires an energy weapon down a dark corridor at an advancing Promethean enemy.",
+      "strongest_moment": {
+        "t": 3.7,
+        "what": "A Promethean Knight suddenly lunges directly into the player's face at point-blank range."
+      },
+      "unneeded": [],
+      "outcome": "The Promethean Knight is destroyed in an explosion, leaving a Boltshot on the ground.",
+      "titles": {
+        "seo": "Halo Promethean Knight Yakın Dövüş Çatışması",
+        "curiosity": "Tam Önünde Beliren Düşmana Karşı Ne Yapılır? 💥",
+        "community": "Halo'da Promethean Knight Karşısında Ne Yapardınız?"
+      },
+      "description_tr": "Halo'da koridorda ilerlerken aniden dibimizde biten Promethean Knight ile yakın çatışmaya girdik. Siz böyle bir pusu anında geri mi çekilirdiniz yoksa ateş açmaya devam mı ederdiniz?",
+      "tags": [
+        "halo",
+        "halo 4",
+        "promethean knight",
+        "halo gameplay",
+        "halo campaign",
+        "fps gaming"
+      ],
+      "_model": "gemini-flash-latest"
+    },
+    "signals": {
+      "duration": 7.4,
+      "width": 1080,
+      "height": 1920,
+      "first2_activity": 0.43,
+      "median_activity": 0.568,
+      "dead_ratio": 0.0,
+      "mean_volume_db": -17.8,
+      "black_segments": 0
+    },
+    "score": {
+      "total": 80,
+      "band": "onaya sun",
+      "criteria": {
+        "hook": {
+          "points": 16,
+          "max": 25,
+          "t": "0.0s - 2.0s",
+          "reason": "The player is firing down a corridor at a distant Promethean enemy, showing immediate combat but standard corridor shooting.",
+          "measured": []
+        },
+        "interest": {
+          "points": 21,
+          "max": 25,
+          "t": "2.2s - 4.5s",
+          "reason": "A Promethean Knight teleports and charges directly into point-blank range of the player, creating a sudden high-threat encounter.",
+          "measured": []
+        },
+        "pace": {
+          "points": 18,
+          "max": 20,
+          "t": "0.0s - 7.4s",
+          "reason": "Very concise 7.4s edit that escalates directly from firing at distance to a close-range ambush and immediate kill.",
+          "measured": []
+        },
+        "payoff": {
+          "points": 13,
+          "max": 15,
+          "t": "5.2s - 6.7s",
+          "reason": "The Knight disintegrates in a fiery explosion and a weapon pickup prompt appears where it stood, clearly showing the kill.",
+          "measured": []
+        },
+        "av_quality": {
+          "points": 7,
+          "max": 10,
+          "t": "0.0s - 7.4s",
+          "reason": "Clear gameplay capture and intact HUD, though it uses standard horizontal letterboxing with heavy blurred borders.",
+          "measured": []
+        },
+        "title_fit": {
+          "points": 5,
+          "max": 5,
+          "t": "0.0s - 7.4s",
+          "reason": "Titles accurately reflect Halo combat against a Promethean Knight at close range.",
+          "measured": []
+        }
+      }
+    },
+    "titles": {
+      "seo": "Halo Promethean Knight Yakın Dövüş Çatışması",
+      "curiosity": "Tam Önünde Beliren Düşmana Karşı Ne Yapılır? 💥",
+      "community": "Halo'da Promethean Knight Karşısında Ne Yapardınız?"
+    },
+    "gates": {
+      "licence": {
+        "pass": true,
+        "reason": "Microsoft Oyun İçeriği Kullanım Kuralları: YouTube reklam geliri serbest, üç parçalı Microsoft notu ve kurallara bağlantı zorunlu, başlık Microsoft onayı ima edemez (21.12.2026 okundu)"
+      },
+      "technical": {
+        "pass": true,
+        "reason": "1080x1920, ses ve görüntü temiz"
+      },
+      "metadata": {
+        "pass": true,
+        "reason": "üç başlık da görüntüdeki olaylara dayanıyor"
+      }
+    }
+  },
+  "series": {
+    "used": false,
+    "part1_only": false,
+    "why_not": "olay tek başına"
+  },
+  "video": "output/20261225-174944-found-halo-internet_archive-o01/video.mp4",
+  "tried_before": [],
+  "sha256": "d0ff7c63aaad26b6db1570c2919db8e2488089b940bf3e55fa48f784ea349553",
+  "source_sha256": "a95b6ff67cb1d35eea232615b4d760f8c4a142023833c389b917f74d35880ec5",
+  "event_range": [
+    1616.4,
+    1623.8
+  ]
+}

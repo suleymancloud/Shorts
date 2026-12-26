@@ -1,0 +1,284 @@
+{
+  "status": "kaliteli ama yayın izni belirsiz",
+  "publish_ready": false,
+  "publisher_policy": "Krafton Davranış Kuralları 4(5): KRAFTON onayı olmadan oyun hizmetiyle kâr elde edilemez; basın varlık politikası yalnızca ticari olmayan basın kullanımı (25.12.2026 okundu); KRAFTON Creator Network yalnız seçili Batı bölgelerinde; beklet",
+  "mode": "found",
+  "game": "pubg",
+  "source": {
+    "provider": "peertube",
+    "id": "6deb26cd-611a-47d6-8f10-f11cd8cf3920",
+    "title": "12 KILLS GAMEPLAY PUBG MOBILE",
+    "page_url": "https://blurt.media/videos/watch/6deb26cd-611a-47d6-8f10-f11cd8cf3920",
+    "author": "Matthieu Noel",
+    "author_url": "https://blurt.media/accounts/matthieu_noel",
+    "licence": "Attribution",
+    "licence_url": "",
+    "duration": 815.0,
+    "description": "Hello BLURT community! 👋🔥\r\n\r\n\r\n\r\n I hope you’re having an amazing day I’m feeling great and today I want to share one of my most thrilling PUBG Mobile matches.\r\n\r\nThis time I managed to eliminate 12 enemies! The battlefield was packed with skilled players so I had to stay alert and plan every move carefully I was playing with my friend as a team but this time we didn’t compete over who would get the most kills because I was confident I could outperform him 😎 We won the match, and no one was able to defeat us!\r\nThe match was incredibly exciting full of challenges and quick decisions that made every second enjoyable.\r\n\r\nA huge thanks to everyone following my posts and don’t forget to follow me for more epic gaming highlights 🤝🔥\r\n\r\n🎮 Match Summary\r\nGame: PUBG Mobile\r\nWeapons used: M4\r\nEnemies eliminated: 12\r\n\r\nScreenshots:\r\n\r\n\r\n<div class=\"pull-left\">\r\n<img src=\"https://files.peakd.com/file/peakd-hive/thomas.gaming/EoEqbWqrmFtMip5jtQPUyxQapuy42VYm9kW6bnww1pGkomtkFBVffHcSUc9AW9Fvo4i.jpg\" a",
+    "tags": [],
+    "download_url": "https://blurt.media/download/streaming-playlists/hls/videos/6deb26cd-611a-47d6-8f10-f11cd8cf3920-720-fragmented.mp4",
+    "download_size": 368133210,
+    "download_allowed": true,
+    "game": "pubg",
+    "verdict": "uygun",
+    "reason": "CC BY",
+    "extra": {
+      "licence_id": 1,
+      "resolution": 720
+    }
+  },
+  "start": 762.3,
+  "end": 812.8,
+  "layout": "yatay",
+  "duration": 29.0,
+  "metadata": {
+    "title": "PUBG: Son saniyede gelen o efsane zafer! 🍗 #shorts",
+    "description": "PUBG Mobile'da keskin nişancı dürbünlü hedef alma anı ve gelen muhteşem zafer ekranda. Sizce bu son çatışmayı kazanmak şans mı yoksa saf yetenek mi?\n\nGörüntü: Matthieu Noel (CC BY, kırpıldı) https://blurt.media/videos/watch/6deb26cd-611a-47d6-8f10-f11cd8cf3920\n\n#pubg #pubgmobile #shorts #gaming\n\nBu video bağımsız bir hayran içeriğidir; KRAFTON ile bağlantılı değildir ve KRAFTON tarafından onaylanmamıştır.",
+    "tags": [
+      "PUBG",
+      "PUBG Mobile",
+      "oyun",
+      "gaming",
+      "shorts",
+      "pubgmobile"
+    ],
+    "category_id": "20",
+    "language": "tr"
+  },
+  "editorial": {
+    "analysis": {
+      "is_in_game_footage": true,
+      "game_seen": "PUBG Mobile",
+      "real_people_visible": false,
+      "overlay_text_or_watermark": true,
+      "modded_or_private_server": false,
+      "visible_summary": "Player aims through scope, hides behind tree, and achieves win screen.",
+      "characters_seen": [],
+      "mode_seen": "",
+      "events": [
+        {
+          "t": 762.6,
+          "type": "combat",
+          "what": "Aiming through scope",
+          "confidence": 0.8
+        },
+        {
+          "t": 796.1,
+          "type": "win",
+          "what": "Chicken Dinner win screen banner appears",
+          "confidence": 0.95
+        }
+      ],
+      "hook": {
+        "t": 762.6,
+        "kind": "hard_fight",
+        "what": "Player aiming down scope at distant target"
+      },
+      "setup_start": 760.2,
+      "climax_t": 762.6,
+      "payoff_end": 812.8,
+      "outcome_visible": true,
+      "outcome": "Winner Winner Chicken Dinner",
+      "dead_spans": [
+        [
+          767.4,
+          781.7
+        ],
+        [
+          803.2,
+          812.8
+        ]
+      ],
+      "ends_on_tension": false,
+      "continues_previous": false,
+      "confidence": 0.9,
+      "_model": "gemini-flash-lite-latest",
+      "_window": [
+        759,
+        814
+      ]
+    },
+    "plan": {
+      "segments": [
+        [
+          762.3,
+          767.7
+        ],
+        [
+          781.4,
+          803.5
+        ],
+        [
+          811.3,
+          812.8
+        ]
+      ],
+      "teaser": false,
+      "hook_t": 762.6,
+      "climax_t": 762.6,
+      "payoff_end": 812.8,
+      "total": 29.0,
+      "bucket": "25-40 sn",
+      "cuts": [
+        {
+          "from": 767.7,
+          "to": 781.4,
+          "why": "boş an (bekleme, yürüme ya da tekrar)"
+        },
+        {
+          "from": 803.5,
+          "to": 811.3,
+          "why": "boş an (bekleme, yürüme ya da tekrar)"
+        }
+      ],
+      "notes": [
+        "giriş hook'a göre 2.4 sn kısaltıldı"
+      ]
+    },
+    "review": {
+      "scores": {
+        "hook": {
+          "points": 22,
+          "t": "0.0-1.8s",
+          "reason": "Player immediately starts aiming down scope at a distant target, instantly showing gameplay action."
+        },
+        "interest": {
+          "points": 20,
+          "t": "2.2-19.6s",
+          "reason": "Maintains engagement with scope views, movement behind cover, and positioning around terrain."
+        },
+        "pace": {
+          "points": 15,
+          "t": "13.8-18.1s",
+          "reason": "Slight lingering around cover and repositioning before the final match outcome."
+        },
+        "payoff": {
+          "points": 15,
+          "t": "21.0-28.3s",
+          "reason": "Clear display of the Winner Winner Chicken Dinner screen and Victory Time results."
+        },
+        "av_quality": {
+          "points": 10,
+          "t": "0.0-28.3s",
+          "reason": "Vertical framing is clean, UI elements and controls remain intact and visible."
+        },
+        "title_fit": {
+          "points": 5,
+          "t": "0.0-28.3s",
+          "reason": "Titles accurately reflect the PUBG match gameplay and final win."
+        }
+      },
+      "first_2s": "Player aiming down scope at a distant target through trees and terrain.",
+      "strongest_moment": {
+        "t": 0.7,
+        "what": "Player aiming down scope at distant target"
+      },
+      "unneeded": [
+        {
+          "from": 13.8,
+          "to": 18.1,
+          "why": "Slow movement near cover before the match concludes."
+        }
+      ],
+      "outcome": "Winner Winner Chicken Dinner",
+      "titles": {
+        "seo": "PUBG Mobile Dürbünlü Nişan Alma ve Tavuk Yemeği",
+        "curiosity": "Son saniyede gelen o efsane zafer! 🍗",
+        "community": "Bu çatışmada siz olsaydınız nasıl oynardınız?"
+      },
+      "description_tr": "PUBG Mobile'da keskin nişancı dürbünlü hedef alma anı ve gelen muhteşem zafer ekranda. Sizce bu son çatışmayı kazanmak şans mı yoksa saf yetenek mi?",
+      "tags": "pubg, pubgmobile, dürbün, tpp, çatışma, zafer, gaming",
+      "_model": "gemini-flash-lite-latest"
+    },
+    "signals": {
+      "duration": 29.0,
+      "width": 1080,
+      "height": 1920,
+      "first2_activity": 0.348,
+      "median_activity": 0.584,
+      "dead_ratio": 0.103,
+      "mean_volume_db": -19.1,
+      "black_segments": 0
+    },
+    "score": {
+      "total": 87,
+      "band": "onaya sun",
+      "criteria": {
+        "hook": {
+          "points": 22,
+          "max": 25,
+          "t": "0.0-1.8s",
+          "reason": "Player immediately starts aiming down scope at a distant target, instantly showing gameplay action.",
+          "measured": []
+        },
+        "interest": {
+          "points": 20,
+          "max": 25,
+          "t": "2.2-19.6s",
+          "reason": "Maintains engagement with scope views, movement behind cover, and positioning around terrain.",
+          "measured": []
+        },
+        "pace": {
+          "points": 15,
+          "max": 20,
+          "t": "13.8-18.1s",
+          "reason": "Slight lingering around cover and repositioning before the final match outcome.",
+          "measured": []
+        },
+        "payoff": {
+          "points": 15,
+          "max": 15,
+          "t": "21.0-28.3s",
+          "reason": "Clear display of the Winner Winner Chicken Dinner screen and Victory Time results.",
+          "measured": []
+        },
+        "av_quality": {
+          "points": 10,
+          "max": 10,
+          "t": "0.0-28.3s",
+          "reason": "Vertical framing is clean, UI elements and controls remain intact and visible.",
+          "measured": []
+        },
+        "title_fit": {
+          "points": 5,
+          "max": 5,
+          "t": "0.0-28.3s",
+          "reason": "Titles accurately reflect the PUBG match gameplay and final win.",
+          "measured": []
+        }
+      }
+    },
+    "titles": {
+      "seo": "PUBG Mobile Dürbünlü Nişan Alma ve Tavuk Yemeği",
+      "curiosity": "Son saniyede gelen o efsane zafer! 🍗",
+      "community": "Bu çatışmada siz olsaydınız nasıl oynardınız?"
+    },
+    "gates": {
+      "licence": {
+        "pass": false,
+        "reason": "yayıncı izni belirsiz: Krafton Davranış Kuralları 4(5): KRAFTON onayı olmadan oyun hizmetiyle kâr elde edilemez; basın varlık politikası yalnızca ticari olmayan basın kullanımı (25.12.2026 okundu); KRAFTON Creator Network yalnız seçili Batı bölgelerinde; beklet"
+      },
+      "technical": {
+        "pass": true,
+        "reason": "1080x1920, ses ve görüntü temiz"
+      },
+      "metadata": {
+        "pass": true,
+        "reason": "üç başlık da görüntüdeki olaylara dayanıyor"
+      }
+    }
+  },
+  "series": {
+    "used": false,
+    "part1_only": false,
+    "why_not": "olay tek başına"
+  },
+  "video": "output/20261225-190450-found-pubg-peertube-o01/video.mp4",
+  "tried_before": [],
+  "sha256": "2be6d94f6a47351afccbe17e89e6047281b85468ebc3174d0dcf863488d56134",
+  "source_sha256": "218ba6427825f7393b7c3e20f89fd9ac09b60f612afb553b3f28136d1583195c",
+  "event_range": [
+    762.3,
+    812.8
+  ]
+}

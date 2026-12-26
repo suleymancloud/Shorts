@@ -1,0 +1,273 @@
+{
+  "status": "kaliteli ama yayın izni belirsiz",
+  "publish_ready": false,
+  "publisher_policy": "Roblox Kullanım Koşulları Roblox içeriğinin platform dışında kullanımını açık izne bağlıyor; video için açık lisans bulunamadı (12.12.2026); belirsiz, beklet",
+  "mode": "found",
+  "game": "roblox",
+  "source": {
+    "provider": "peertube",
+    "id": "2f6b3128-defd-46aa-8b8e-936aee6bba34",
+    "title": "Polycat VS Roblox Part 4",
+    "page_url": "https://video.sadmin.io/videos/watch/2f6b3128-defd-46aa-8b8e-936aee6bba34",
+    "author": "PolyCat",
+    "author_url": "https://video.sadmin.io/accounts/polycat",
+    "licence": "Attribution",
+    "licence_url": "",
+    "duration": 866.0,
+    "description": "Roblox Account: codyferd\r\nPotato Chat: PolyCat\r\nLine ID: coduferd\r\nTiktok: polycat.codyferd\r\nSnapchat: polycatcodyferd\r\nDiscord: codyferd_81960\r\n\r\nPlease Like and subscribe for more ❤️",
+    "tags": [],
+    "download_url": "https://video.sadmin.io/download/streaming-playlists/hls/videos/2f6b3128-defd-46aa-8b8e-936aee6bba34-278-fragmented.mp4",
+    "download_size": 57366173,
+    "download_allowed": true,
+    "game": "roblox",
+    "verdict": "uygun",
+    "reason": "CC BY",
+    "extra": {
+      "licence_id": 1,
+      "resolution": 278
+    }
+  },
+  "start": 301.0,
+  "end": 304.7,
+  "layout": "yatay",
+  "duration": 52.0,
+  "metadata": {
+    "title": "Roblox: Aniden öldü ve bütün boyutunu kaybetti! 😱 #shorts",
+    "description": "Roblox oyununda oyuncu aniden ölerek binlerce boyut kaybetti ve yeniden doğdu. Siz bu durumda kalırsanız nasıl bir hamle yapardınız?\n\nGörüntü: PolyCat (CC BY, kırpıldı) https://video.sadmin.io/videos/watch/2f6b3128-defd-46aa-8b8e-936aee6bba34\n\n#roblox #shorts #polycat #gameplay #gaming\n\nBu video bağımsız bir hayran içeriğidir; Roblox Corporation ile bağlantılı değildir ve Roblox tarafından onaylanmamıştır.",
+    "tags": [
+      "Roblox",
+      "oyun",
+      "gaming",
+      "shorts",
+      "PolyCat",
+      "Gameplay"
+    ],
+    "category_id": "20",
+    "language": "tr"
+  },
+  "editorial": {
+    "analysis": {
+      "is_in_game_footage": true,
+      "game_seen": "Roblox",
+      "real_people_visible": false,
+      "overlay_text_or_watermark": false,
+      "modded_or_private_server": false,
+      "visible_summary": "Player grows larger, gets eliminated, respawns and collects items again.",
+      "characters_seen": [
+        "Polycat"
+      ],
+      "mode_seen": "",
+      "events": [
+        {
+          "t": 254.7,
+          "type": "gameplay",
+          "what": "Player character collecting items on a green platform",
+          "confidence": 0.9
+        },
+        {
+          "t": 301.3,
+          "type": "death",
+          "what": "Player character is eliminated and shows death screen",
+          "confidence": 1.0
+        },
+        {
+          "t": 304.7,
+          "type": "respawn",
+          "what": "Player respawns and starts collecting items again",
+          "confidence": 0.9
+        }
+      ],
+      "hook": {
+        "t": 301.3,
+        "kind": "curiosity",
+        "what": "Player gets eliminated unexpectedly"
+      },
+      "setup_start": 254.7,
+      "climax_t": 301.3,
+      "payoff_end": 304.7,
+      "outcome_visible": true,
+      "outcome": "Eliminated and respawned",
+      "dead_spans": [
+        [
+          301.3,
+          304.7
+        ]
+      ],
+      "ends_on_tension": false,
+      "continues_previous": true,
+      "confidence": 0.95,
+      "_model": "gemini-flash-lite-latest",
+      "_window": [
+        253,
+        333
+      ]
+    },
+    "plan": {
+      "segments": [
+        [
+          301.0,
+          303.0
+        ],
+        [
+          254.7,
+          304.7
+        ]
+      ],
+      "teaser": true,
+      "hook_t": 301.3,
+      "climax_t": 301.3,
+      "payoff_end": 304.7,
+      "total": 52.0,
+      "bucket": "40-60 sn",
+      "cuts": [],
+      "notes": [
+        "kaynağın 301.3. saniyesindeki gerçek an açılışa alındı"
+      ]
+    },
+    "review": {
+      "scores": {
+        "hook": {
+          "points": 20,
+          "t": "t=0.3s-1.8s",
+          "reason": "Shows a 'You are DEAD' death screen immediately with respawn options, grabbing attention."
+        },
+        "interest": {
+          "points": 18,
+          "t": "t=3.2s-44.4s",
+          "reason": "Gameplay shows growth from size 9.10K to 4.39K, collecting blocks and increasing size."
+        },
+        "pace": {
+          "points": 15,
+          "t": "t=11.9s-20.6s",
+          "reason": "Slightly repetitive footage of small blobs growing before the action scales up."
+        },
+        "payoff": {
+          "points": 15,
+          "t": "t=9.8s",
+          "reason": "Clear death screen appearing unexpectedly at t=9.8s showing loss of size."
+        },
+        "av_quality": {
+          "points": 10,
+          "t": "t=0.3s-44.4s",
+          "reason": "Clear vertical gameplay framing with intact HUD and score visible."
+        },
+        "title_fit": {
+          "points": 5,
+          "t": "t=0.3s-44.4s",
+          "reason": "Titles accurately reflect death and growing gameplay."
+        }
+      },
+      "first_2s": "A 'You are DEAD' screen showing death to manantonyo77 with respawn buttons.",
+      "strongest_moment": {
+        "t": 9.8,
+        "what": "Player dies unexpectedly and loses 9,128 size, showing the death screen."
+      },
+      "unneeded": [
+        {
+          "from": 14.1,
+          "to": 18.4,
+          "why": "Repetitive small blob collection footage slowing down the pacing."
+        }
+      ],
+      "outcome": "Eliminated and respawned",
+      "titles": {
+        "seo": "Roblox Büyüme Oyununda Ölüm ve Yeniden Doğuş Anı",
+        "curiosity": "Aniden öldü ve bütün boyutunu kaybetti! 😱",
+        "community": "Roblox'ta böyle ani bir ölüm nasıl engellenir?"
+      },
+      "description_tr": "Roblox oyununda oyuncu aniden ölerek binlerce boyut kaybetti ve yeniden doğdu. Siz bu durumda kalırsanız nasıl bir hamle yapardınız?",
+      "tags": "Roblox, PolyCat, Büyüme Oyunu, Ölüm, Yeniden Doğuş, Gameplay, Türkçe",
+      "_model": "gemini-flash-lite-latest"
+    },
+    "signals": {
+      "duration": 52.0,
+      "width": 1080,
+      "height": 1920,
+      "first2_activity": 0.546,
+      "median_activity": 0.583,
+      "dead_ratio": 0.058,
+      "mean_volume_db": -19.0,
+      "black_segments": 0
+    },
+    "score": {
+      "total": 83,
+      "band": "onaya sun",
+      "criteria": {
+        "hook": {
+          "points": 20,
+          "max": 25,
+          "t": "t=0.3s-1.8s",
+          "reason": "Shows a 'You are DEAD' death screen immediately with respawn options, grabbing attention.",
+          "measured": []
+        },
+        "interest": {
+          "points": 18,
+          "max": 25,
+          "t": "t=3.2s-44.4s",
+          "reason": "Gameplay shows growth from size 9.10K to 4.39K, collecting blocks and increasing size.",
+          "measured": []
+        },
+        "pace": {
+          "points": 15,
+          "max": 20,
+          "t": "t=11.9s-20.6s",
+          "reason": "Slightly repetitive footage of small blobs growing before the action scales up.",
+          "measured": []
+        },
+        "payoff": {
+          "points": 15,
+          "max": 15,
+          "t": "t=9.8s",
+          "reason": "Clear death screen appearing unexpectedly at t=9.8s showing loss of size.",
+          "measured": []
+        },
+        "av_quality": {
+          "points": 10,
+          "max": 10,
+          "t": "t=0.3s-44.4s",
+          "reason": "Clear vertical gameplay framing with intact HUD and score visible.",
+          "measured": []
+        },
+        "title_fit": {
+          "points": 5,
+          "max": 5,
+          "t": "t=0.3s-44.4s",
+          "reason": "Titles accurately reflect death and growing gameplay.",
+          "measured": []
+        }
+      }
+    },
+    "titles": {
+      "seo": "Roblox Büyüme Oyununda Ölüm ve Yeniden Doğuş Anı",
+      "curiosity": "Aniden öldü ve bütün boyutunu kaybetti! 😱",
+      "community": "Roblox'ta böyle ani bir ölüm nasıl engellenir?"
+    },
+    "gates": {
+      "licence": {
+        "pass": false,
+        "reason": "yayıncı izni belirsiz: Roblox Kullanım Koşulları Roblox içeriğinin platform dışında kullanımını açık izne bağlıyor; video için açık lisans bulunamadı (12.12.2026); belirsiz, beklet"
+      },
+      "technical": {
+        "pass": true,
+        "reason": "1080x1920, ses ve görüntü temiz"
+      },
+      "metadata": {
+        "pass": true,
+        "reason": "üç başlık da görüntüdeki olaylara dayanıyor"
+      }
+    }
+  },
+  "series": {
+    "used": false,
+    "part1_only": false,
+    "why_not": "olay tek başına"
+  },
+  "video": "output/20261226-083842-found-roblox-peertube-o01/video.mp4",
+  "tried_before": [],
+  "sha256": "e9319a729ebf7aed2f07b5ba9ce154e49afbb0558e80417d87d30e8cc4f5e22e",
+  "source_sha256": "7cebc4b65e4c5f183d9a91015f927d0275b761a0a94f102b7770249223a324a4",
+  "event_range": [
+    301.0,
+    304.7
+  ]
+}

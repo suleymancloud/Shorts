@@ -1,0 +1,240 @@
+{
+  "at": "2026-12-26T09:28:09+00:00",
+  "status": "onaya hazır Shorts çıkmadı (görsel inceleme durdu: beklet: görsel inceleme yapılamadı)",
+  "target": 8,
+  "timings": {
+    "tarama": 39.8,
+    "indirme": 371.9,
+    "analiz": 399.4,
+    "render": 85.6,
+    "toplam": 2102.6
+  },
+  "sources": [
+    {
+      "key": "internet_archive:a6GpZQM2its",
+      "title": "Fortnite Live The Basics Of Building (Constructor Fort Building And Gameplay)",
+      "game": "fortnite",
+      "events": 0,
+      "approvable": 0,
+      "held": 0,
+      "low": 0,
+      "skipped_same": 0,
+      "failed": 16,
+      "timings": {
+        "tarama": 0.0,
+        "indirme": 43.1,
+        "analiz": 25.2,
+        "render": 0.0
+      },
+      "download": {
+        "reused": false,
+        "seconds": 43.12379812099999,
+        "sha256": "fd17d3fb0e5b859a9f97ff9c8b564e140ae7256eeddb89788d49b7b584cecbc9",
+        "redownload": false
+      },
+      "windows": 57
+    },
+    {
+      "key": "internet_archive:EolLpn_5Q5I",
+      "title": "Fortnite Live - An Introduction To Fortnite (Constructor Gameplay And Live Stream Replay)",
+      "game": "fortnite",
+      "events": 0,
+      "approvable": 0,
+      "held": 0,
+      "low": 0,
+      "skipped_same": 0,
+      "failed": 16,
+      "timings": {
+        "tarama": 0.0,
+        "indirme": 3.2,
+        "analiz": 35.1,
+        "render": 0.0
+      },
+      "download": {
+        "reused": false,
+        "seconds": 3.2165549899999633,
+        "sha256": "e7f57fbb378dd4a35dd950278e0a16d68a15086a3004bc9ea801d96fb9baa67e",
+        "redownload": false
+      },
+      "windows": 40
+    },
+    {
+      "key": "internet_archive:G_fCsxSp4LA",
+      "title": "Basics Of Building With The Constructor Hero (Fortnite Live Gameplay Segment)",
+      "game": "fortnite",
+      "events": 0,
+      "approvable": 0,
+      "held": 0,
+      "low": 0,
+      "skipped_same": 0,
+      "failed": 16,
+      "timings": {
+        "tarama": 0.0,
+        "indirme": 2.7,
+        "analiz": 18.0,
+        "render": 0.0
+      },
+      "download": {
+        "reused": false,
+        "seconds": 2.671365218999995,
+        "sha256": "a555efec6551a867de1bebd3741fb019b78c59d4314e4be9cd5f0da0153ab7d8",
+        "redownload": false
+      },
+      "windows": 20
+    },
+    {
+      "key": "internet_archive:HighlightsOfNEWOblivionSkin29FragSoloSquadFortniteBattleRoyaleGameplayNinja",
+      "title": "Highlights Of NEW Oblivion Skin!! 29 Frag Solo Squad!! Fortnite Battle Royale Gameplay Ninja",
+      "game": "fortnite",
+      "events": 0,
+      "approvable": 0,
+      "held": 0,
+      "low": 0,
+      "skipped_same": 0,
+      "failed": 15,
+      "timings": {
+        "tarama": 0.0,
+        "indirme": 4.3,
+        "analiz": 23.6,
+        "render": 0.0
+      },
+      "download": {
+        "reused": false,
+        "seconds": 4.255273024000076,
+        "sha256": "e6eb7a10bb35e7b2255fe99ca0979f152f5082ce2e69e3b8c19254fc2a45fbf0",
+        "redownload": false
+      },
+      "windows": 15
+    },
+    {
+      "key": "internet_archive:JeffyGetsAJobBTS",
+      "title": "SML Movie: Jeffy Gets a Job (Behind the SCENES)",
+      "game": "fortnite",
+      "events": 0,
+      "approvable": 0,
+      "held": 0,
+      "low": 0,
+      "skipped_same": 0,
+      "failed": 16,
+      "timings": {
+        "tarama": 0.0,
+        "indirme": 304.9,
+        "analiz": 24.7,
+        "render": 0.0
+      },
+      "download": {
+        "reused": false,
+        "seconds": 304.8958162540001,
+        "sha256": "dee51f402b0a003cf92922c7dbea1bc9e7c2ddcc106ceb26d5371c16818b48be",
+        "redownload": false
+      },
+      "windows": 16
+    },
+    {
+      "key": "internet_archive:fortnite-battle-royale-tutorial-beginners-guide-pcxb-1-ps-4",
+      "title": "Fortnite Battle Royale Tutorial Beginners Guide PCXB 1 PS 4",
+      "game": "fortnite",
+      "events": 1,
+      "approvable": 0,
+      "held": 0,
+      "low": 1,
+      "skipped_same": 0,
+      "failed": 12,
+      "timings": {
+        "tarama": 0.0,
+        "indirme": 5.4,
+        "analiz": 180.9,
+        "render": 42.2
+      },
+      "download": {
+        "reused": false,
+        "seconds": 5.351386614000148,
+        "sha256": "0f0a344ca669eb5e624542fbc7f443f67595e0ed1904a56c269778a456ba76b1",
+        "redownload": false
+      },
+      "windows": 13
+    },
+    {
+      "key": "internet_archive:JeffyGetsAJob",
+      "title": "SML Movie: Jeffy Gets a Job!",
+      "game": "fortnite",
+      "events": 0,
+      "approvable": 0,
+      "held": 0,
+      "low": 0,
+      "skipped_same": 0,
+      "failed": 12,
+      "timings": {
+        "tarama": 0.0,
+        "indirme": 3.2,
+        "analiz": 19.3,
+        "render": 0.0
+      },
+      "download": {
+        "reused": false,
+        "seconds": 3.1848338409999997,
+        "sha256": "2d90f6ed6f461c592e7217632c4c26bf99d9ac10a2ea9adacfeae71e62119311",
+        "redownload": false
+      },
+      "windows": 12
+    },
+    {
+      "key": "internet_archive:topian-fortnite-1v-1s-while-using-apple-cheats-reupload",
+      "title": "Topian Fortnite 1v 1s While Using Apple Cheats Reupload",
+      "game": "fortnite",
+      "events": 1,
+      "approvable": 0,
+      "held": 0,
+      "low": 1,
+      "skipped_same": 0,
+      "failed": 2,
+      "timings": {
+        "tarama": 0.0,
+        "indirme": 5.2,
+        "analiz": 72.6,
+        "render": 43.4
+      },
+      "download": {
+        "reused": false,
+        "seconds": 5.2407652310000685,
+        "sha256": "13dab43b66d248a0d536caf399de459b3704991a478045a0ae390a2eb8ad3b26",
+        "redownload": false
+      },
+      "windows": 10,
+      "note": "görsel inceleme yapılamadı (kota ya da geçici hata); kaynak açık kaldı"
+    }
+  ],
+  "scan": [
+    {
+      "provider": "internet_archive",
+      "seconds": 39.8,
+      "eligible": 26,
+      "new": 17,
+      "counts": {
+        "uygun": 26,
+        "beklet": 39,
+        "ret": 200
+      },
+      "game_matches": 121,
+      "top_reasons": [
+        [
+          "bu turda ayrıntısına bakılmadı (sınır)",
+          31
+        ],
+        [
+          "ticari kullanım yasak (NC)",
+          26
+        ],
+        [
+          "tanınmayan lisans: Standard YouTube License",
+          4
+        ],
+        [
+          "değiştirme yasak (ND)",
+          4
+        ]
+      ]
+    }
+  ],
+  "ready": []
+}

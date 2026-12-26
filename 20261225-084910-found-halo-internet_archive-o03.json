@@ -1,0 +1,280 @@
+{
+  "status": "revize edildi, onay bekliyor",
+  "publish_ready": true,
+  "publisher_policy": "Microsoft Oyun İçeriği Kullanım Kuralları: YouTube reklam geliri serbest, üç parçalı Microsoft notu ve kurallara bağlantı zorunlu, başlık Microsoft onayı ima edemez (21.12.2026 okundu)",
+  "mode": "found",
+  "game": "halo",
+  "source": {
+    "provider": "internet_archive",
+    "id": "2020-11-27-halo-the-master-chief-collection-pc-halo-4-part-8",
+    "title": "[2020-11-27] Halo: The Master Chief Collection (PC): Halo 4 (Part 8)",
+    "page_url": "https://archive.org/details/2020-11-27-halo-the-master-chief-collection-pc-halo-4-part-8",
+    "author": "Xusder",
+    "author_url": "",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "duration": 4011.05,
+    "description": "Originally uploaded to YouTube: 2020-11-27 Includes original video sources! Description: #HaloMCC Campaign missions: \"Midnight\", \"Epilogue\" It's...done. The Master Chief Collection is complete. What a ride! Too bad there's no Halo 5, but I might just catch myself up with some YouTube videos before Halo Infinite comes out next year. Anyways, like I said, December is gonna be a real busy month. So it's time for me to take a small break and enjoy the last few days of November. 00:00:00 - Video Intr",
+    "tags": [
+      "Xusder",
+      "YouTube",
+      "Halo: The Master Chief Collection",
+      "Halo 4",
+      "PC",
+      "Let's Play",
+      "Video Games",
+      "Raw Source Video"
+    ],
+    "download_url": "https://archive.org/download/2020-11-27-halo-the-master-chief-collection-pc-halo-4-part-8/2020-11-27%20-%20HaloMCC%20-%20Halo%204%20Part%208/2020-11-27%2009-09-37.mp4",
+    "download_size": 405696987,
+    "download_allowed": true,
+    "game": "halo",
+    "verdict": "uygun",
+    "reason": "CC BY",
+    "extra": {}
+  },
+  "start": 1386.4,
+  "end": 1405.8,
+  "layout": "yatay",
+  "duration": 17.4,
+  "metadata": {
+    "title": "Halo: Bu ateşten nasıl kurtuldu? 💥 #shorts",
+    "description": "Halo evreninde geçen bu yoğun çatışma anında oyuncu düşman ateşinden kaçmaya çalışıyor. Siz bu tehlikeli koridorda hayatta kalabilir miydiniz?\n\nGörüntü: Xusder (CC BY, kırpıldı) https://archive.org/details/2020-11-27-halo-the-master-chief-collection-pc-halo-4-part-8\n\n#halo #haloinfinite #gameplay #shorts #gaming\n\nHalo © Microsoft Corporation. Bu video Microsoft'un \"Game Content Usage Rules\" kuralları kapsamında Halo görüntüleriyle hazırlanmıştır ve Microsoft tarafından onaylanmamıştır, Microsoft ile bağlantılı değildir. https://www.xbox.com/en-US/developers/rules",
+    "tags": [
+      "Halo",
+      "Xbox",
+      "oyun",
+      "gaming",
+      "shorts",
+      "Gameplay"
+    ],
+    "category_id": "20",
+    "language": "tr"
+  },
+  "editorial": {
+    "analysis": {
+      "is_in_game_footage": true,
+      "game_seen": "Halo 4",
+      "real_people_visible": false,
+      "overlay_text_or_watermark": false,
+      "modded_or_private_server": false,
+      "visible_summary": "Player fights Promethean enemies and vehicles in Halo 4.",
+      "characters_seen": [],
+      "mode_seen": "",
+      "events": [
+        {
+          "t": 1358.0,
+          "type": "combat",
+          "what": "Player fires weapon at enemies in industrial corridor",
+          "confidence": 0.9
+        },
+        {
+          "t": 1386.7,
+          "type": "combat",
+          "what": "Player engages enemy vehicle and combatants",
+          "confidence": 0.9
+        }
+      ],
+      "hook": {
+        "t": 1386.7,
+        "kind": "hard_fight",
+        "what": "Intense firefight against enemies and vehicles"
+      },
+      "setup_start": 1353.2,
+      "climax_t": 1386.7,
+      "payoff_end": 1405.8,
+      "outcome_visible": false,
+      "outcome": "",
+      "dead_spans": [],
+      "ends_on_tension": true,
+      "continues_previous": false,
+      "confidence": 0.9,
+      "_model": "gemini-flash-lite-latest",
+      "_window": [
+        1352,
+        1407
+      ]
+    },
+    "plan": {
+      "segments": [
+        [
+          1386.4,
+          1402.3
+        ],
+        [
+          1404.3,
+          1405.8
+        ]
+      ],
+      "teaser": false,
+      "hook_t": 1386.7,
+      "climax_t": 1386.7,
+      "payoff_end": 1405.8,
+      "total": 17.4,
+      "bucket": "15-25 sn",
+      "cuts": [
+        {
+          "from": 1402.3,
+          "to": 1404.3,
+          "why": "boş an (bekleme, yürüme ya da tekrar)"
+        }
+      ],
+      "notes": [
+        "zayıf giriş atlandı, kurgu 1386.7. saniyedeki gerçek anla başlıyor"
+      ]
+    },
+    "review": {
+      "scores": {
+        "hook": {
+          "points": 18,
+          "t": "0.0-2.0s",
+          "reason": "Immediate energy weapon firing and explosions against an enemy, grabbing attention quickly."
+        },
+        "interest": {
+          "points": 15,
+          "t": "2.2-9.4s",
+          "reason": "Continuous combat with heavy explosions and enemy encounters in a sci-fi environment."
+        },
+        "pace": {
+          "points": 12,
+          "t": "9.4-16.7s",
+          "reason": "Pacing slows down slightly towards the end with navigating corridors and less intense firing."
+        },
+        "payoff": {
+          "points": 8,
+          "t": "13.8-16.7s",
+          "reason": "Action winds down without a definitive final climax or clear resolution visible."
+        },
+        "av_quality": {
+          "points": 8,
+          "t": "0.0-16.7s",
+          "reason": "Vertical framing is clean with HUD intact, though some heavy particle effects cause visual clutter."
+        },
+        "title_fit": {
+          "points": 5,
+          "t": "0.0-16.7s",
+          "reason": "Titles accurately reflect the Halo gameplay and firefight shown."
+        }
+      },
+      "first_2s": "An intense firefight with energy weapon discharge and glowing orange projectile impacts.",
+      "strongest_moment": {
+        "t": 3.6,
+        "what": "A massive explosion fills the screen during the firefight."
+      },
+      "unneeded": [
+        {
+          "from": 12.3,
+          "to": 16.7,
+          "why": "Slower movement and low-action corridor navigation that drags out the end."
+        }
+      ],
+      "outcome": "Ongoing firefight in a facility",
+      "titles": {
+        "seo": "Halo Yoğun Çatışma ve Patlama Anları",
+        "curiosity": "Bu ateşten nasıl kurtuldu? 💥",
+        "community": "Halo'da bu çatışmayı nasıl geçerdin?"
+      },
+      "description_tr": "Halo evreninde geçen bu yoğun çatışma anında oyuncu düşman ateşinden kaçmaya çalışıyor. Siz bu tehlikeli koridorda hayatta kalabilir miydiniz?",
+      "tags": [
+        "Halo",
+        "Xbox",
+        "Gameplay",
+        "FirstPersonShooter",
+        "SciFi",
+        "Action",
+        "Gaming"
+      ],
+      "_model": "gemini-flash-lite-latest"
+    },
+    "signals": {
+      "duration": 17.4,
+      "width": 1080,
+      "height": 1920,
+      "first2_activity": 0.721,
+      "median_activity": 0.561,
+      "dead_ratio": 0.0,
+      "mean_volume_db": -17.5,
+      "black_segments": 0
+    },
+    "score": {
+      "total": 66,
+      "band": "revize et, sonra onaya sun",
+      "criteria": {
+        "hook": {
+          "points": 18,
+          "max": 25,
+          "t": "0.0-2.0s",
+          "reason": "Immediate energy weapon firing and explosions against an enemy, grabbing attention quickly.",
+          "measured": []
+        },
+        "interest": {
+          "points": 15,
+          "max": 25,
+          "t": "2.2-9.4s",
+          "reason": "Continuous combat with heavy explosions and enemy encounters in a sci-fi environment.",
+          "measured": []
+        },
+        "pace": {
+          "points": 12,
+          "max": 20,
+          "t": "9.4-16.7s",
+          "reason": "Pacing slows down slightly towards the end with navigating corridors and less intense firing.",
+          "measured": []
+        },
+        "payoff": {
+          "points": 8,
+          "max": 15,
+          "t": "13.8-16.7s",
+          "reason": "Action winds down without a definitive final climax or clear resolution visible.",
+          "measured": []
+        },
+        "av_quality": {
+          "points": 8,
+          "max": 10,
+          "t": "0.0-16.7s",
+          "reason": "Vertical framing is clean with HUD intact, though some heavy particle effects cause visual clutter.",
+          "measured": []
+        },
+        "title_fit": {
+          "points": 5,
+          "max": 5,
+          "t": "0.0-16.7s",
+          "reason": "Titles accurately reflect the Halo gameplay and firefight shown.",
+          "measured": []
+        }
+      }
+    },
+    "titles": {
+      "seo": "Halo Yoğun Çatışma ve Patlama Anları",
+      "curiosity": "Bu ateşten nasıl kurtuldu? 💥",
+      "community": "Halo'da bu çatışmayı nasıl geçerdin?"
+    },
+    "gates": {
+      "licence": {
+        "pass": true,
+        "reason": "Microsoft Oyun İçeriği Kullanım Kuralları: YouTube reklam geliri serbest, üç parçalı Microsoft notu ve kurallara bağlantı zorunlu, başlık Microsoft onayı ima edemez (21.12.2026 okundu)"
+      },
+      "technical": {
+        "pass": true,
+        "reason": "1080x1920, ses ve görüntü temiz"
+      },
+      "metadata": {
+        "pass": true,
+        "reason": "üç başlık da görüntüdeki olaylara dayanıyor"
+      }
+    }
+  },
+  "series": {
+    "used": false,
+    "part1_only": false,
+    "why_not": "olay tek başına"
+  },
+  "video": "output/20261225-084910-found-halo-internet_archive-o03/video.mp4",
+  "tried_before": [],
+  "sha256": "47f83d339a221a638270f830381757f6c34070f9791b37d6081d923a285e2e89",
+  "source_sha256": "a95b6ff67cb1d35eea232615b4d760f8c4a142023833c389b917f74d35880ec5",
+  "event_range": [
+    1386.4,
+    1405.8
+  ]
+}

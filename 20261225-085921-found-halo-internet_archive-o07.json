@@ -1,0 +1,293 @@
+{
+  "status": "revize edildi, onay bekliyor",
+  "publish_ready": true,
+  "publisher_policy": "Microsoft Oyun İçeriği Kullanım Kuralları: YouTube reklam geliri serbest, üç parçalı Microsoft notu ve kurallara bağlantı zorunlu, başlık Microsoft onayı ima edemez (21.12.2026 okundu)",
+  "mode": "found",
+  "game": "halo",
+  "source": {
+    "provider": "internet_archive",
+    "id": "2019-10-30-halo-the-master-chief-collection-pc-pc-flight-3-campaign-mode",
+    "title": "[2019-10-30] Halo: The Master Chief Collection (PC): PC Flight 3 - Campaign Mode!",
+    "page_url": "https://archive.org/details/2019-10-30-halo-the-master-chief-collection-pc-pc-flight-3-campaign-mode",
+    "author": "Xusder",
+    "author_url": "",
+    "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "duration": 2798.68,
+    "description": "Originally uploaded to YouTube: 2019-10-30 Includes original video sources! Description: Got invited to the latest round of testing for the Master Chief collection on Steam. Gotta give props for Microsoft for allowing people to stream/record these flights. This time we players get all sorts of access, like a small part of the original Halo: Reach campaign, and several multiplayer modes (along with the previous Firefight mode featured in the last flight). I had no issues running the game, and I d",
+    "tags": [
+      "Xusder",
+      "YouTube",
+      "Halo: The Master Chief Collection",
+      "PC",
+      "Let's Play",
+      "Video Games",
+      "Raw Source Video",
+      "Halo: Reach"
+    ],
+    "download_url": "https://archive.org/download/2019-10-30-halo-the-master-chief-collection-pc-pc-flight-3-campaign-mode/2019-10-30%20-%20Halo%20MCC%20-%20Halo%20Reach%20-%20PC%20Flight%20Campaign/2019-10-30%2014-00-35.mp4",
+    "download_size": 289923941,
+    "download_allowed": true,
+    "game": "halo",
+    "verdict": "uygun",
+    "reason": "CC BY-SA",
+    "extra": {}
+  },
+  "start": 1517.0,
+  "end": 1557.3,
+  "layout": "yatay",
+  "duration": 33.8,
+  "metadata": {
+    "title": "Halo: Bu çatışmadan sağ çıkabilir misin? 💥 #shorts",
+    "description": "Master Chief, ormanlık alanda Elite düşmanlarla ani ve şiddetli bir çatışmaya giriyor. Siz bu tehlikeli durumda ilk olarak hangi silahı seçerdiniz?\n\nGörüntü: Xusder (CC BY-SA, kırpıldı) https://archive.org/details/2019-10-30-halo-the-master-chief-collection-pc-pc-flight-3-campaign-mode\n\n#halo #haloinfinite #shorts #gaming\n\nHalo © Microsoft Corporation. Bu video Microsoft'un \"Game Content Usage Rules\" kuralları kapsamında Halo görüntüleriyle hazırlanmıştır ve Microsoft tarafından onaylanmamıştır, Microsoft ile bağlantılı değildir. https://www.xbox.com/en-US/developers/rules",
+    "tags": [
+      "Halo",
+      "Xbox",
+      "oyun",
+      "gaming",
+      "shorts",
+      "H",
+      "a",
+      "l",
+      "o",
+      "M",
+      "s",
+      "t"
+    ],
+    "category_id": "20",
+    "language": "tr"
+  },
+  "editorial": {
+    "analysis": {
+      "is_in_game_footage": true,
+      "game_seen": "Halo",
+      "real_people_visible": false,
+      "overlay_text_or_watermark": false,
+      "modded_or_private_server": false,
+      "visible_summary": "Player moves through a valley and engages Covenant enemies in combat.",
+      "characters_seen": [],
+      "mode_seen": "Campaign",
+      "events": [
+        {
+          "t": 1504.0,
+          "type": "combat",
+          "what": "Player fires rifle at enemies in an outdoor area",
+          "confidence": 0.9
+        },
+        {
+          "t": 1517.3,
+          "type": "combat",
+          "what": "Player fights an Elite enemy",
+          "confidence": 0.9
+        },
+        {
+          "t": 1524.0,
+          "type": "combat",
+          "what": "Intense firefight with Elite in a wooded clearing",
+          "confidence": 0.9
+        }
+      ],
+      "hook": {
+        "t": 1517.3,
+        "kind": "hard_fight",
+        "what": "Sudden intense firefight against an Elite enemy"
+      },
+      "setup_start": 1504.0,
+      "climax_t": 1524.0,
+      "payoff_end": 1557.3,
+      "outcome_visible": true,
+      "outcome": "Area cleared of enemies",
+      "dead_spans": [
+        [
+          1534.0,
+          1557.3
+        ]
+      ],
+      "ends_on_tension": false,
+      "continues_previous": true,
+      "confidence": 0.95,
+      "_model": "gemini-flash-lite-latest",
+      "_window": [
+        1479,
+        1559
+      ]
+    },
+    "plan": {
+      "segments": [
+        [
+          1517.0,
+          1519.0
+        ],
+        [
+          1504.0,
+          1534.3
+        ],
+        [
+          1555.8,
+          1557.3
+        ]
+      ],
+      "teaser": true,
+      "hook_t": 1517.3,
+      "climax_t": 1524.0,
+      "payoff_end": 1557.3,
+      "total": 33.8,
+      "bucket": "25-40 sn",
+      "cuts": [
+        {
+          "from": 1534.3,
+          "to": 1555.8,
+          "why": "boş an (bekleme, yürüme ya da tekrar)"
+        }
+      ],
+      "notes": [
+        "kaynağın 1517.3. saniyesindeki gerçek an açılışa alındı"
+      ]
+    },
+    "review": {
+      "scores": {
+        "hook": {
+          "points": 18,
+          "t": "0.0s - 1.8s",
+          "reason": "Immediate gunfire and combat start against an enemy, engaging the viewer instantly."
+        },
+        "interest": {
+          "points": 20,
+          "t": "2.2s - 22.8s",
+          "reason": "Consistent action and movement through outdoor environments keep retention high."
+        },
+        "pace": {
+          "points": 15,
+          "t": "24.2s - 33.8s",
+          "reason": "Some slower wandering sections towards the end reduce overall momentum."
+        },
+        "payoff": {
+          "points": 12,
+          "t": "14.0s - 22.8s",
+          "reason": "Intense firefight against Elite enemies is clearly visible and satisfying."
+        },
+        "av_quality": {
+          "points": 9,
+          "t": "0.0s - 33.8s",
+          "reason": "Clean vertical framing, readable HUD, and stable first-person perspective."
+        },
+        "title_fit": {
+          "points": 5,
+          "t": "0.0s - 33.8s",
+          "reason": "Titles accurately reflect the Halo combat gameplay shown."
+        }
+      },
+      "first_2s": "First-person view of firing a weapon in a firefight against enemies in an outdoor landscape.",
+      "strongest_moment": {
+        "t": 15.4,
+        "what": "Intense firefight and explosion against an Elite enemy."
+      },
+      "unneeded": [
+        {
+          "from": 25.7,
+          "to": 33.8,
+          "why": "Slower movement and empty area exploration after the main combat ends."
+        }
+      ],
+      "outcome": "Area cleared of enemies",
+      "titles": {
+        "seo": "Halo Elite Düşmanla Yoğun Çatışma",
+        "curiosity": "Bu çatışmadan sağ çıkabilir misin? 💥",
+        "community": "Halo'da Elite ile karşılaşmak"
+      },
+      "description_tr": "Master Chief, ormanlık alanda Elite düşmanlarla ani ve şiddetli bir çatışmaya giriyor. Siz bu tehlikeli durumda ilk olarak hangi silahı seçerdiniz?",
+      "tags": "Halo, Master Chief, Elite, Xbox, FPS, Combat, Gameplay, Çatışma",
+      "_model": "gemini-flash-lite-latest"
+    },
+    "signals": {
+      "duration": 33.8,
+      "width": 1080,
+      "height": 1920,
+      "first2_activity": 0.67,
+      "median_activity": 0.535,
+      "dead_ratio": 0.061,
+      "mean_volume_db": -15.4,
+      "black_segments": 0
+    },
+    "score": {
+      "total": 79,
+      "band": "revize et, sonra onaya sun",
+      "criteria": {
+        "hook": {
+          "points": 18,
+          "max": 25,
+          "t": "0.0s - 1.8s",
+          "reason": "Immediate gunfire and combat start against an enemy, engaging the viewer instantly.",
+          "measured": []
+        },
+        "interest": {
+          "points": 20,
+          "max": 25,
+          "t": "2.2s - 22.8s",
+          "reason": "Consistent action and movement through outdoor environments keep retention high.",
+          "measured": []
+        },
+        "pace": {
+          "points": 15,
+          "max": 20,
+          "t": "24.2s - 33.8s",
+          "reason": "Some slower wandering sections towards the end reduce overall momentum.",
+          "measured": []
+        },
+        "payoff": {
+          "points": 12,
+          "max": 15,
+          "t": "14.0s - 22.8s",
+          "reason": "Intense firefight against Elite enemies is clearly visible and satisfying.",
+          "measured": []
+        },
+        "av_quality": {
+          "points": 9,
+          "max": 10,
+          "t": "0.0s - 33.8s",
+          "reason": "Clean vertical framing, readable HUD, and stable first-person perspective.",
+          "measured": []
+        },
+        "title_fit": {
+          "points": 5,
+          "max": 5,
+          "t": "0.0s - 33.8s",
+          "reason": "Titles accurately reflect the Halo combat gameplay shown.",
+          "measured": []
+        }
+      }
+    },
+    "titles": {
+      "seo": "Halo Elite Düşmanla Yoğun Çatışma",
+      "curiosity": "Bu çatışmadan sağ çıkabilir misin? 💥",
+      "community": "Halo'da Elite ile karşılaşmak"
+    },
+    "gates": {
+      "licence": {
+        "pass": true,
+        "reason": "Microsoft Oyun İçeriği Kullanım Kuralları: YouTube reklam geliri serbest, üç parçalı Microsoft notu ve kurallara bağlantı zorunlu, başlık Microsoft onayı ima edemez (21.12.2026 okundu)"
+      },
+      "technical": {
+        "pass": true,
+        "reason": "1080x1920, ses ve görüntü temiz"
+      },
+      "metadata": {
+        "pass": true,
+        "reason": "üç başlık da görüntüdeki olaylara dayanıyor"
+      }
+    }
+  },
+  "series": {
+    "used": false,
+    "part1_only": false,
+    "why_not": "olay tek başına"
+  },
+  "video": "output/20261225-085921-found-halo-internet_archive-o07/video.mp4",
+  "tried_before": [],
+  "sha256": "81229852bee85dfe80b29ec322b62e02f871ed25073e8c24b7e077b4d897601d",
+  "source_sha256": "1c9b7915377dd219a7ea9f42af898be901e0faf24a8970e623428817fa21f004",
+  "event_range": [
+    1517.0,
+    1557.3
+  ]
+}

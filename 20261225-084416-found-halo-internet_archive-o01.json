@@ -1,0 +1,279 @@
+{
+  "status": "revize edildi, onay bekliyor",
+  "publish_ready": true,
+  "publisher_policy": "Microsoft Oyun İçeriği Kullanım Kuralları: YouTube reklam geliri serbest, üç parçalı Microsoft notu ve kurallara bağlantı zorunlu, başlık Microsoft onayı ima edemez (21.12.2026 okundu)",
+  "mode": "found",
+  "game": "halo",
+  "source": {
+    "provider": "internet_archive",
+    "id": "2020-11-27-halo-the-master-chief-collection-pc-halo-4-part-8",
+    "title": "[2020-11-27] Halo: The Master Chief Collection (PC): Halo 4 (Part 8)",
+    "page_url": "https://archive.org/details/2020-11-27-halo-the-master-chief-collection-pc-halo-4-part-8",
+    "author": "Xusder",
+    "author_url": "",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "duration": 4011.05,
+    "description": "Originally uploaded to YouTube: 2020-11-27 Includes original video sources! Description: #HaloMCC Campaign missions: \"Midnight\", \"Epilogue\" It's...done. The Master Chief Collection is complete. What a ride! Too bad there's no Halo 5, but I might just catch myself up with some YouTube videos before Halo Infinite comes out next year. Anyways, like I said, December is gonna be a real busy month. So it's time for me to take a small break and enjoy the last few days of November. 00:00:00 - Video Intr",
+    "tags": [
+      "Xusder",
+      "YouTube",
+      "Halo: The Master Chief Collection",
+      "Halo 4",
+      "PC",
+      "Let's Play",
+      "Video Games",
+      "Raw Source Video"
+    ],
+    "download_url": "https://archive.org/download/2020-11-27-halo-the-master-chief-collection-pc-halo-4-part-8/2020-11-27%20-%20HaloMCC%20-%20Halo%204%20Part%208/2020-11-27%2009-09-37.mp4",
+    "download_size": 405696987,
+    "download_allowed": true,
+    "game": "halo",
+    "verdict": "uygun",
+    "reason": "CC BY",
+    "extra": {}
+  },
+  "start": 1543.9,
+  "end": 1553.8,
+  "layout": "yatay",
+  "duration": 9.9,
+  "metadata": {
+    "title": "Halo: Promethean pususundan kaçabilecek misin? 🔴 #shorts",
+    "description": "Halo'da Promethean güçlerine karşı yoğun bir yakın mesafe çatışması yaşanıyor. Sence bu zorlu durumda hayatta kalmak mümkün mü?\n\nGörüntü: Xusder (CC BY, kırpıldı) https://archive.org/details/2020-11-27-halo-the-master-chief-collection-pc-halo-4-part-8\n\n#halo #haloinfinite #shorts #gaming\n\nHalo © Microsoft Corporation. Bu video Microsoft'un \"Game Content Usage Rules\" kuralları kapsamında Halo görüntüleriyle hazırlanmıştır ve Microsoft tarafından onaylanmamıştır, Microsoft ile bağlantılı değildir. https://www.xbox.com/en-US/developers/rules",
+    "tags": [
+      "Halo",
+      "Xbox",
+      "oyun",
+      "gaming",
+      "shorts",
+      "H",
+      "a",
+      "l",
+      "o",
+      "P",
+      "r",
+      "m"
+    ],
+    "category_id": "20",
+    "language": "tr"
+  },
+  "editorial": {
+    "analysis": {
+      "is_in_game_footage": true,
+      "game_seen": "Halo 4",
+      "real_people_visible": false,
+      "overlay_text_or_watermark": false,
+      "modded_or_private_server": false,
+      "visible_summary": "First-person combat in a mech suit fighting Promethean enemies.",
+      "characters_seen": [],
+      "mode_seen": "Campaign",
+      "events": [
+        {
+          "t": 1506.0,
+          "type": "explosion",
+          "what": "Distant explosion occurs while walking forward",
+          "confidence": 0.85
+        },
+        {
+          "t": 1529.9,
+          "type": "kill",
+          "what": "Promethean enemy disintegrates under weapon fire",
+          "confidence": 0.9
+        },
+        {
+          "t": 1544.2,
+          "type": "combat",
+          "what": "Close-range battle with heavy explosions and enemy gunfire",
+          "confidence": 0.9
+        }
+      ],
+      "hook": {
+        "t": 1544.2,
+        "kind": "hard_fight",
+        "what": "Heavy close-range firefight against Promethean forces with screen flashing red"
+      },
+      "setup_start": 1532.3,
+      "climax_t": 1544.2,
+      "payoff_end": 1553.8,
+      "outcome_visible": false,
+      "outcome": "",
+      "dead_spans": [
+        [
+          1501.2,
+          1515.5
+        ]
+      ],
+      "ends_on_tension": true,
+      "continues_previous": false,
+      "confidence": 0.9,
+      "_model": "gemini-3.6-flash",
+      "_window": [
+        1500,
+        1555
+      ]
+    },
+    "plan": {
+      "segments": [
+        [
+          1543.9,
+          1553.8
+        ]
+      ],
+      "teaser": false,
+      "hook_t": 1544.2,
+      "climax_t": 1544.2,
+      "payoff_end": 1553.8,
+      "total": 9.9,
+      "bucket": "7-15 sn",
+      "cuts": [],
+      "notes": [
+        "zayıf giriş atlandı, kurgu 1544.2. saniyedeki gerçek anla başlıyor"
+      ]
+    },
+    "review": {
+      "scores": {
+        "hook": {
+          "points": 20,
+          "t": "t=0.3s - t=1.8s",
+          "reason": "Immediate close-range combat with Promethean forces and red screen flashes successfully grabs attention."
+        },
+        "interest": {
+          "points": 18,
+          "t": "t=2.1s - t=7.8s",
+          "reason": "Maintains engagement through ongoing firefights and cover movement against enemy units."
+        },
+        "pace": {
+          "points": 15,
+          "t": "t=3.5s - t=5.0s",
+          "reason": "Slight slowdown during cover navigation, but overall movement remains relatively swift."
+        },
+        "payoff": {
+          "points": 5,
+          "t": "t=9.2s",
+          "reason": "The edit cuts off abruptly without a clear resolution or outcome to the firefight."
+        },
+        "av_quality": {
+          "points": 8,
+          "t": "t=0.3s - t=9.2s",
+          "reason": "Standard vertical framing with visible HUD, though some vertical scaling artifacts are present."
+        },
+        "title_fit": {
+          "points": 5,
+          "t": "t=0.3s - t=9.2s",
+          "reason": "Titles accurately reflect the visible Halo Promethean combat."
+        }
+      },
+      "first_2s": "Close-range firefight against Promethean forces with red screen flashes.",
+      "strongest_moment": {
+        "t": 1.0,
+        "what": "Heavy close-range firefight against Promethean forces with screen flashing red"
+      },
+      "unneeded": [
+        {
+          "from": 7.8,
+          "to": 9.2,
+          "why": "Abrupt ending frame without a payoff."
+        }
+      ],
+      "outcome": "",
+      "titles": {
+        "seo": "Halo Promethean Ateşi Yakın Savaş",
+        "curiosity": "Promethean pususundan kaçabilecek misin? 🔴",
+        "community": "Halo Promethean savaşında bu çatışma nasıl biter?"
+      },
+      "description_tr": "Halo'da Promethean güçlerine karşı yoğun bir yakın mesafe çatışması yaşanıyor. Sence bu zorlu durumda hayatta kalmak mümkün mü?",
+      "tags": "Halo, Promethean, FPS, gameplay, Xbox, sci-fi, shooter",
+      "_model": "gemini-flash-lite-latest"
+    },
+    "signals": {
+      "duration": 9.9,
+      "width": 1080,
+      "height": 1920,
+      "first2_activity": 0.566,
+      "median_activity": 0.569,
+      "dead_ratio": 0.111,
+      "mean_volume_db": -15.4,
+      "black_segments": 0
+    },
+    "score": {
+      "total": 71,
+      "band": "revize et, sonra onaya sun",
+      "criteria": {
+        "hook": {
+          "points": 20,
+          "max": 25,
+          "t": "t=0.3s - t=1.8s",
+          "reason": "Immediate close-range combat with Promethean forces and red screen flashes successfully grabs attention.",
+          "measured": []
+        },
+        "interest": {
+          "points": 18,
+          "max": 25,
+          "t": "t=2.1s - t=7.8s",
+          "reason": "Maintains engagement through ongoing firefights and cover movement against enemy units.",
+          "measured": []
+        },
+        "pace": {
+          "points": 15,
+          "max": 20,
+          "t": "t=3.5s - t=5.0s",
+          "reason": "Slight slowdown during cover navigation, but overall movement remains relatively swift.",
+          "measured": []
+        },
+        "payoff": {
+          "points": 5,
+          "max": 15,
+          "t": "t=9.2s",
+          "reason": "The edit cuts off abruptly without a clear resolution or outcome to the firefight.",
+          "measured": []
+        },
+        "av_quality": {
+          "points": 8,
+          "max": 10,
+          "t": "t=0.3s - t=9.2s",
+          "reason": "Standard vertical framing with visible HUD, though some vertical scaling artifacts are present.",
+          "measured": []
+        },
+        "title_fit": {
+          "points": 5,
+          "max": 5,
+          "t": "t=0.3s - t=9.2s",
+          "reason": "Titles accurately reflect the visible Halo Promethean combat.",
+          "measured": []
+        }
+      }
+    },
+    "titles": {
+      "seo": "Halo Promethean Ateşi Yakın Savaş",
+      "curiosity": "Promethean pususundan kaçabilecek misin? 🔴",
+      "community": "Halo Promethean savaşında bu çatışma nasıl biter?"
+    },
+    "gates": {
+      "licence": {
+        "pass": true,
+        "reason": "Microsoft Oyun İçeriği Kullanım Kuralları: YouTube reklam geliri serbest, üç parçalı Microsoft notu ve kurallara bağlantı zorunlu, başlık Microsoft onayı ima edemez (21.12.2026 okundu)"
+      },
+      "technical": {
+        "pass": true,
+        "reason": "1080x1920, ses ve görüntü temiz"
+      },
+      "metadata": {
+        "pass": true,
+        "reason": "üç başlık da görüntüdeki olaylara dayanıyor"
+      }
+    }
+  },
+  "series": {
+    "used": false,
+    "part1_only": false,
+    "why_not": "olay tek başına"
+  },
+  "video": "output/20261225-084416-found-halo-internet_archive-o01/video.mp4",
+  "tried_before": [],
+  "sha256": "6b6d8ce1c1101cf7874163494e43d2bf1ffec305166bb0d6a2a87732f857e941",
+  "source_sha256": "a95b6ff67cb1d35eea232615b4d760f8c4a142023833c389b917f74d35880ec5",
+  "event_range": [
+    1543.9,
+    1553.8
+  ]
+}

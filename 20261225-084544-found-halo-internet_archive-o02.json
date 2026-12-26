@@ -1,0 +1,289 @@
+{
+  "status": "revize edildi, onay bekliyor",
+  "publish_ready": true,
+  "publisher_policy": "Microsoft Oyun İçeriği Kullanım Kuralları: YouTube reklam geliri serbest, üç parçalı Microsoft notu ve kurallara bağlantı zorunlu, başlık Microsoft onayı ima edemez (21.12.2026 okundu)",
+  "mode": "found",
+  "game": "halo",
+  "source": {
+    "provider": "internet_archive",
+    "id": "2020-11-27-halo-the-master-chief-collection-pc-halo-4-part-8",
+    "title": "[2020-11-27] Halo: The Master Chief Collection (PC): Halo 4 (Part 8)",
+    "page_url": "https://archive.org/details/2020-11-27-halo-the-master-chief-collection-pc-halo-4-part-8",
+    "author": "Xusder",
+    "author_url": "",
+    "licence": "https://creativecommons.org/licenses/by/4.0/",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "duration": 4011.05,
+    "description": "Originally uploaded to YouTube: 2020-11-27 Includes original video sources! Description: #HaloMCC Campaign missions: \"Midnight\", \"Epilogue\" It's...done. The Master Chief Collection is complete. What a ride! Too bad there's no Halo 5, but I might just catch myself up with some YouTube videos before Halo Infinite comes out next year. Anyways, like I said, December is gonna be a real busy month. So it's time for me to take a small break and enjoy the last few days of November. 00:00:00 - Video Intr",
+    "tags": [
+      "Xusder",
+      "YouTube",
+      "Halo: The Master Chief Collection",
+      "Halo 4",
+      "PC",
+      "Let's Play",
+      "Video Games",
+      "Raw Source Video"
+    ],
+    "download_url": "https://archive.org/download/2020-11-27-halo-the-master-chief-collection-pc-halo-4-part-8/2020-11-27%20-%20HaloMCC%20-%20Halo%204%20Part%208/2020-11-27%2009-09-37.mp4",
+    "download_size": 405696987,
+    "download_allowed": true,
+    "game": "halo",
+    "verdict": "uygun",
+    "reason": "CC BY",
+    "extra": {}
+  },
+  "start": 745.0,
+  "end": 768.0,
+  "layout": "yatay",
+  "duration": 18.7,
+  "metadata": {
+    "title": "Halo: Bu dar tünelden nasıl geçti? 🚀 #shorts",
+    "description": "Halo'da uzay gemisiyle dar koridorlardan geçilen anlar nefes kesiyor. Siz olsanız bu dar alandan çarpmadan geçebilir miydiniz?\n\nGörüntü: Xusder (CC BY, kırpıldı) https://archive.org/details/2020-11-27-halo-the-master-chief-collection-pc-halo-4-part-8\n\n#halo #haloinfinite #shorts #gaming\n\nHalo © Microsoft Corporation. Bu video Microsoft'un \"Game Content Usage Rules\" kuralları kapsamında Halo görüntüleriyle hazırlanmıştır ve Microsoft tarafından onaylanmamıştır, Microsoft ile bağlantılı değildir. https://www.xbox.com/en-US/developers/rules",
+    "tags": [
+      "Halo",
+      "Xbox",
+      "oyun",
+      "gaming",
+      "shorts",
+      "H",
+      "a",
+      "l",
+      "o",
+      "u",
+      "y",
+      "g"
+    ],
+    "category_id": "20",
+    "language": "tr"
+  },
+  "editorial": {
+    "analysis": {
+      "is_in_game_footage": true,
+      "game_seen": "Halo 4",
+      "real_people_visible": false,
+      "overlay_text_or_watermark": false,
+      "modded_or_private_server": false,
+      "visible_summary": "Player flying a spaceship in a trench run mission firing lasers.",
+      "characters_seen": [],
+      "mode_seen": "Campaign",
+      "events": [
+        {
+          "t": 714.2,
+          "type": "combat",
+          "what": "Flying spaceship and firing lasers",
+          "confidence": 0.9
+        },
+        {
+          "t": 745.3,
+          "type": "combat",
+          "what": "Navigating narrow corridor in spaceship",
+          "confidence": 0.9
+        }
+      ],
+      "hook": {
+        "t": 745.3,
+        "kind": "hard_fight",
+        "what": "Navigating narrow corridor in a spaceship"
+      },
+      "setup_start": 714.2,
+      "climax_t": 745.3,
+      "payoff_end": 768.0,
+      "outcome_visible": false,
+      "outcome": "",
+      "dead_spans": [
+        [
+          750.1,
+          754.9
+        ]
+      ],
+      "ends_on_tension": true,
+      "continues_previous": false,
+      "confidence": 0.9,
+      "_model": "gemini-flash-lite-latest",
+      "_window": [
+        713,
+        768
+      ]
+    },
+    "plan": {
+      "segments": [
+        [
+          745.0,
+          750.3
+        ],
+        [
+          754.6,
+          768.0
+        ]
+      ],
+      "teaser": false,
+      "hook_t": 745.3,
+      "climax_t": 745.3,
+      "payoff_end": 768.0,
+      "total": 18.7,
+      "bucket": "15-25 sn",
+      "cuts": [
+        {
+          "from": 750.3,
+          "to": 753.7,
+          "why": "boş an (bekleme, yürüme ya da tekrar)"
+        },
+        {
+          "from": 750.4,
+          "to": 754.6,
+          "why": "boş an (bekleme, yürüme ya da tekrar)"
+        }
+      ],
+      "notes": [
+        "zayıf giriş atlandı, kurgu 745.3. saniyedeki gerçek anla başlıyor"
+      ]
+    },
+    "review": {
+      "scores": {
+        "hook": {
+          "points": 18,
+          "t": "0.0s - 2.0s",
+          "reason": "Shows a vehicle approaching a structure with an explosion, moderately engaging but a bit blurry at start."
+        },
+        "interest": {
+          "points": 15,
+          "t": "6.5s - 9.3s",
+          "reason": "Navigating through a narrow spiral corridor inside a structure maintains visual interest."
+        },
+        "pace": {
+          "points": 12,
+          "t": "9.3s - 13.7s",
+          "reason": "Contains slower transitional segments where very little action happens."
+        },
+        "payoff": {
+          "points": 10,
+          "t": "15.1s - 18.0s",
+          "reason": "Vehicle continues moving forward with laser effects, but lacks a clear explosive climax."
+        },
+        "av_quality": {
+          "points": 8,
+          "t": "0.0s - 18.7s",
+          "reason": "Vertical framing is maintained with visible HUD elements, though some frames are blurred."
+        },
+        "title_fit": {
+          "points": 5,
+          "t": "0.0s - 18.7s",
+          "reason": "Titles accurately reflect the gameplay and spaceship navigation visible."
+        }
+      },
+      "first_2s": "A vehicle flying towards a structure that explodes in a flash of light.",
+      "strongest_moment": {
+        "t": 6.5,
+        "what": "Navigating narrow corridor in a spaceship"
+      },
+      "unneeded": [
+        {
+          "from": 9.3,
+          "to": 13.7,
+          "why": "Slower transitional footage that drags the pacing down"
+        }
+      ],
+      "outcome": "",
+      "titles": {
+        "seo": "Halo Uzay Gemisi Dar Koridor Geçişi",
+        "curiosity": "Bu dar tünelden nasıl geçti? 🚀",
+        "community": "Halo uzay gemisi sahnesi sizce nasıl?"
+      },
+      "description_tr": "Halo'da uzay gemisiyle dar koridorlardan geçilen anlar nefes kesiyor. Siz olsanız bu dar alandan çarpmadan geçebilir miydiniz?",
+      "tags": "Halo, uzay gemisi, gameplay, spaceship, corridor, tr, oyun",
+      "score_total": 68,
+      "_model": "gemini-flash-lite-latest"
+    },
+    "signals": {
+      "duration": 18.7,
+      "width": 1080,
+      "height": 1920,
+      "first2_activity": 0.492,
+      "median_activity": 0.419,
+      "dead_ratio": 0.0,
+      "mean_volume_db": -15.9,
+      "black_segments": 0
+    },
+    "score": {
+      "total": 68,
+      "band": "revize et, sonra onaya sun",
+      "criteria": {
+        "hook": {
+          "points": 18,
+          "max": 25,
+          "t": "0.0s - 2.0s",
+          "reason": "Shows a vehicle approaching a structure with an explosion, moderately engaging but a bit blurry at start.",
+          "measured": []
+        },
+        "interest": {
+          "points": 15,
+          "max": 25,
+          "t": "6.5s - 9.3s",
+          "reason": "Navigating through a narrow spiral corridor inside a structure maintains visual interest.",
+          "measured": []
+        },
+        "pace": {
+          "points": 12,
+          "max": 20,
+          "t": "9.3s - 13.7s",
+          "reason": "Contains slower transitional segments where very little action happens.",
+          "measured": []
+        },
+        "payoff": {
+          "points": 10,
+          "max": 15,
+          "t": "15.1s - 18.0s",
+          "reason": "Vehicle continues moving forward with laser effects, but lacks a clear explosive climax.",
+          "measured": []
+        },
+        "av_quality": {
+          "points": 8,
+          "max": 10,
+          "t": "0.0s - 18.7s",
+          "reason": "Vertical framing is maintained with visible HUD elements, though some frames are blurred.",
+          "measured": []
+        },
+        "title_fit": {
+          "points": 5,
+          "max": 5,
+          "t": "0.0s - 18.7s",
+          "reason": "Titles accurately reflect the gameplay and spaceship navigation visible.",
+          "measured": []
+        }
+      }
+    },
+    "titles": {
+      "seo": "Halo Uzay Gemisi Dar Koridor Geçişi",
+      "curiosity": "Bu dar tünelden nasıl geçti? 🚀",
+      "community": "Halo uzay gemisi sahnesi sizce nasıl?"
+    },
+    "gates": {
+      "licence": {
+        "pass": true,
+        "reason": "Microsoft Oyun İçeriği Kullanım Kuralları: YouTube reklam geliri serbest, üç parçalı Microsoft notu ve kurallara bağlantı zorunlu, başlık Microsoft onayı ima edemez (21.12.2026 okundu)"
+      },
+      "technical": {
+        "pass": true,
+        "reason": "1080x1920, ses ve görüntü temiz"
+      },
+      "metadata": {
+        "pass": true,
+        "reason": "üç başlık da görüntüdeki olaylara dayanıyor"
+      }
+    }
+  },
+  "series": {
+    "used": false,
+    "part1_only": false,
+    "why_not": "olay tek başına"
+  },
+  "video": "output/20261225-084544-found-halo-internet_archive-o02/video.mp4",
+  "tried_before": [],
+  "sha256": "f29d371f5a8386d22d8f6267e6769dcc94fad6cefb07121fb5fc1ab0529241a0",
+  "source_sha256": "a95b6ff67cb1d35eea232615b4d760f8c4a142023833c389b917f74d35880ec5",
+  "event_range": [
+    745.0,
+    768.0
+  ]
+}

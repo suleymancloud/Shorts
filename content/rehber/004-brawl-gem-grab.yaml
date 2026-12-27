@@ -1,0 +1,20 @@
+title: "Brawl Stars Gem Grab: elmas taşıyıcı böyle oynar"
+hook: "Elmaslar sendeyse dikkat"
+game: brawl
+topic: "Brawl Stars: Gem Grab'de elmas taşıyan oyuncunun görevi"
+description: "Brawl Stars Gem Grab modunda elmasları taşırken maçı kaybetmemenin yolu."
+tags: [Brawl Stars Gem Grab, Brawl Stars taktik]
+scenes:
+  - text: "Brawl Stars Gem Grab'de takımın en çok elması taşıyan oyuncusu sensen, artık görevin değişti."
+    keyword: "TAŞIYICI SENSİN"
+  - text: "Elmas taşıyan oyuncu ölürse elmaslar yere düşer ve rakip hepsini toplayabilir."
+    keyword: "ÖLME"
+  - text: "O yüzden en öne geçme. Takımının biraz arkasında dur, güvenli mesafeden destek ver."
+    keyword: "ARKADA KAL"
+  - text: "Sayaç başladığında rakip saldırıya geçer. Geri çekil, duvar arkalarını kullan, zamanı bitir."
+    keyword: "SAYACI BİTİR"
+    stock_query: "friends playing mobile games together"
+  - text: "Elmaslar rakipteyse tam tersi: taşıyıcıyı hedef al, elmasları geri kap."
+    keyword: "TAŞIYICIYI AVLA"
+  - text: "Daha fazla taktik için takip et."
+    keyword: "TAKİP ET"

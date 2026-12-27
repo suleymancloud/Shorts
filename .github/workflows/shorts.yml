@@ -1,0 +1,59 @@
+name: İzinli oyun videolarından Shorts hazırla (onaya sunar, yüklemez)
+
+on:
+  schedule:
+    - cron: "0 6 * * *"    # 09:00 Türkiye saati
+    - cron: "0 15 * * *"   # 18:00 Türkiye saati
+  workflow_dispatch:
+
+concurrency:
+  group: shorts-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  produce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: ffmpeg kur
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Bağımlılıklar
+        run: pip install -r requirements.txt
+
+      - name: Kaynakları tara, ilk uygun videoyu düzenle (yayın yok, onay bekler)
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          VIMEO_TOKEN: ${{ secrets.VIMEO_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m shorts discover --channel channels/bulunan.yaml --edit --report output/discovery.json
+
+      - name: Videoyu indirilebilir yap
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shorts-${{ github.run_number }}
+          path: output/
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Yayın geçmişini kaydet
+        if: false  # yayın yalnızca onaydan sonra; onay paneli gelince açılacak (TASKS.md)
+        run: |
+          if git diff --quiet -- state/; then echo "Geçmiş değişmedi"; exit 0; fi
+          git config user.name "shorts-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/
+          git commit -m "Yayın geçmişi güncellendi [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1

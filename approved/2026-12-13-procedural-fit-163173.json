@@ -1,0 +1,42 @@
+{
+  "video_on_samples": "procedural-fit-163173-1080.mp4",
+  "sha256": "7c68739d53c9d1295f4bfacca31714edf0aafc6910bbf82cd528d386c1c0b861",
+  "privacy": "public",
+  "metadata": {
+    "title": "Will All 37 Shapes Fit? #shorts",
+    "description": "Original physics simulation: 37 shapes drop into a steps container; only shapes resting below the rim count. The result at the end is what the simulation produced.\n\n#satisfying #physics #simulation #shorts",
+    "tags": [
+      "satisfying",
+      "physics",
+      "simulation",
+      "shorts"
+    ],
+    "category_id": "24",
+    "language": "en"
+  },
+  "approval": {
+    "by": "Süleyman",
+    "at": "2026-12-13T20:43:12Z",
+    "words": "Top çoğaltma, 300 top / Renkli top yarışı / 37 şekil sığacak mı / 5 halkayı kırma"
+  },
+  "platforms": [
+    "youtube"
+  ],
+  "procedural": {
+    "id": "fit-163173",
+    "seed": 163173,
+    "spec": {
+      "format": "fit",
+      "container": "steps",
+      "dropper": "alternate",
+      "pieces": [
+        "circle",
+        "pentagon"
+      ],
+      "capacity": 40,
+      "interval": 0.46
+    },
+    "sim_hash": "e3b71085837a3bd96a70e345c33e0c2219f3c6988880b9a850402026957bbcd6",
+    "result": "ALL OF THEM FIT!"
+  }
+}

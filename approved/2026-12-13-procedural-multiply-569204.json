@@ -1,0 +1,41 @@
+{
+  "video_on_samples": "procedural-multiply-569204-1080.mp4",
+  "sha256": "973aa00d4d9cd8b6a1d36e3c09572fa65485c5df63c788f08543dc8f6c5276c3",
+  "privacy": "public",
+  "metadata": {
+    "title": "Can 1 Ball Become 300? #shorts",
+    "description": "Original physics simulation: every ball that hits a green edge splits in two. The result at the end is what the simulation produced.\n\n#satisfying #physics #simulation #shorts",
+    "tags": [
+      "satisfying",
+      "physics",
+      "simulation",
+      "shorts"
+    ],
+    "category_id": "24",
+    "language": "en"
+  },
+  "approval": {
+    "by": "Süleyman",
+    "at": "2026-12-13T20:43:12Z",
+    "words": "Top çoğaltma, 300 top / Renkli top yarışı / 37 şekil sığacak mı / 5 halkayı kırma"
+  },
+  "platforms": [
+    "youtube"
+  ],
+  "procedural": {
+    "id": "multiply-569204",
+    "seed": 569204,
+    "spec": {
+      "format": "multiply",
+      "arena": "triangle",
+      "rule": "wall_split",
+      "gravity": 600,
+      "target": 300,
+      "limit": 28,
+      "split_parts": 4,
+      "cooldown": 1.4
+    },
+    "sim_hash": "79bfa57e8fe66a3f39f88fa2fbeeb969e61f7e82c1eb8a80797b69cd8eefa432",
+    "result": "300 IN 16 SECONDS"
+  }
+}

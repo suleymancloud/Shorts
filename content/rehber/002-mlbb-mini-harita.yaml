@@ -1,0 +1,20 @@
+title: "Mobile Legends'ta mini haritayı okumayı öğren"
+hook: "Ölümlerin yarısı buradan"
+game: mlbb
+topic: "Mobile Legends: mini haritayı okumak"
+description: "Mobile Legends'ta mini haritaya bakarak pusudan kurtulmanın yolu."
+tags: [Mobile Legends mini harita, MLBB taktik]
+scenes:
+  - text: "Mobile Legends'ta sürekli pusuya düşüyorsan sorun çoğu zaman ellerin değil, gözlerin."
+    keyword: "PUSU"
+  - text: "Ekranın köşesindeki mini haritaya her birkaç saniyede bir göz at."
+    keyword: "MİNİ HARİTA"
+  - text: "Rakip ormancı bir süredir haritada görünmüyorsa, büyük ihtimalle birini avlamaya gidiyor."
+    keyword: "KAYIP ORMANCI"
+  - text: "Böyle anlarda kuleden fazla uzaklaşma, çalılara tek başına girme."
+    keyword: "GÜVENDE KAL"
+    stock_query: "gamer focused phone screen"
+  - text: "Rakiplerin hepsi bir koridordaysa, sen boş koridordan kule kır. Harita sana fırsatı da gösterir."
+    keyword: "FIRSATI GÖR"
+  - text: "Daha fazla taktik için takip et."
+    keyword: "TAKİP ET"

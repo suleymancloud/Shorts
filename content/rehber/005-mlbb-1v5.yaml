@@ -1,0 +1,20 @@
+title: "Mobile Legends'ta 1v5 kalınca ne yapmalı?"
+hook: "Tek kaldın, beşi geliyor"
+game: mlbb
+topic: "Mobile Legends: 1v5 kalınca ne yapmalı"
+description: "Mobile Legends'ta takımın ölüyken tek başına kaldığında maçı kurtarma taktikleri."
+tags: [Mobile Legends 1v5, MLBB taktik]
+scenes:
+  - text: "Mobile Legends'ta takımın öldü, beş rakip üzerine geliyor. Kahramanlık yapıp savaşa girme."
+    keyword: "1v5"
+  - text: "Bu anda tek görevin hayatta kalmak ve zaman kazanmak. Takımın dirilene kadar yaşaman yeter."
+    keyword: "ZAMAN KAZAN"
+  - text: "Kulene doğru geri çekil, çalıların arasından dolaş, kaçış büyünü son ana sakla."
+    keyword: "GERİ ÇEKİL"
+  - text: "Rakipler seni kovalarken kuleyi kıramazlar. Bazen tek bir kaçış maçı kurtarır."
+    keyword: "ONLARI OYALA"
+    stock_query: "gamer intense phone game night"
+  - text: "Takımın dirilince birlikte savun, sonra fırsat kollayın."
+    keyword: "BİRLİKTE SAVUN"
+  - text: "Daha fazla taktik için takip et."
+    keyword: "TAKİP ET"

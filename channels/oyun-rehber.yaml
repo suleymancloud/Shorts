@@ -1,0 +1,99 @@
+# Kanal profili: Türkçe anlatımlı oyun rehberi Shorts'u (Mobile Legends, Brawl Stars, Roblox)
+# Kayıt gerekmez: senaryo (kuyruk ya da LLM) + Türkçe seslendirme + oyun renklerinde sahne kartları.
+slug: rehber
+name: "Oyun Taktikleri"
+mode: story
+language: tr
+niche: "Mobile Legends, Brawl Stars ve Roblox için kısa, işe yarar taktikler ve ipuçları"
+audience: "Türkiye'de bu oyunları oynayan, daha iyi olmak isteyen genç oyuncular"
+tone: "enerjik, samimi, oyuncu ağzıyla ama abartısız; bilgiç değil, yardımsever"
+
+voice: tr-TR-AhmetNeural
+voice_rate: "+10%"
+
+cta_text: "Takip et, her gün yeni taktik"
+cta_spoken: "Daha fazla taktik için takip et."
+cta_link: ""
+
+hashtags: ["shorts", "oyun", "taktik"]
+tags: ["oyun taktikleri", "mobil oyun", "oyun ipuçları", "shorts"]
+category_id: "20"           # Gaming
+
+# card: oyun renklerinde, sahnenin anahtar kelimesini büyük yazan kart (anahtar gerekmez).
+# pexels eklerseniz (PEXELS_API_KEY) stock_query verilen sahnelerde telefonla oyun oynayan insan videoları gelir.
+visual_sources: [pexels, card]
+brand_color: "#FFD400"
+music_volume: 0.10
+target_seconds: 35
+queue_dir: content/rehber
+
+games:
+  mlbb:
+    label: "Mobile Legends"
+    keywords: ["mlbb", "mobile legends", "mobilelegends"]
+    palette: ["#0A2463", "#1E5AA8", "#071A3F"]
+    accent: "#F2C14E"
+    hashtags: ["mlbb", "mobilelegends"]
+    tags: ["Mobile Legends", "MLBB", "MLBB Türkiye", "Mobile Legends taktik"]
+    disclaimer: "Bu video bağımsız bir hayran içeriğidir; Moonton ile bağlantılı değildir ve Moonton tarafından onaylanmamıştır. Mobile Legends: Bang Bang, Moonton'un ticari markasıdır."
+  brawl:
+    label: "Brawl Stars"
+    keywords: ["brawl", "brawl stars", "brawlstars"]
+    palette: ["#3A0CA3", "#7209B7", "#240046"]
+    accent: "#FFC800"
+    hashtags: ["brawlstars"]
+    tags: ["Brawl Stars", "Brawl Stars Türkiye", "Brawl Stars taktik"]
+    disclaimer: "Bu ürün resmi değildir ve Supercell tarafından onaylanmamıştır. Daha fazla bilgi için Supercell'in Hayran İçeriği Politikası: www.supercell.com/fan-content-policy"
+  roblox:
+    label: "Roblox"
+    keywords: ["roblox", "rblx", "obby"]
+    palette: ["#16181D", "#343A46", "#0E1014"]
+    accent: "#4CC9F0"
+    hashtags: ["roblox"]
+    tags: ["Roblox", "Roblox Türkçe", "Roblox ipuçları"]
+    disclaimer: "Bu video bağımsız bir hayran içeriğidir; Roblox Corporation ile bağlantılı değildir ve Roblox tarafından onaylanmamıştır."
+
+# LLM'e ek kurallar (kuyruk bitince yazdığı senaryolar için)
+writer_rules:
+  - "Her video tek bir oyun hakkında olsun ve 'game' alanına o oyunun anahtarını yaz; başlıkta oyunun adı geçsin."
+  - "Yalnızca uzun süre geçerli genel taktik ve ipucu ver. Hasar, süre, bekleme süresi, fiyat gibi sayılar, yama veya sezon numarası, 'şu anki meta' iddiası ve karakter yeteneklerinin ayrıntılarını YAZMA."
+  - "Emin olmadığın karakter, harita, mod ya da eşya adını kullanma; genel ifadeyle anlat (örn. 'ormancı', 'tank', 'uzun menzilli karakter')."
+  - "Hile, hack, bot, hesap satışı, bedava elmas veya bedava Robux, sızıntı ve yayınlanmamış içerik anlatma; oyunun resmi kanalıymış gibi konuşma."
+  - "Her sahneye ekranda büyük yazılacak 1-3 kelimelik bir 'keyword' ver."
+
+topics:
+  - "Brawl Stars: çalıları akıllıca kullanmak"
+  - "Brawl Stars: Gem Grab'de elmas taşıyan oyuncunun görevi"
+  - "Brawl Stars: Süper yeteneğini ne zaman kullanmalı"
+  - "Brawl Stars: Showdown'da hayatta kalma taktikleri"
+  - "Brawl Stars: Brawl Ball modunda gol atma taktikleri"
+  - "Brawl Stars: takım arkadaşlarıyla birlikte hareket etmek"
+  - "Brawl Stars: haritaya göre karakter seçmek"
+  - "Brawl Stars: duvarların arkasından oynamak"
+  - "Brawl Stars: yeni başlayanların yaptığı 3 hata"
+  - "Brawl Stars: kupa düşerken sakin kalmak"
+  - "Mobile Legends: mini haritayı okumak"
+  - "Mobile Legends: 1v5 kalınca ne yapmalı"
+  - "Mobile Legends: Kaplumbağa ve Lord'un önemi"
+  - "Mobile Legends: rol seçimi, takımın neye ihtiyacı var"
+  - "Mobile Legends: kule altında güvenli oynamak"
+  - "Mobile Legends: ormancıya yardım etmek"
+  - "Mobile Legends: takım savaşında konum almak"
+  - "Mobile Legends: geri dönüş maçları nasıl kazanılır"
+  - "Mobile Legends: yeni başlayanların yaptığı 3 hata"
+  - "Mobile Legends: dereceli maçta iletişim"
+  - "Roblox: bedava Robux dolandırıcılıklarından korunmak"
+  - "Roblox: obby oyunlarında daha iyi zıplamak"
+  - "Roblox: oyunda takılma (lag) nasıl azaltılır"
+  - "Roblox: hesap güvenliği için iki adımlı doğrulama"
+  - "Roblox: yeni bir oyuna başlarken ilk yapılacaklar"
+  - "Roblox: arkadaşlarla birlikte oynarken düzen"
+  - "Roblox: tycoon oyunlarında hızlı ilerlemek"
+  - "Roblox: korku oyunlarında hayatta kalmak"
+
+banned:
+  - hile, hack, bot ve oyun dışı yazılımlar
+  - hesap satışı, takas, bedava elmas veya bedava Robux
+  - sızıntı ve yayınlanmamış içerik
+  - siyaset, kumar, şiddet
+  - doğrulanmamış sayısal değerler ve yama notları

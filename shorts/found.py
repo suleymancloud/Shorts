@@ -26,7 +26,7 @@ from .metadata import Metadata
 from .render import FPS
 from .sources import Candidate, ProviderError, ProviderReport, all_providers
 from .sources.base import UA, retry_after
-from .sources.rights import HOLD, OK, REJECT, classify_licence, decide
+from .sources.rights import HOLD, OK, REJECT, classify_licence, decide, provenance_hold
 from .state import History
 
 log = logging.getLogger(__name__)
@@ -84,6 +84,8 @@ def discover(channel: Channel, history: History, *, providers: list[str] | None 
                         c.verdict, c.reason = REJECT, "daha önce kullanıldı"
                     elif c.duration and not (MIN_SECS <= c.duration <= MAX_SECS):
                         c.verdict, c.reason = REJECT, f"süre uygun değil ({int(c.duration)} sn)"
+                    elif provenance_hold(c.title, getattr(c, "description", "")):
+                        c.verdict, c.reason = HOLD, provenance_hold(c.title, getattr(c, "description", ""))
                     else:
                         pre, why = classify_licence(c.licence or c.licence_url)
                         if pre != OK or c.download_allowed is False:

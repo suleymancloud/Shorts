@@ -29,6 +29,7 @@ import requests
 
 from . import clips, editorial, ffmpeg, found
 from .sources.registry import DISABLED
+from .sources.rights import provenance_hold
 from .config import Channel
 from .pool import Pool, sha256_file
 from .sources import Candidate, ProviderError
@@ -289,6 +290,9 @@ class Engine:
         # Kanalda artık olmayan oyunun (ör. Halo, Süleyman 25.12.2026) havuzdaki kaynakları kullanılmaz.
         allowed = set(games) if games else set(self.channel.games or {})
         keys = [k for k in keys if ((self.pool.sources[k].get("candidate") or {}).get("game")) in allowed]
+        # Yeniden yükleme kaynakları (lisans gerçek sahibinden değil) havuzda kalsa da işlenmez.
+        keys = [k for k in keys if not provenance_hold((self.pool.sources[k].get("candidate") or {}).get("title", ""),
+                                                       (self.pool.sources[k].get("candidate") or {}).get("description", ""))]
         for key in self._order(keys):
             if self.done():
                 break

@@ -35,6 +35,18 @@ def classify_licence(text: str) -> tuple[str, str]:
     return HOLD, f"tanınmayan lisans: {text[:60]}"
 
 
+_REUPLOAD = re.compile(
+    r"\bre-?upload(ed)?\b|\bmirror of\b|channel (got |was )?(taken down|terminated|deleted)|copyright (claim|strike)",
+    re.I)
+
+
+def provenance_hold(title: str, description: str = "") -> str | None:
+    """Başkasının videosunu yeniden yükleyen kişi ona lisans veremez: yeniden yükleme işaretleri varsa beklet."""
+    if _REUPLOAD.search(f"{title or ''} {description or ''}"):
+        return "başkasının videosunun yeniden yüklemesi; lisans gerçek sahibinden değil"
+    return None
+
+
 def decide(licence: str, download_allowed: bool | None, has_file: bool) -> tuple[str, str]:
     verdict, name = classify_licence(licence)
     if verdict != OK:

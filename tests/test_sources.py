@@ -93,3 +93,10 @@ def test_vimeo_short_licence_codes():
     assert classify_licence("by-nc")[1] == "ticari kullanım yasak (NC)"
     assert classify_licence("by-nd")[1] == "değiştirme yasak (ND)"
     assert classify_licence("cc0")[1] == "CC0 / kamu malı"
+
+
+def test_reupload_is_held():
+    from shorts.sources.rights import provenance_hold
+    assert provenance_hold("Topian Fortnite 1v1s Reupload")
+    assert provenance_hold("Fortnite clip", "the channel got taken down due to multiple third-party copyright claims")
+    assert provenance_hold("Halo MCC part 8", "Originally uploaded to YouTube: 2020-11-27 Includes original video sources!") is None

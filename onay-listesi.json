@@ -1,0 +1,149 @@
+{
+  "at": "2027-01-02T08:21:16+00:00",
+  "status": "onaya hazır Shorts çıkmadı",
+  "target": 8,
+  "timings": {
+    "tarama": 317.6,
+    "indirme": 0.0,
+    "analiz": 0.0,
+    "render": 0.0,
+    "toplam": 317.7
+  },
+  "sources": [],
+  "scan": [
+    {
+      "provider": "internet_archive",
+      "seconds": 58.6,
+      "eligible": 30,
+      "new": 0,
+      "counts": {
+        "uygun": 30,
+        "beklet": 134,
+        "ret": 339
+      },
+      "game_matches": 253,
+      "top_reasons": [
+        [
+          "bu turda ayrıntısına bakılmadı (sınır)",
+          57
+        ],
+        [
+          "ticari kullanım yasak (NC)",
+          20
+        ],
+        [
+          "değiştirme yasak (ND)",
+          10
+        ],
+        [
+          "başkasının videosunun yeniden yüklemesi; lisans gerçek sahibinden değil",
+          2
+        ]
+      ]
+    },
+    {
+      "provider": "peertube",
+      "seconds": 45.3,
+      "eligible": 22,
+      "new": 0,
+      "counts": {
+        "uygun": 22,
+        "beklet": 84,
+        "ret": 268
+      },
+      "game_matches": 113,
+      "top_reasons": [
+        [
+          "bu turda ayrıntısına bakılmadı (sınır)",
+          60
+        ],
+        [
+          "süre uygun değil (13 sn)",
+          1
+        ],
+        [
+          "süre uygun değil (7 sn)",
+          1
+        ],
+        [
+          "süre uygun değil (24842 sn)",
+          1
+        ]
+      ]
+    },
+    {
+      "provider": "vimeo",
+      "seconds": 180.2,
+      "eligible": 0,
+      "new": 0,
+      "counts": {
+        "uygun": 0,
+        "beklet": 490,
+        "ret": 277
+      },
+      "game_matches": 544,
+      "top_reasons": [
+        [
+          "CC BY-SA, ama platform indirmeye izin vermiyor",
+          27
+        ],
+        [
+          "CC BY, ama platform indirmeye izin vermiyor",
+          18
+        ],
+        [
+          "CC0 / kamu malı, ama platform indirmeye izin vermiyor",
+          15
+        ],
+        [
+          "süre uygun değil (14 sn)",
+          8
+        ]
+      ]
+    },
+    {
+      "provider": "youtube",
+      "seconds": 0.0,
+      "eligible": 0,
+      "new": 0,
+      "counts": {
+        "uygun": 0,
+        "beklet": 0,
+        "ret": 0
+      },
+      "game_matches": 0,
+      "top_reasons": []
+    },
+    {
+      "provider": "dailymotion",
+      "seconds": 33.5,
+      "eligible": 0,
+      "new": 0,
+      "counts": {
+        "uygun": 0,
+        "beklet": 1127,
+        "ret": 142
+      },
+      "game_matches": 1199,
+      "top_reasons": [
+        [
+          "lisans belirtilmemiş",
+          60
+        ],
+        [
+          "süre uygun değil (11 sn)",
+          7
+        ],
+        [
+          "süre uygun değil (10 sn)",
+          6
+        ],
+        [
+          "süre uygun değil (5 sn)",
+          5
+        ]
+      ]
+    }
+  ],
+  "ready": []
+}

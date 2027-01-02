@@ -1,0 +1,3911 @@
+{
+  "at": "2026-12-13T17:03:27+00:00",
+  "providers": {
+    "peertube": {
+      "queries": 11,
+      "ok_queries": 11,
+      "results": 214,
+      "status": [
+        "ok"
+      ],
+      "messages": []
+    },
+    "wikimedia_commons": {
+      "queries": 11,
+      "ok_queries": 11,
+      "results": 127,
+      "status": [
+        "ok"
+      ],
+      "messages": []
+    },
+    "internet_archive": {
+      "queries": 11,
+      "ok_queries": 11,
+      "results": 250,
+      "status": [
+        "ok"
+      ],
+      "messages": []
+    },
+    "vimeo": {
+      "queries": 1,
+      "ok_queries": 0,
+      "results": 0,
+      "status": [
+        "missing_credentials"
+      ],
+      "messages": [
+        "VIMEO_TOKEN tanımlı değil"
+      ]
+    },
+    "youtube": {
+      "queries": 1,
+      "ok_queries": 0,
+      "results": 0,
+      "status": [
+        "missing_credentials"
+      ],
+      "messages": [
+        "YOUTUBE_API_KEY tanımlı değil"
+      ]
+    },
+    "dailymotion": {
+      "queries": 11,
+      "ok_queries": 11,
+      "results": 330,
+      "status": [
+        "ok"
+      ],
+      "messages": []
+    },
+    "rutube": {
+      "queries": 1,
+      "ok_queries": 0,
+      "results": 0,
+      "status": [
+        "blocked"
+      ],
+      "messages": [
+        "HTTP 403: erişim reddedildi ('<!doctype html>\\n<html>\\n<head>\\n    <meta charset=\"utf-8\">\\n    <title>Access Blocked</title>\\n</head>\\n<body>\\n    Access to resource was blocked.<br>\\n    Reason or ')"
+      ]
+    }
+  },
+  "counts": {
+    "uygun": 31,
+    "beklet": 454,
+    "ret": 340
+  },
+  "game_matches": 570,
+  "eligible": [
+    {
+      "provider": "peertube",
+      "id": "c51e2776-0d33-4e08-a92e-b34f539b2c32",
+      "title": "Brawl_Stars_Simulator",
+      "page_url": "https://tube-sciences-technologies.apps.education.fr/videos/watch/c51e2776-0d33-4e08-a92e-b34f539b2c32",
+      "author": "adrienblot",
+      "author_url": "https://tube-sciences-technologies.apps.education.fr/accounts/adrienblot",
+      "licence": "Public Domain Dedication",
+      "licence_url": "",
+      "duration": 180.0,
+      "description": "",
+      "tags": [],
+      "download_url": "https://tube-sciences-technologies.apps.education.fr/download/web-videos/c51e2776-0d33-4e08-a92e-b34f539b2c32-720.mp4",
+      "download_size": 11234337,
+      "download_allowed": true,
+      "game": "brawl",
+      "verdict": "uygun",
+      "reason": "CC0 / kamu malı",
+      "extra": {
+        "licence_id": 7,
+        "resolution": 720
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "8d1be22c-b8c9-4d61-b60d-7833a9791032",
+      "title": "ROBLOX",
+      "page_url": "https://tube-arts-lettres-sciences-humaines.apps.education.fr/videos/watch/8d1be22c-b8c9-4d61-b60d-7833a9791032",
+      "author": "sibelgaygusuz",
+      "author_url": "https://tube-arts-lettres-sciences-humaines.apps.education.fr/accounts/sibelgaygusuz",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 239.0,
+      "description": "",
+      "tags": [],
+      "download_url": "https://tube-arts-lettres-sciences-humaines.apps.education.fr/download/web-videos/8d1be22c-b8c9-4d61-b60d-7833a9791032-480.mp4",
+      "download_size": 9723947,
+      "download_allowed": true,
+      "game": "roblox",
+      "verdict": "uygun",
+      "reason": "CC BY",
+      "extra": {
+        "licence_id": 1,
+        "resolution": 480
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "8241f851-67ec-4600-8a77-5886d4713941",
+      "title": "roblox archivo de minijuego antiguo Sour Patch Kids Ásido entonces dulce  tycoon 2012",
+      "page_url": "https://video.hardlimit.com/videos/watch/8241f851-67ec-4600-8a77-5886d4713941",
+      "author": "kwiinw",
+      "author_url": "https://video.hardlimit.com/accounts/kwiinw",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 42.0,
+      "description": "hola este es mi primer video en mi canal espero que les guste mi contenido tratara sobre old roblox minijuegos antiguos y abandonados este es sobre south patch las gomitas acidas ",
+      "tags": [],
+      "download_url": "https://video.hardlimit.com/download/streaming-playlists/hls/videos/8241f851-67ec-4600-8a77-5886d4713941-720-fragmented.mp4",
+      "download_size": 10458397,
+      "download_allowed": true,
+      "game": "roblox",
+      "verdict": "uygun",
+      "reason": "CC BY",
+      "extra": {
+        "licence_id": 1,
+        "resolution": 720
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "cc6422d9-6fb9-489f-996e-7013c8d582a6",
+      "title": "Roblox - Pony Pokey",
+      "page_url": "https://www.pony.tube/videos/watch/cc6422d9-6fb9-489f-996e-7013c8d582a6",
+      "author": "PrincessofLovePinkiePie",
+      "author_url": "https://www.pony.tube/accounts/princessoflovepinkiepie",
+      "licence": "Attribution - Share Alike",
+      "licence_url": "",
+      "duration": 35.0,
+      "description": "",
+      "tags": [
+        "Roblox",
+        "pinkie pie"
+      ],
+      "download_url": "https://pony.tube/download/streaming-playlists/hls/videos/cc6422d9-6fb9-489f-996e-7013c8d582a6-720-fragmented.mp4",
+      "download_size": 3062998,
+      "download_allowed": true,
+      "game": "roblox",
+      "verdict": "uygun",
+      "reason": "CC BY-SA",
+      "extra": {
+        "licence_id": 2,
+        "resolution": 720
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "67b22446-e768-48d1-bce2-97e10d4fed23",
+      "title": "NACIS SHANGHAI: Roblox Game Demo 2 (2026) [Chinese]",
+      "page_url": "https://video.igem.org/videos/watch/67b22446-e768-48d1-bce2-97e10d4fed23",
+      "author": "iGEM Teams",
+      "author_url": "https://video.igem.org/accounts/igem_teams",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 175.0,
+      "description": "Roblox game demo developed by Nacis-Shanghai team. Visit our wiki at [Nacis Shanghai 2026](https://2026.igem.wiki/nacis-shanghai/).",
+      "tags": [],
+      "download_url": "https://video.igem.org/download/streaming-playlists/hls/videos/67b22446-e768-48d1-bce2-97e10d4fed23-240-fragmented.mp4",
+      "download_size": 3371254,
+      "download_allowed": true,
+      "game": "roblox",
+      "verdict": "uygun",
+      "reason": "CC BY",
+      "extra": {
+        "licence_id": 1,
+        "resolution": 240
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "de41b73b-026d-4f93-a817-14b05e43f046",
+      "title": "NACIS SHANGHAI: Roblox Game Demo 1 (2026) [Chinese]",
+      "page_url": "https://video.igem.org/videos/watch/de41b73b-026d-4f93-a817-14b05e43f046",
+      "author": "iGEM Teams",
+      "author_url": "https://video.igem.org/accounts/igem_teams",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 81.0,
+      "description": "Roblox game demo developed by Nacis-Shanghai team. Visit our wiki at [Nacis Shanghai 2026](https://2026.igem.wiki/nacis-shanghai/).",
+      "tags": [],
+      "download_url": "https://video.igem.org/download/streaming-playlists/hls/videos/de41b73b-026d-4f93-a817-14b05e43f046-480-fragmented.mp4",
+      "download_size": 5027374,
+      "download_allowed": true,
+      "game": "roblox",
+      "verdict": "uygun",
+      "reason": "CC BY",
+      "extra": {
+        "licence_id": 1,
+        "resolution": 480
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "27159763-f9b8-41e5-9fd4-5f81d3b9945a",
+      "title": "Roblox - Escape The Hospital Obby (Gameplay)",
+      "page_url": "https://clip.place/videos/watch/27159763-f9b8-41e5-9fd4-5f81d3b9945a",
+      "author": "Anonymous One",
+      "author_url": "https://clip.place/accounts/anonymous_one",
+      "licence": "Public Domain Dedication",
+      "licence_url": "",
+      "duration": 432.0,
+      "description": "",
+      "tags": [],
+      "download_url": "https://clip.place/download/streaming-playlists/hls/videos/27159763-f9b8-41e5-9fd4-5f81d3b9945a-720-fragmented.mp4",
+      "download_size": 140147353,
+      "download_allowed": true,
+      "game": "roblox",
+      "verdict": "uygun",
+      "reason": "CC0 / kamu malı",
+      "extra": {
+        "licence_id": 7,
+        "resolution": 720
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "1e013a79-b370-4df9-b485-41d856ec0bf9",
+      "title": "Roblox Speed Run 4 (Gameplay)",
+      "page_url": "https://clip.place/videos/watch/1e013a79-b370-4df9-b485-41d856ec0bf9",
+      "author": "Anonymous One",
+      "author_url": "https://clip.place/accounts/anonymous_one",
+      "licence": "Public Domain Dedication",
+      "licence_url": "",
+      "duration": 1866.0,
+      "description": "...",
+      "tags": [],
+      "download_url": "https://clip.place/download/streaming-playlists/hls/videos/1e013a79-b370-4df9-b485-41d856ec0bf9-720-fragmented.mp4",
+      "download_size": 594189416,
+      "download_allowed": true,
+      "game": "roblox",
+      "verdict": "uygun",
+      "reason": "CC0 / kamu malı",
+      "extra": {
+        "licence_id": 7,
+        "resolution": 720
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "be82fbab-7485-4609-ad9c-947b47ec9c56",
+      "title": "Old Roblox -- 2012 October 17",
+      "page_url": "https://video.hardlimit.com/videos/watch/be82fbab-7485-4609-ad9c-947b47ec9c56",
+      "author": "Ethan Black",
+      "author_url": "https://video.hardlimit.com/accounts/golemwire",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 144.0,
+      "description": "It is 2012, and you're a happy little kid playing some whimsical Roblox game on your family's Windows XP computer. Good times. Wish I could go back... maybe I can pass along some of this simple joy along to future generations. We'll see where my career goes.\r\n\r\n(Longer followup to https://video.hardlimit.com/w/5mcCqcgb7kRjnoPSdSXR9R )",
+      "tags": [
+        "gaming",
+        "retro",
+        "Roblox"
+      ],
+      "download_url": "https://video.hardlimit.com/download/streaming-playlists/hls/videos/be82fbab-7485-4609-ad9c-947b47ec9c56-480-fragmented.mp4",
+      "download_size": 16988532,
+      "download_allowed": true,
+      "game": "roblox",
+      "verdict": "uygun",
+      "reason": "CC BY",
+      "extra": {
+        "licence_id": 1,
+        "resolution": 480
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "23369891-ed91-4c22-8f0d-e5daf07c531d",
+      "title": "Old Roblox -- 2012 August 5",
+      "page_url": "https://video.hardlimit.com/videos/watch/23369891-ed91-4c22-8f0d-e5daf07c531d",
+      "author": "Ethan Black",
+      "author_url": "https://video.hardlimit.com/accounts/golemwire",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 31.0,
+      "description": "It is 2012, and you're a happy little kid playing some whimsical game on your family's Windows XP computer. Good times <3",
+      "tags": [
+        "gaming",
+        "retro",
+        "Roblox"
+      ],
+      "download_url": "https://video.hardlimit.com/download/streaming-playlists/hls/videos/23369891-ed91-4c22-8f0d-e5daf07c531d-480-fragmented.mp4",
+      "download_size": 3395381,
+      "download_allowed": true,
+      "game": "roblox",
+      "verdict": "uygun",
+      "reason": "CC BY",
+      "extra": {
+        "licence_id": 1,
+        "resolution": 480
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "713b1ffa-35b1-46dc-9afd-bb97bff7f93a",
+      "title": "Playing: Roblox - Build to Survive!",
+      "page_url": "https://video.hardlimit.com/videos/watch/713b1ffa-35b1-46dc-9afd-bb97bff7f93a",
+      "author": "Mindless_Rakoon",
+      "author_url": "https://video.hardlimit.com/accounts/mindless_rakoon",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 581.0,
+      "description": "Really I just wanted to get a better video of my little path of dialogue lol",
+      "tags": [
+        "building game",
+        "no commentary",
+        "Playing Roblox",
+        "Roblox",
+        "Roblox Games"
+      ],
+      "download_url": "https://video.hardlimit.com/download/streaming-playlists/hls/videos/713b1ffa-35b1-46dc-9afd-bb97bff7f93a-720-fragmented.mp4",
+      "download_size": 185385872,
+      "download_allowed": true,
+      "game": "roblox",
+      "verdict": "uygun",
+      "reason": "CC BY",
+      "extra": {
+        "licence_id": 1,
+        "resolution": 720
+      }
+    },
+    {
+      "provider": "wikimedia_commons",
+      "id": "60052710",
+      "title": "Gov. Tomblin announces Capitol Building Minecraft Design-Build Contest winners.webm",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Gov._Tomblin_announces_Capitol_Building_Minecraft_Design-Build_Contest_winners.webm",
+      "author": "Governor Earl Ray Tomblin",
+      "author_url": "",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0",
+      "duration": 769.787,
+      "description": "West Virginia Governor Earl Ray Tomblin announces the winners of the Capitol Building Minecraft Design/Build Contest, which was open to all West Virginia Pre-K through 12th grade students.",
+      "tags": [],
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Gov._Tomblin_announces_Capitol_Building_Minecraft_Design-Build_Contest_winners.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "download_size": 206730129,
+      "download_allowed": true,
+      "game": "minecraft",
+      "verdict": "uygun",
+      "reason": "CC BY",
+      "extra": {}
+    },
+    {
+      "provider": "wikimedia_commons",
+      "id": "164017002",
+      "title": "Xbox Masterclass – TIPS y consejos para ser un experto en Minecraft.webm",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Xbox_Masterclass_%E2%80%93_TIPS_y_consejos_para_ser_un_experto_en_Minecraft.webm",
+      "author": "Xbox México",
+      "author_url": "",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0",
+      "duration": 1314.164,
+      "description": "Minecraft es mucho más que cubos y creepers, tiene todo un nivel avanzado de construcción, supervivencia y retos. Si todavía no has aprendido a ser un experto en este juego, te tenemos cubierto con este episodio de Xbox Master Class. Xbox Master Class es una clase con especialistas en videojuegos que te ayudarán a ser más competitivo en tus juegos favoritos de Xbox Game Pass. #Minecraft #HowTo #XboxGamePass #Xbox #Gaming",
+      "tags": [],
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Xbox_Masterclass_%E2%80%93_TIPS_y_consejos_para_ser_un_experto_en_Minecraft.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "download_size": 424513524,
+      "download_allowed": true,
+      "game": "minecraft",
+      "verdict": "uygun",
+      "reason": "CC BY",
+      "extra": {}
+    },
+    {
+      "provider": "wikimedia_commons",
+      "id": "170467131",
+      "title": "The Wild Update - Minecraft Launch Trailer.webm",
+      "page_url": "https://commons.wikimedia.org/wiki/File:The_Wild_Update_-_Minecraft_Launch_Trailer.webm",
+      "author": "XboxBR",
+      "author_url": "",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0",
+      "duration": 75.388,
+      "description": "Explore Minecraft em um mundo cheio de luz - ou escuridão. Fuja do warden nas profundezas escuras, se você tiver coragem, é claro. Explore os pântanos junto com os sapos e girinos. Convide um allay para coletar suprimentos e encha o baú do barco. Novas opções em madeira e lama, são infinitas possibilidades para construir e é você quem está no comando. The Wild Update (Minecraft 1.19) está disponível desde o dia 7 de Junho para Minecraft: Bedrock Edition. https://www.minecraft.net/pt-br",
+      "tags": [],
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/The_Wild_Update_-_Minecraft_Launch_Trailer.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "download_size": 20342613,
+      "download_allowed": true,
+      "game": "minecraft",
+      "verdict": "uygun",
+      "reason": "CC BY",
+      "extra": {}
+    },
+    {
+      "provider": "wikimedia_commons",
+      "id": "170470987",
+      "title": "Manguezais Minecraft – Construindo um mundo melhor.webm",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Manguezais_Minecraft_%E2%80%93_Construindo_um_mundo_melhor.webm",
+      "author": "XboxBR",
+      "author_url": "",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0",
+      "duration": 431.168,
+      "description": "Minecraft 1.19 brought mangroves to the Overworld, but did you know that these trees are actually important to our real-world environment? Read more here: https://www.minecraft.net/pt-br/mangrove-trees-build-a-better-world",
+      "tags": [],
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Manguezais_Minecraft_%E2%80%93_Construindo_um_mundo_melhor.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "download_size": 485463580,
+      "download_allowed": true,
+      "game": "minecraft",
+      "verdict": "uygun",
+      "reason": "CC BY",
+      "extra": {}
+    },
+    {
+      "provider": "wikimedia_commons",
+      "id": "170474880",
+      "title": "Minecraft Trails and Tales Update.webm",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Minecraft_Trails_and_Tales_Update.webm",
+      "author": "Xbox MENA",
+      "author_url": "",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0",
+      "duration": 116.568,
+      "description": "Share your stories, great and small! Ride a camel and trim your armor. Launch Minecraft to get started 😍",
+      "tags": [],
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/5/54/Minecraft_Trails_and_Tales_Update.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "download_size": 58965747,
+      "download_allowed": true,
+      "game": "minecraft",
+      "verdict": "uygun",
+      "reason": "CC BY",
+      "extra": {}
+    },
+    {
+      "provider": "wikimedia_commons",
+      "id": "170475035",
+      "title": "إعلان تحديث – Minecraft Caves & Cliffs – Part II.webm",
+      "page_url": "https://commons.wikimedia.org/wiki/File:%D8%A5%D8%B9%D9%84%D8%A7%D9%86_%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB_%E2%80%93_Minecraft_Caves_%26_Cliffs_%E2%80%93_Part_II.webm",
+      "author": "Xbox MENA",
+      "author_url": "",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0",
+      "duration": 117.688,
+      "description": "وسّع نطاق الجبال، واكتشف الكهوف المتقنة، وقم بتنقيب عروق الخام كبيرة في الجزء الثاني من تحديث الكهوف والمنحدرات! اكتشف الكهوف الخصبة وكهوف التنقيط الأحيائية، وزيادة ارتفاع العالم، وتوليد التضاريس المحدثة. أضيء عالمك بالشموع لتظهر كم أنت متسلق جبلي ذكي ومتسلق جبال بارع! تحديث Caves &amp; Cliffs: مع إطلاق الجزء الثاني في 30 نوفمبر ، حمّل Minecraft: Bedrock Edition على Xbox Series X و Xbox Series S و Xbox One و Windows 10 و 11 - و Minecraft: إصدار Java على Windows لمتابعتنا على صفحاتنا في مواقع الت",
+      "tags": [],
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/%D8%A5%D8%B9%D9%84%D8%A7%D9%86_%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB_%E2%80%93_Minecraft_Caves_%26_Cliffs_%E2%80%93_Part_II.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "download_size": 43883333,
+      "download_allowed": true,
+      "game": "minecraft",
+      "verdict": "uygun",
+      "reason": "CC BY",
+      "extra": {}
+    },
+    {
+      "provider": "wikimedia_commons",
+      "id": "188876928",
+      "title": "Cave Game Gameplay (Minecraft Prototype).webm",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Cave_Game_Gameplay_(Minecraft_Prototype).webm",
+      "author": "Xbox México",
+      "author_url": "",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0",
+      "duration": 15.030000000000001,
+      "description": "Gameplay of Cave Game, the prototype that led to the hit video game \"Minecraft\".",
+      "tags": [],
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Cave_Game_Gameplay_%28Minecraft_Prototype%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "download_size": 9574293,
+      "download_allowed": true,
+      "game": "minecraft",
+      "verdict": "uygun",
+      "reason": "CC BY",
+      "extra": {}
+    },
+    {
+      "provider": "wikimedia_commons",
+      "id": "197615916",
+      "title": "Celebración Aniversario 5 de Minecraft Marketplace.webm",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Celebraci%C3%B3n_Aniversario_5_de_Minecraft_Marketplace.webm",
+      "author": "XBOX México",
+      "author_url": "",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0",
+      "duration": 101.968,
+      "description": "¡Estamos celebrando 5 años de Minecraft Marketplace! Entre el 24 de mayo y el 12 de julio exploraremos los favoritos de los fans en los últimos cinco años, así como a los creadores detrás de los mundos más populares de Marketplace. Aprovecha los descuentos por tiempo limitado, e incluso un nuevo mapa: Marketplace Creator Tycoon por Jigarbov Productions. ¡Únete a la celebración!",
+      "tags": [],
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Celebraci%C3%B3n_Aniversario_5_de_Minecraft_Marketplace.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "download_size": 63235538,
+      "download_allowed": true,
+      "game": "minecraft",
+      "verdict": "uygun",
+      "reason": "CC BY",
+      "extra": {}
+    },
+    {
+      "provider": "wikimedia_commons",
+      "id": "197616571",
+      "title": "Bob Esponja llega a Minecraft.webm",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Bob_Esponja_llega_a_Minecraft.webm",
+      "author": "XBOX México",
+      "author_url": "",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0",
+      "duration": 68.308,
+      "description": "Únete a Bob Esponja y todos tus personajes favoritos que viven debajo del mar en este nuevo contenido descargable, que cuenta con lugares icónicos como el Crustáceo Cascarudo, el Balde de Carnada, los campos de medusas y la ya famosa ¡Piña debajo del mar! Explora Fondo de Bikini y completa tareas para Don Cangrejo, Patricio Estrella, Calamardo y muchos más.",
+      "tags": [],
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Bob_Esponja_llega_a_Minecraft.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "download_size": 38196190,
+      "download_allowed": true,
+      "game": "minecraft",
+      "verdict": "uygun",
+      "reason": "CC BY",
+      "extra": {}
+    },
+    {
+      "provider": "wikimedia_commons",
+      "id": "197617175",
+      "title": "Minecraft Avatar Legends.webm",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Minecraft_Avatar_Legends.webm",
+      "author": "XBOXBR",
+      "author_url": "",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0",
+      "duration": 74.468,
+      "description": "Você é Avatar, a encarnação de luz e paz, agora no Minecraft! Domine os quatro elementos e aprenda novas habilidades do Time Avatar e Time Korra. Encontre-se com Katara, Zuko e outros enquanto completa missões, explora todas as quatro nações das séries de sucesso, e usa as skins de seus personagens Avatar favoritos. Além disso, ganhe gratuitamente a Máscara Azul Spirit no Criador de Personagem!",
+      "tags": [],
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Minecraft_Avatar_Legends.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "download_size": 35788738,
+      "download_allowed": true,
+      "game": "minecraft",
+      "verdict": "uygun",
+      "reason": "CC BY",
+      "extra": {}
+    },
+    {
+      "provider": "wikimedia_commons",
+      "id": "200551162",
+      "title": "Minecraft Legends - Tráiler de Anuncio (June 12, 2022; XBOX México).webm",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Minecraft_Legends_-_Tr%C3%A1iler_de_Anuncio_(June_12,_2022;_XBOX_M%C3%A9xico).webm",
+      "author": "XBOX México",
+      "author_url": "",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0",
+      "duration": 129.548,
+      "description": "Descubre los misterios de Minecraft Legends, nuestro nuevo juego de acción y estrategia. Explora tierra que ya conoces pero que no dejan de ser misteriosas, llenas de vida diversa, exuberantes biomas y ricos en recursos. Pero este paraíso está a un parpadeo de la destrucción. Los piglins han llegado - ellos y su amenaza por corromper el Overworld. Inspira a inesperados amigos a formar alianzas poderosas y conviértete en su líder en estratégicas batallas para proteger su hogar. Pelea contra los p",
+      "tags": [],
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Minecraft_Legends_-_Tr%C3%A1iler_de_Anuncio_%28June_12%2C_2022%3B_XBOX_M%C3%A9xico%29.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "download_size": 77735351,
+      "download_allowed": true,
+      "game": "minecraft",
+      "verdict": "uygun",
+      "reason": "CC BY",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "brawlstars_2019_vinciteo00yt",
+      "title": "Brawl Stars #1 - VinciTeo00 YT",
+      "page_url": "https://archive.org/details/brawlstars_2019_vinciteo00yt",
+      "author": "VinciTeo00 YT",
+      "author_url": "",
+      "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "duration": 646.74,
+      "description": "This was one of my very first videos on YouTube, a Brawl Stars gameplay. Originally uploaded on YouTube on August 28th 2019.",
+      "tags": [
+        "brawl stars",
+        "brawl stars gameplay 2019",
+        "brawl stars gameplay",
+        "brawl stars ita",
+        "vinciteo00yt",
+        "yvinciy"
+      ],
+      "download_url": "https://archive.org/download/brawlstars_2019_vinciteo00yt/brawlstars_2019_vinciteo00yt.ia.mp4",
+      "download_size": 151038939,
+      "download_allowed": true,
+      "game": "brawl",
+      "verdict": "uygun",
+      "reason": "CC0 / kamu malı",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "brawl-stars-moddato-vinci-teo-00-yt",
+      "title": "BRAWL STARS MODDATO - VinciTeo00 YT",
+      "page_url": "https://archive.org/details/brawl-stars-moddato-vinci-teo-00-yt",
+      "author": "VinciTeo00 YT",
+      "author_url": "",
+      "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "duration": 636.79,
+      "description": "Modded Brawl Stars gameplay, originally uploaded on YouTube on November 12th 2019.",
+      "tags": [
+        "brawl stars",
+        "modded brawl stars",
+        "brawl stars mods",
+        "brawl stars ita",
+        "vinciteo00yt",
+        "yvinciy"
+      ],
+      "download_url": "https://archive.org/download/brawl-stars-moddato-vinci-teo-00-yt/BRAWL%20STARS%20MODDATO%20-%20VinciTeo00%20YT.mp4",
+      "download_size": 217805128,
+      "download_allowed": true,
+      "game": "brawl",
+      "verdict": "uygun",
+      "reason": "CC0 / kamu malı",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "like-him...-animationmeme-bonnie-brawlstars-janet-brawlstarsgame-alightmotion-edit-720p",
+      "title": "Like Him... #animationmeme #bonnie #brawlstars #janet #brawlstarsgame #alightmotion #edit ( 720p)",
+      "page_url": "https://archive.org/details/like-him...-animationmeme-bonnie-brawlstars-janet-brawlstarsgame-alightmotion-edit-720p",
+      "author": "Katy :3",
+      "author_url": "",
+      "licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "duration": 26.08,
+      "description": "Credits to Katy :3 her channels: Youtube- https://www.youtube.com/@Max_rgxd Instagram - https://www.instagram.com/max_rgxd/ TikTok - https://www.tiktok.com/@katyowu3",
+      "tags": [
+        "animation meme",
+        "bonnie",
+        "brawl stars",
+        "janet",
+        "brawl stars game",
+        "alight motion",
+        "edit"
+      ],
+      "download_url": "https://archive.org/download/like-him...-animationmeme-bonnie-brawlstars-janet-brawlstarsgame-alightmotion-edit-720p/Like%20Him...%20%23animationmeme%20%23bonnie%20%23brawlstars%20%23janet%20%23brawlstarsgame%20%23alightmotion%20%23edit%20%28720p%29.ia.mp4",
+      "download_size": 3750132,
+      "download_allowed": true,
+      "game": "brawl",
+      "verdict": "uygun",
+      "reason": "CC0 / kamu malı",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "24-7-para-ti-animationmeme-bonnie-brawlstars-gunnie-gus-ship-alightmotion-edit",
+      "title": "24 7 Para Ti🗣️ #animationmeme #bonnie #brawlstars #gunnie #gus #ship #alightmotion #edit",
+      "page_url": "https://archive.org/details/24-7-para-ti-animationmeme-bonnie-brawlstars-gunnie-gus-ship-alightmotion-edit",
+      "author": "Katy :3",
+      "author_url": "",
+      "licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "duration": 17.16,
+      "description": "Credits to Katy :3 her channels: Youtube- https://www.youtube.com/@Max_rgxd Instagram - https://www.instagram.com/max_rgxd/ TikTok - https://www.tiktok.com/@katyowu3",
+      "tags": [
+        "animation meme",
+        "bonnie",
+        "brawl stars",
+        "gunnie",
+        "gus",
+        "ship",
+        "alight motion",
+        "edit"
+      ],
+      "download_url": "https://archive.org/download/24-7-para-ti-animationmeme-bonnie-brawlstars-gunnie-gus-ship-alightmotion-edit/24_7%20para%20ti%F0%9F%97%A3%EF%B8%8F%20%23animationmeme%20%23bonnie%20%23brawlstars%20%23gunnie%20%23gus%20%23ship%20%23alightmotion%20%23edit%20%281080p%29.ia.mp4",
+      "download_size": 3781357,
+      "download_allowed": true,
+      "game": "brawl",
+      "verdict": "uygun",
+      "reason": "CC0 / kamu malı",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "i-wanna-be-loved-dy-you-bonnie-and-grim-gusanimationmeme-bonnie-brawlstars-gunnie-ship-1080p",
+      "title": "I WANNA BE LOVED DY YOU🥀( Bonnie And Grim Gus)#animationmeme #bonnie #brawlstars #gunnie #ship ( 1080p)",
+      "page_url": "https://archive.org/details/i-wanna-be-loved-dy-you-bonnie-and-grim-gusanimationmeme-bonnie-brawlstars-gunnie-ship-1080p",
+      "author": "Katy :3",
+      "author_url": "",
+      "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "duration": 16.72,
+      "description": "Credits to Katy :3 her channels: Youtube- https://www.youtube.com/@Max_rgxd Instagram - https://www.instagram.com/max_rgxd/ TikTok - https://www.tiktok.com/@katyowu3",
+      "tags": [
+        "animation meme",
+        "bonnie",
+        "brawl stars",
+        "gunnie",
+        "ship"
+      ],
+      "download_url": "https://archive.org/download/i-wanna-be-loved-dy-you-bonnie-and-grim-gusanimationmeme-bonnie-brawlstars-gunnie-ship-1080p/I%20WANNA%20BE%20LOVED%20DY%20YOU%F0%9F%A5%80%28Bonnie%20and%20grim%20gus%29%23animationmeme%20%23bonnie%20%23brawlstars%20%23gunnie%20%23ship%20%281080p%29.ia.mp4",
+      "download_size": 3505544,
+      "download_allowed": true,
+      "game": "brawl",
+      "verdict": "uygun",
+      "reason": "CC0 / kamu malı",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "ssstik.io_inu_no_esa__1780245469153",
+      "title": "Shade and Gas’s dance",
+      "page_url": "https://archive.org/details/ssstik.io_inu_no_esa__1780245469153",
+      "author": "@inu_no_esa_",
+      "author_url": "",
+      "licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "duration": 12.45,
+      "description": "Shade and Gus’s dance ",
+      "tags": [
+        "brawlstars edit tiktok animation"
+      ],
+      "download_url": "https://archive.org/download/ssstik.io_inu_no_esa__1780245469153/ssstik.io_%40inu_no_esa__1780245469153.mp4",
+      "download_size": 1832938,
+      "download_allowed": true,
+      "game": "brawl",
+      "verdict": "uygun",
+      "reason": "CC0 / kamu malı",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "amo-el-gunnie-brawl-starsbrawlstars-animationmeme-ship-gunnie-gus-bonnie-720p",
+      "title": "Amo El GUNNIE!!( Brawl Stars)#brawlstars #animationmeme #ship #gunnie #gus #bonnie",
+      "page_url": "https://archive.org/details/amo-el-gunnie-brawl-starsbrawlstars-animationmeme-ship-gunnie-gus-bonnie-720p",
+      "author": "Katy :3",
+      "author_url": "",
+      "licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "duration": 15.09,
+      "description": "Credits to Katy :3 her channels: Youtube- https://www.youtube.com/@Max_rgxd Instagram - https://www.instagram.com/max_rgxd/ TikTok - https://www.tiktok.com/@katyowu3",
+      "tags": [
+        "brawl stars ,gus ,gunnie ,bonnie",
+        "gunnie",
+        "gus",
+        "bonnie"
+      ],
+      "download_url": "https://archive.org/download/amo-el-gunnie-brawl-starsbrawlstars-animationmeme-ship-gunnie-gus-bonnie-720p/amo%20el%20GUNNIE%21%21%28Brawl%20stars%29%23brawlstars%20%23animationmeme%20%23ship%20%23gunnie%20%23gus%20%23bonnie%20%28720p%29.ia.mp4",
+      "download_size": 2293745,
+      "download_allowed": true,
+      "game": "brawl",
+      "verdict": "uygun",
+      "reason": "CC0 / kamu malı",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "robot-kitty-animationmeme-brawlstars-kit-alightmotion-edit-brawlstarsgame-1080p",
+      "title": "Robot Kitty🥀 #animationmeme #brawlstars #kit #alightmotion #edit #brawlstarsgame ( 1080p)",
+      "page_url": "https://archive.org/details/robot-kitty-animationmeme-brawlstars-kit-alightmotion-edit-brawlstarsgame-1080p",
+      "author": "Katy :3",
+      "author_url": "",
+      "licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "duration": 57.08,
+      "description": "Credits to Katy :3 her channels: Youtube- https://www.youtube.com/@Max_rgxd Instagram - https://www.instagram.com/max_rgxd/ TikTok - https://www.tiktok.com/@katyowu3",
+      "tags": [
+        "animation meme",
+        "brawl stars",
+        "kit",
+        "alight motion",
+        "edit",
+        "brawl stars game"
+      ],
+      "download_url": "https://archive.org/download/robot-kitty-animationmeme-brawlstars-kit-alightmotion-edit-brawlstarsgame-1080p/Robot%20Kitty%F0%9F%A5%80%20%23animationmeme%20%23brawlstars%20%23kit%20%23alightmotion%20%23edit%20%23brawlstarsgame%20%281080p%29.ia.mp4",
+      "download_size": 13334201,
+      "download_allowed": true,
+      "game": "brawl",
+      "verdict": "uygun",
+      "reason": "CC0 / kamu malı",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "mobile-legends-tier-list",
+      "title": "Mobile Legends Tier List 2023 - Zathong",
+      "page_url": "https://archive.org/details/mobile-legends-tier-list",
+      "author": "zathong",
+      "author_url": "",
+      "licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "duration": 92.14,
+      "description": "Hey, I’m Zathong and i will update the Mobile Legends Tier List for 2023. I will help you choose the best heroes in the current meta and ranks every hero in Mobile Legends: Bang Bang from the least viable to the best in ranked games. S+ Tier: Xavier, Natalia, Benedetta, Granger, Brody, Paquito, Alice, Esmeralda, Wanwan, Diggie, Aulus, Floryn, Valentina, Aamon, Silvanna, Fredrinn, Joy, Arlott. S Tier: Chang’e, Chou, Selena, Jawhead, Khufra, Roger, Lancelot, Kagura, Tigreal, Bruno, Mathilda, Kaja,",
+      "tags": [
+        "mlbb",
+        "Mobile Legends"
+      ],
+      "download_url": "https://archive.org/download/mobile-legends-tier-list/Mobile%20Legends%20Tier%20List.mp4",
+      "download_size": 28319648,
+      "download_allowed": true,
+      "game": "mlbb",
+      "verdict": "uygun",
+      "reason": "CC0 / kamu malı",
+      "extra": {}
+    }
+  ],
+  "held": [
+    {
+      "provider": "peertube",
+      "id": "75c40bcb-bdec-46a0-8089-b44393eb0e6b",
+      "title": "Hacker e predatori su Roblox e Fortnite",
+      "page_url": "https://peertube.uno/videos/watch/75c40bcb-bdec-46a0-8089-b44393eb0e6b",
+      "author": "VociFeroci",
+      "author_url": "https://peertube.uno/accounts/vociferoci",
+      "licence": "Attribution - Share Alike",
+      "licence_url": "",
+      "duration": 660.0,
+      "description": "L’Evoluzione del gaming: Da semplice gioco a hub sociale\r\nIl panorama videoludico contemporaneo ha subito una metamorfosi radicale: piattaforme come Roblox, Minecraft e Fortnite non possono più essere considerate semplici software di intrattenimento, ma veri e propri \"luoghi di aggregazione virtuale\". In questi spazi, la componente ludica è spesso il pretesto per la socializzazione, la creazione di contenuti e la partecipazione a eventi globali.\r\n\r\n Comprendere questa evoluzione è di importanza ",
+      "tags": [
+        "Adescamento online",
+        "Cheat",
+        "Gamefication",
+        "Gaming",
+        "Grooming"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "roblox",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 2
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "eef6f4ea-0aba-4e23-aae6-74d14adedbb3",
+      "title": "DNHS-SanDiego-Ca: Roblox showcase (2026)",
+      "page_url": "https://video.igem.org/videos/watch/eef6f4ea-0aba-4e23-aae6-74d14adedbb3",
+      "author": "iGEM Teams",
+      "author_url": "https://video.igem.org/accounts/igem_teams",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 30.0,
+      "description": "This video showcases our iGEM Roblox game, where players explore an underwater world, protect coral reefs from environmental threats, and learn about marine conservation through interactive gameplay. The game combines education and entertainment t...",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "roblox",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "3cf9a914-bc37-459a-98bf-720b3bf53059",
+      "title": "3D Inhalte mit KI in Roblox erstellen",
+      "page_url": "https://peertube.bildung-ekhn.de/videos/watch/3cf9a914-bc37-459a-98bf-720b3bf53059",
+      "author": "ZBG - Digitale Transformation | Peertube",
+      "author_url": "https://peertube.bildung-ekhn.de/accounts/fachbereich.ebfb",
+      "licence": "Attribution - Share Alike",
+      "licence_url": "",
+      "duration": 683.0,
+      "description": "David präsentiert in seinem Vortrag \"3D Inhalte mit KI in Roblox erstellen\" eine Einführung in die Welt von Roblox und wie KI in diesem Zusammenhang integriert werden kann. Obwohl David selbst kein Experte für Spielewelten ist, teilt er seine Erfa...",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "roblox",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 2
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "4598f110-75e5-4c69-b5bf-33361e11b48a",
+      "title": "Punch the Nerd – Trailer 1 | Bald auf Roblox! 👊🤓",
+      "page_url": "https://virtual-girls-are.definitely-for.me/videos/watch/4598f110-75e5-4c69-b5bf-33361e11b48a",
+      "author": "GalaxyFox",
+      "author_url": "https://virtual-girls-are.definitely-for.me/accounts/galaxyfox",
+      "licence": "CC BY 4.0",
+      "licence_url": "",
+      "duration": 38.0,
+      "description": "Dieser Nerd hat es so gewollt… 👊\n\nIn „Punch the Nerd“ trainierst du an Boxsäcken, wirst immer stärker und schlägst den Nerd so weit wie möglich – bis zu 6.000 Meter!\n\n🌍 6 Welten: Grünes Tal, Wüstenkönigreich, Eisinsel, Lavakönigreich, Galaxie-We...",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "roblox",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "1bee0094-883f-4428-9f46-b1a2790eace1",
+      "title": "digital circus if they were BEES!",
+      "page_url": "https://peertube.wtf/videos/watch/1bee0094-883f-4428-9f46-b1a2790eace1",
+      "author": "NiiceSpiice",
+      "author_url": "https://peertube.wtf/accounts/nicespice",
+      "licence": "Attribution - Share Alike",
+      "licence_url": "",
+      "duration": 198.0,
+      "description": "vaguely linking the cast of hit indie animated show \"The Amazing Digital Circus\" to bees and/or other objects in hit indie roblox video game \"Bee Swarm Simulator\" for no apparent reason aside from the fact 2 hyperfixations aligned on one fateful day earlier this spring. thats it. classic niicespiice fun for the whole family\r\nalso what style of video is this. list??? windows movie maker slideshow 2000s parody core???",
+      "tags": [
+        "beeswarm",
+        "bss",
+        "digitalcircus",
+        "roblox",
+        "tadc"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "roblox",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 2
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "59b1f368-e596-4efc-b2ff-af42b614fc78",
+      "title": "Hytale but...",
+      "page_url": "https://exquisite.tube/videos/watch/59b1f368-e596-4efc-b2ff-af42b614fc78",
+      "author": "ridiche",
+      "author_url": "https://exquisite.tube/accounts/ridiche",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 497.0,
+      "description": "Yeah I kinda ran out of ideas\r\nFeel free to comment your ideas!!!!\r\n@OofCinema's video: https://youtu.be/TXFR3KZpTpM\r\n\r\nCredits at 7:07\r\n\r\nyt pls increase shorts length pls pls pretty please!@!!",
+      "tags": [
+        "Cart Ride Around Nothing",
+        "Hytale",
+        "Roblox",
+        "memes"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "roblox",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "f7624dc3-5e99-4ea1-a34b-6820d4c10f4a",
+      "title": "minecraft",
+      "page_url": "https://diode.zone/videos/watch/f7624dc3-5e99-4ea1-a34b-6820d4c10f4a",
+      "author": "leon cullen",
+      "author_url": "https://diode.zone/accounts/leon_cullen",
+      "licence": "Attribution - Share Alike",
+      "licence_url": "",
+      "duration": 404.0,
+      "description": "building a tree house in Minecraft season 1 ep,1",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 2
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "3023a1b3-2b51-4f22-9a59-c020379150f7",
+      "title": "Single-player Minecraft, Episode 4: Mapping & surveying",
+      "page_url": "https://makertube.net/videos/watch/3023a1b3-2b51-4f22-9a59-c020379150f7",
+      "author": "dragfyre",
+      "author_url": "https://makertube.net/accounts/dragfyre",
+      "licence": "Attribution - Share Alike",
+      "licence_url": "",
+      "duration": 3350.0,
+      "description": "In this episode, we test out DynMap on our fourteen-year-old single-player world, which is newly running on a Bukkit server. We check out some recent additions, and then go out for a sightseeing trip around the world to witness the chunkiest and most discontinuous chunks you've ever seen.\r\n\r\n🎶 Music: 🎶\r\n\r\n#Funkwhale playlist: https://tanukitunes.com/library/playlists/149",
+      "tags": [
+        "Minecraft"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 2
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "31fed7b3-fa5c-42d1-a854-2a848cbd913f",
+      "title": "Blowing Up Stuff in Minecraft",
+      "page_url": "https://makertube.net/videos/watch/31fed7b3-fa5c-42d1-a854-2a848cbd913f",
+      "author": "Jane Vandegriff",
+      "author_url": "https://makertube.net/accounts/jjvan",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 231.0,
+      "description": "Originally posted on YouTube on 2014/11/24: https://www.youtube.com/watch?v=IfyiblUCln4\r\n\r\nWe decided to go back on our old server and blow up everyone's stuff for fun. (We made a backup of the world first.)",
+      "tags": [
+        "minecraft"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "a0535320-c2e7-4534-82e8-7ba8f386ac68",
+      "title": "Introducing the Blip Minecraft Mod",
+      "page_url": "https://video.macver.org/videos/watch/a0535320-c2e7-4534-82e8-7ba8f386ac68",
+      "author": "Bog",
+      "author_url": "https://video.macver.org/accounts/bog",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 212.0,
+      "description": "Blip is a FabricMC mod for Minecraft that adds a fast and easy fuzzy-search item grabber. \r\n\r\nhttps://github.com/BogTheMudWing/Blip\r\nhttps://modrinth.com/mod/blip\r\n\r\nThis video is licensed under the Creative Commons Attribution 4.0 International l...",
+      "tags": [
+        "minecraft"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "ad827687-c4e6-48c6-b941-8b725500a91e",
+      "title": "I made Pyrrhia in Minecraft",
+      "page_url": "https://video.macver.org/videos/watch/ad827687-c4e6-48c6-b941-8b725500a91e",
+      "author": "Bog",
+      "author_url": "https://video.macver.org/accounts/bog",
+      "licence": "Attribution - Share Alike",
+      "licence_url": "",
+      "duration": 958.0,
+      "description": "Wings of Fire: The New World Minecraft Server\r\nWebpage: https://www.woftnw.org\r\nDiscord (must be 13 or older): https://discord.woftnw.org\r\n\r\n*You can also watch this video on [YouTube](https://youtu.be/GEzV9R-k6-g).*",
+      "tags": [
+        "minecraft"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 2
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "0cd87f63-ae1f-4b5f-8591-b34c8d256b1c",
+      "title": "Minecraft sheep stuck in a tree!?",
+      "page_url": "https://peertube.naln1.ca/videos/watch/0cd87f63-ae1f-4b5f-8591-b34c8d256b1c",
+      "author": "Lucy Havok",
+      "author_url": "https://peertube.naln1.ca/accounts/naln1",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 68.0,
+      "description": "How did they get there?",
+      "tags": [
+        "Minecraft"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "bf202c93-4155-464b-9e44-12f9c4ec488e",
+      "title": "Minecraft 1",
+      "page_url": "https://diode.zone/videos/watch/bf202c93-4155-464b-9e44-12f9c4ec488e",
+      "author": "nyárð",
+      "author_url": "https://diode.zone/accounts/blacfell",
+      "licence": "Attribution - Share Alike",
+      "licence_url": "",
+      "duration": 3341.0,
+      "description": "nyárð does minecraft 1.16.5",
+      "tags": [
+        "gaming",
+        "lets play",
+        "minecraft"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 2
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "62304972-212d-4ad1-8de7-a5fa99dd3534",
+      "title": "Minecraft Better Than Adventure #1: Getting Started",
+      "page_url": "https://peertube.linuxrocks.online/videos/watch/62304972-212d-4ad1-8de7-a5fa99dd3534",
+      "author": "mounderfod",
+      "author_url": "https://peertube.linuxrocks.online/accounts/mounderfod_",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "",
+      "duration": 1650.0,
+      "description": "Today we start a new adventure in the Better Than Adventure mod for Minecraft b1.7.3!\r\nStarhop server: https://starhop.eu/",
+      "tags": [
+        "better than adventure",
+        "gaming",
+        "minecraft",
+        "minecraft beta",
+        "mounderfod"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 2
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "4fa89d84-e939-4673-ba0a-9386a1ca7510",
+      "title": "Minecraft 4",
+      "page_url": "https://diode.zone/videos/watch/4fa89d84-e939-4673-ba0a-9386a1ca7510",
+      "author": "nyárð",
+      "author_url": "https://diode.zone/accounts/blacfell",
+      "licence": "Attribution - Share Alike",
+      "licence_url": "",
+      "duration": 2923.0,
+      "description": "mfisdkjcj craft. :3",
+      "tags": [
+        "lets play",
+        "minecraft"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 2
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "0bf3d130-64c1-4bb3-b225-684229449c58",
+      "title": "Minecraft 2",
+      "page_url": "https://diode.zone/videos/watch/0bf3d130-64c1-4bb3-b225-684229449c58",
+      "author": "nyárð",
+      "author_url": "https://diode.zone/accounts/blacfell",
+      "licence": "Attribution - Share Alike",
+      "licence_url": "",
+      "duration": 3262.0,
+      "description": "",
+      "tags": [
+        "gaming",
+        "lets play",
+        "minecraft"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 2
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "83ca05c3-d6ba-4820-af44-64b6b5d73351",
+      "title": "Minecraft 3",
+      "page_url": "https://diode.zone/videos/watch/83ca05c3-d6ba-4820-af44-64b6b5d73351",
+      "author": "nyárð",
+      "author_url": "https://diode.zone/accounts/blacfell",
+      "licence": "Attribution - Share Alike",
+      "licence_url": "",
+      "duration": 3445.0,
+      "description": "",
+      "tags": [
+        "gaming",
+        "lets play",
+        "minecraft"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 2
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "bddb6751-ca25-4c4c-879b-975ffd620c9d",
+      "title": "MINECRAFT HARDCORE - PRT 1",
+      "page_url": "https://video.hardlimit.com/videos/watch/bddb6751-ca25-4c4c-879b-975ffd620c9d",
+      "author": "648",
+      "author_url": "https://video.hardlimit.com/accounts/648legends",
+      "licence": "Public Domain Dedication",
+      "licence_url": "",
+      "duration": 1725.0,
+      "description": ":))",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 7
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "5b818765-4ba1-48f8-94aa-f07a0469b2f9",
+      "title": "Minecraft: 1.20.1 + Prism Launcher + Mods + Shaders",
+      "page_url": "https://peertube.eus/videos/watch/5b818765-4ba1-48f8-94aa-f07a0469b2f9",
+      "author": "zital",
+      "author_url": "https://peertube.eus/accounts/zital",
+      "licence": "Attribution - Share Alike",
+      "licence_url": "",
+      "duration": 514.0,
+      "description": "Prism launcher:\r\nhttps://prismlauncher.org/download/linux/\r\n\r\nDebian gnu/linux dependentzidxek:\r\napt-get install openjdk-17-jre openjdk-17-jre-headless\r\n\r\nWindows-en Java 17 instalatuteko:\r\nhttps://download.oracle.com/java/17/latest/jdk-17_windows...",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 2
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "fda3b7a6-c2fd-49cf-9adb-fad1bcd8d642",
+      "title": "【Minecraft】エンドラRTA ( Any% Glitchless 1.16.1 Random Seed ) 1:45:35",
+      "page_url": "https://fedimovie.com/videos/watch/fda3b7a6-c2fd-49cf-9adb-fad1bcd8d642",
+      "author": "kkcake",
+      "author_url": "https://fedimovie.com/accounts/kkcake",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 6400.0,
+      "description": "初完走したので\r\n速くはない",
+      "tags": [
+        "Minecraft",
+        "RTA"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "5d6cd191-fdee-41e9-8315-9aa7ea84db54",
+      "title": "Diamonds on Day 1 - Episode 1 - Minecraft Survival Series",
+      "page_url": "https://peertube.linuxrocks.online/videos/watch/5d6cd191-fdee-41e9-8315-9aa7ea84db54",
+      "author": "OrbitalMartian",
+      "author_url": "https://peertube.linuxrocks.online/accounts/orbitalmartian",
+      "licence": "CC BY 4.0",
+      "licence_url": "",
+      "duration": 1848.0,
+      "description": "Today, I played some Minecraft with the start of my survival series. Day 1 and already got diamonds.\r\n\r\nCheck out my website: https://orbitalmartian.vercel.app/",
+      "tags": [
+        "Minecraft",
+        "Minecraft Survival",
+        "OrbitalMartian",
+        "Series",
+        "Survival"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "5d811449-fff6-4d6e-8421-45085fd8f69c",
+      "title": "Minecraft OpenComputers Drone Example 210823",
+      "page_url": "https://lostpod.space/videos/watch/5d811449-fff6-4d6e-8421-45085fd8f69c",
+      "author": "musickiller",
+      "author_url": "https://lostpod.space/accounts/musickiller",
+      "licence": "Public Domain Dedication",
+      "licence_url": "",
+      "duration": 198.0,
+      "description": "Drone action example in Minecraft for my brother.",
+      "tags": [
+        "gaming",
+        "minecraft"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 7
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "ec4bff0f-98c3-4cce-821c-2e5d0df8eb4c",
+      "title": "マイクラのMODを超簡単に入れる裏技が凄すぎた…【Minecraft】【Prism　Launcher】",
+      "page_url": "https://fedimovie.com/videos/watch/ec4bff0f-98c3-4cce-821c-2e5d0df8eb4c",
+      "author": "sxuaern",
+      "author_url": "https://fedimovie.com/accounts/saenkun",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 45.0,
+      "description": "このチャンネルでは、以下の素材またはサービスを利用して動画を制作しています。\r\n（素材が使用されていない場合もあります）\r\nBGM:\r\n・DOVA-SYNDROME\r\n・MusMus (watson様)\r\n・GT-K SOUND（GT-K様）",
+      "tags": [
+        "Minecraft",
+        "マイクラ",
+        "ランチャー"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "e5c9857b-5e4c-4b42-8a39-2d61157e0124",
+      "title": "MINECRAFT expliqué par Célestin et Téo",
+      "page_url": "https://tube-arts-lettres-sciences-humaines.apps.education.fr/videos/watch/e5c9857b-5e4c-4b42-8a39-2d61157e0124",
+      "author": "ce.13e_clg_rene_seyssaud_st_chamas",
+      "author_url": "https://tube-arts-lettres-sciences-humaines.apps.education.fr/accounts/ce.13e_clg_rene_seyssaud_st_chamas",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 144.0,
+      "description": "",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "43bf2b15-27c6-4602-af01-96d7aa9be57f",
+      "title": "Minecraft | Let's Tour My World (No Mods) 3: With A Vengeance",
+      "page_url": "https://video.infosec.exchange/videos/watch/43bf2b15-27c6-4602-af01-96d7aa9be57f",
+      "author": "CMDR Nova",
+      "author_url": "https://video.infosec.exchange/accounts/cmdr_nova",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 530.0,
+      "description": "So, I had this seed and parts of this base in vanilla Minecraft, but was playing most of it heavily modded. Suffice to say, the mods kind of broke, and I can no longer shoot arrows at certain enemies, and there are ghost blocks everywhere, wherein, if my head heads them, I go blind temporarily (as if I'm near a Warden). I believe that last bit is due to me using a warp command in order to escape a Warden.\r\n\r\nNever-the-less! I loaded up the same world un-modded in Vanilla, and rebuilt everything ",
+      "tags": [
+        "gaming",
+        "minecraft"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "b8ece185-aa35-4c4e-912e-da96ed458ba0",
+      "title": "Minecraft | Let's Tour My Base Again!",
+      "page_url": "https://video.infosec.exchange/videos/watch/b8ece185-aa35-4c4e-912e-da96ed458ba0",
+      "author": "CMDR Nova",
+      "author_url": "https://video.infosec.exchange/accounts/cmdr_nova",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 256.0,
+      "description": "It's been a little bit since the last time I showed my base off. This is still on Java, with about 150-160 different mods, and this is how my base has come along, in regard to things I've discovered and done. But ... something strange happens at the end?",
+      "tags": [
+        "gaming",
+        "minecraft"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "c61ff7a5-00e2-4e2a-8d6f-73b8aa80b412",
+      "title": "The Forbidden Minecraft Wii Port That Actually Works",
+      "page_url": "https://tube.devwithzachary.com/videos/watch/c61ff7a5-00e2-4e2a-8d6f-73b8aa80b412",
+      "author": "DevWithZachary",
+      "author_url": "https://tube.devwithzachary.com/accounts/zachary",
+      "licence": "Attribution - Share Alike",
+      "licence_url": "",
+      "duration": 641.0,
+      "description": "Can a console from 2006 with just 88MB of main memory actually handle a proper game of Minecraft? Today we are firing up the Nintendo Wii to test out OptiCraft Heritage Edition, an impressive homebrew project that brings the classic blocky survival experience to Nintendo's motion-controlled hardware.\r\n\r\nSpecifically, we are looking at the port developed by @OptiProjects, and it runs surprisingly well on the Wii! From world generation and crafting with the Nunchuk to building a classic oak plank ",
+      "tags": [
+        "Minecraft",
+        "NintendoWii",
+        "OptiCraft",
+        "RetroGaming",
+        "WiiHomebrew"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 2
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "976be810-8b23-4b5e-81b3-8547adc1a219",
+      "title": "Horizon: Minecraft Rust Edition (nightly fdc87ae) - Steam Deck",
+      "page_url": "https://video.hardlimit.com/videos/watch/976be810-8b23-4b5e-81b3-8547adc1a219",
+      "author": "R4lPh",
+      "author_url": "https://video.hardlimit.com/accounts/r4lph",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 5801.0,
+      "description": "",
+      "tags": [
+        "Minecraft",
+        "Minecraft: Java Edition 26.3",
+        "Minecraft Rust Edition",
+        "Steam Deck"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "b444e27a-f3cb-4d5c-ac64-3f52f6407d5c",
+      "title": "Minecraft | Escape the jungle, to chill to",
+      "page_url": "https://video.infosec.exchange/videos/watch/b444e27a-f3cb-4d5c-ac64-3f52f6407d5c",
+      "author": "CMDR Nova",
+      "author_url": "https://video.infosec.exchange/accounts/cmdr_nova",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 1054.0,
+      "description": "I generated a new world in Minecraft (with all the mods I'm using, mind you), and I found myself lost in an never-ending jungle, and I wanted to film my escape (I really don't like the jungle biome)\r\n\r\nGot a little scared here and there. Walked into a tower and my light started flickering, that was a nope nope nope.\r\n\r\nThen I almost got blown to pieces!",
+      "tags": [
+        "gaming",
+        "minecraft"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "473f13be-684a-4721-a37b-90ca0e828059",
+      "title": "Minecraft #001 - Der Neuanfang [HD+] Let's Play Minecraft",
+      "page_url": "https://tube.sp-codes.de/videos/watch/473f13be-684a-4721-a37b-90ca0e828059",
+      "author": "JonathanKla",
+      "author_url": "https://tube.sp-codes.de/accounts/jonathankla",
+      "licence": "Attribution - Share Alike",
+      "licence_url": "",
+      "duration": 1202.0,
+      "description": "Moin und Hallo hier ist ein altes Minecraft LP von mir.\r\nIch wünsche euch viel Spaß damit",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 2
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "6640c3d9-b781-401a-b923-b93227237665",
+      "title": "World tour - Lody Vanillowe #0 (Minecraft Survival Multiplayer)",
+      "page_url": "https://vids.stary.pc.pl/videos/watch/6640c3d9-b781-401a-b923-b93227237665",
+      "author": "Grzesiek11",
+      "author_url": "https://vids.stary.pc.pl/accounts/grzesiek11",
+      "licence": "Attribution - Share Alike",
+      "licence_url": "",
+      "duration": 1157.0,
+      "description": "Hej, jestem Grzesiek11! Uff, pierwszy raz od dawna. Rozpoczynam nową serię na serwerze Lody Vanillowe, gdzie grałem ze znajomymi od roku. Jest to, jak nazwa wskazuje, serwer Vanilla. Naszym celem jest osiągnięcie jak najwięcej w Minecrafcie.\n\nMiałem sporo więcej materiału, ale postanowiłem skrócić go o mniej istotne rzeczy - i tak filmik jest znacznie za długi jak na odcinek 0.\n\n**O serii**\nLody Vanillowe to serwer SMP (Survival Multiplayer, czyli Wieloosobowe Przetrwanie) na którym gramy ze zna",
+      "tags": [
+        "minecraft",
+        "smp",
+        "survival",
+        "vanilla",
+        "world tour"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 2
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "71535276-5d27-4504-baf7-b55d08a569cd",
+      "title": "MineCraft | PenguinCraft Server | 2D Quarry Machine",
+      "page_url": "https://video.hardlimit.com/videos/watch/71535276-5d27-4504-baf7-b55d08a569cd",
+      "author": "tookys",
+      "author_url": "https://video.hardlimit.com/accounts/tookys_",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 414.0,
+      "description": "18 hour timelapse of running a 2D quarry machine in our servers industrial district.\r\n\r\nWe are trying to clear out the deepslate under the glass floor we laid before the 1.17 update lowered the bedrock. \r\n\r\nSorry the video is a little janky, the r...",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "bbe43af4-fc0b-4725-aa8a-704b815e3428",
+      "title": "My Minecraft Base Showcase",
+      "page_url": "https://video.hardlimit.com/videos/watch/bbe43af4-fc0b-4725-aa8a-704b815e3428",
+      "author": "Yann",
+      "author_url": "https://video.hardlimit.com/accounts/skyward",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 178.0,
+      "description": "A quick and dirty showcase of my base that I have been working on over the past few weeks in a personal Minecraft survival world. It is still quite incomplete but is already looking very nice.\r\nMusic Used:\r\nForgotten Land by Doxent Zsigmond (c) co...",
+      "tags": [
+        "Minecraft",
+        "minecraft shaders",
+        "mods"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "52bc25a9-cf27-497e-aa1d-d1c88a4bec0e",
+      "title": "Minecraft zerbitzariaren itxiera ekitaldia",
+      "page_url": "https://peertube.eus/videos/watch/52bc25a9-cf27-497e-aa1d-d1c88a4bec0e",
+      "author": "Game Erauntsia",
+      "author_url": "https://peertube.eus/accounts/gamerauntsia",
+      "licence": "Attribution - Share Alike",
+      "licence_url": "",
+      "duration": 6275.0,
+      "description": "Game Erauntsiako hirugarren Minecraft zerbitzaria ixteko garaia heldu da.",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 2
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "cd811453-9f85-4b00-9f7b-d3072936260b",
+      "title": "Fortnite",
+      "page_url": "https://tube-action-educative.apps.education.fr/videos/watch/cd811453-9f85-4b00-9f7b-d3072936260b",
+      "author": "Radio Petit Prince",
+      "author_url": "https://tube-action-educative.apps.education.fr/accounts/ctournie",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 87.0,
+      "description": "Enzo et Valentin présentent Fortnite\r\n\r\nCrédit sonore : \r\nTitre:  Desire\r\nAuteur: Markvard\r\nSource: https://soundcloud.com/markvard\r\nLicence: https://creativecommons.org/licenses/by/3.0/deed.fr\r\nTéléchargement: https://www.auboutdufil.com",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "fortnite",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "ac6f06c0-6d76-4645-bbe7-8f7d7c78a1c2",
+      "title": "Fortnite: Stream vom 01.05.2025",
+      "page_url": "https://clip.place/videos/watch/ac6f06c0-6d76-4645-bbe7-8f7d7c78a1c2",
+      "author": "TrainDriver",
+      "author_url": "https://clip.place/accounts/traindriver",
+      "licence": "Public Domain Dedication",
+      "licence_url": "",
+      "duration": 3600.0,
+      "description": "",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "fortnite",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 7
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "f82925a3-eb46-4f90-a77b-e98bb6800df1",
+      "title": "Fortnite Reload Solo High Kill+Mythic Mida's Drum Gun!!!",
+      "page_url": "https://clip.place/videos/watch/f82925a3-eb46-4f90-a77b-e98bb6800df1",
+      "author": "TrainDriver",
+      "author_url": "https://clip.place/accounts/traindriver",
+      "licence": "Public Domain Dedication",
+      "licence_url": "",
+      "duration": 731.0,
+      "description": "",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "fortnite",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 7
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "03aea9a6-a5d5-4047-b88f-ab2e596723ac",
+      "title": "Fortnite | Gameplay | Partida Recarga Sin construcción",
+      "page_url": "https://video.hardlimit.com/videos/watch/03aea9a6-a5d5-4047-b88f-ab2e596723ac",
+      "author": "Jean Abraham",
+      "author_url": "https://video.hardlimit.com/accounts/jean_abraham",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 291.0,
+      "description": "**Fortnite Gameplay Partida recarga sin construcción**\r\n\r\nUna partida de clasificatoria en recarga. Se utilizo el *sistema de repeticiones de Fortnite*.\r\n",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "fortnite",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "e12660a5-e454-434c-a52c-6513e6450d24",
+      "title": "Fortnite Reload Solo High Kill+Crown Win",
+      "page_url": "https://clip.place/videos/watch/e12660a5-e454-434c-a52c-6513e6450d24",
+      "author": "TrainDriver",
+      "author_url": "https://clip.place/accounts/traindriver",
+      "licence": "Public Domain Dedication",
+      "licence_url": "",
+      "duration": 831.0,
+      "description": "",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "fortnite",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 7
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "98c49428-dd4e-4fb8-9778-bddf7ef94de0",
+      "title": "Fortnite: Epischer Dou Sieg",
+      "page_url": "https://clip.place/videos/watch/98c49428-dd4e-4fb8-9778-bddf7ef94de0",
+      "author": "TrainDriver",
+      "author_url": "https://clip.place/accounts/traindriver",
+      "licence": "Public Domain Dedication",
+      "licence_url": "",
+      "duration": 1376.0,
+      "description": "",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "fortnite",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 7
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "904504e6-3b62-4240-a7ac-22dd9f577312",
+      "title": "fortnite gameplay short video",
+      "page_url": "https://blurt.media/videos/watch/904504e6-3b62-4240-a7ac-22dd9f577312",
+      "author": "Matthieu Noel",
+      "author_url": "https://blurt.media/accounts/matthieu_noel",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 49.0,
+      "description": "",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "fortnite",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "f7148d93-0ea4-40ea-8de1-7a9dda3703ab",
+      "title": "fortnite battle pass vocoder remix",
+      "page_url": "https://makertube.net/videos/watch/f7148d93-0ea4-40ea-8de1-7a9dda3703ab",
+      "author": "Jane Vandegriff",
+      "author_url": "https://makertube.net/accounts/jjvan",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 101.0,
+      "description": "LYRICS [Vocoded are in brackets]\r\n\r\nFortnite Battle Pass\r\nI just shit, out my ass\r\nBooting up my PC\r\nCuz I need need\r\nTo get that Fortnite Battle Pass\r\nI like\r\n\r\nFortnite Battle Pass\r\nI just shit, out my ass\r\nBooting up my PC\r\nCuz I need need\r\nTo get that Fortnite Battle Pass\r\nI like\r\n\r\nFortnite Battle Pass\r\nI just shit, out my ass\r\nBooting up my PC\r\nCuz I need need\r\nTo get that Fortnite Battle Pass\r\nI like\r\n\r\nFortnite Battle Pass [Fortnite Battle Pass]\r\n[I just shit, out my ass]\r\n[Booting up my",
+      "tags": [
+        "comedy",
+        "meme",
+        "music"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "fortnite",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "66133491-3759-43d9-9ae0-de9435e3cceb",
+      "title": "Fortnite solo match 7 kills  gameplay",
+      "page_url": "https://blurt.media/videos/watch/66133491-3759-43d9-9ae0-de9435e3cceb",
+      "author": "Matthieu Noel",
+      "author_url": "https://blurt.media/accounts/matthieu_noel",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 626.0,
+      "description": "\r\n\r\nHello gaming enthusiasts! If you love excitement and challenges there’s no doubt that Fortnite is the game that will take you on an unforgettable adventure In my latest match I managed to eliminate 7 opponents and it was an experience full of thrill and excitement from the very first moment.\r\n\r\nOne of the most important aspects of the game is choosing the right weapon for each encounter During the match I used the Assault Rifle and the Compact SMG each with its own strengths and weaknesses.\r",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "fortnite",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "4ab74952-23cc-47e4-ad2d-1c88514be7bf",
+      "title": "Gameplay Fortnite 7 kills  (English/Spanish)",
+      "page_url": "https://blurt.media/videos/watch/4ab74952-23cc-47e4-ad2d-1c88514be7bf",
+      "author": "Matthieu Noel",
+      "author_url": "https://blurt.media/accounts/matthieu_noel",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 309.0,
+      "description": "\r\n\r\n## 🇬🇧 English\r\n\r\nHello **Blurt Media community** I hope you all had a great weekend.  \r\nToday I’m sharing an exciting **Fortnite** match with you where I managed to eliminate **7 enemies**.\r\n\r\nHonestly the match wasn’t easy at all and I’m still struggling to pinpoint enemy locations during combat. Most of the time, I rely on gunfire indicators to track opponents but the real problem starts when multiple players start shooting at the same time Several indicators appear at once which causes co",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "fortnite",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "98265842-179d-426f-ba0c-975f1e898d30",
+      "title": "Best Fortnite Battle | 6 Kills  Solo Gameplay / (English/Spanish)",
+      "page_url": "https://blurt.media/videos/watch/98265842-179d-426f-ba0c-975f1e898d30",
+      "author": "Matthieu Noel",
+      "author_url": "https://blurt.media/accounts/matthieu_noel",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 253.0,
+      "description": "\r\nHello again Blurt Gaming! I hope you’re all doing well and having a great day.\r\n\r\nI’ve been away from posting for a while due to a busy work schedule and I didn’t have enough time to share my Fortnite adventures But today I’m back with a match t...",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "fortnite",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "3ac59c31-ee5b-41ee-87f5-2a225d598448",
+      "title": "Best Gameplay 10 kills Fortnite",
+      "page_url": "https://blurt.media/videos/watch/3ac59c31-ee5b-41ee-87f5-2a225d598448",
+      "author": "Matthieu Noel",
+      "author_url": "https://blurt.media/accounts/matthieu_noel",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 903.0,
+      "description": "Hello this is my first video on blurt.media I hope you like it I fought fiercely to win the match and I actually did. I managed to eliminate 10 enemies in Fortnite which is not easy at all I wasn’t hiding I was actively searching for enemies everywhere The problem is that I often hear gunshots but don’t know where the enemy is coming from If you know how to locate the source of gunfire, let me know in the comments Enjoy watching! 🎮🔥\r\n",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "fortnite",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "70113788-7f02-411b-8507-502df3b5ed8b",
+      "title": "Jak v mobilním Fortnite povolit stahování HD textur skrze mobilní data?",
+      "page_url": "https://peertube.arch-linux.cz/videos/watch/70113788-7f02-411b-8507-502df3b5ed8b",
+      "author": "infoek",
+      "author_url": "https://peertube.arch-linux.cz/accounts/infoek",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 19.0,
+      "description": "https://infoek.cz/mobilni-fortnite-nefunguje-ve-vyssi-kvalite-reseni-je-snadne-2025/",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "fortnite",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "37303a69-ef29-4ff4-b3ce-68baf9ae4257",
+      "title": "13 kills solo gameplay  Fortnite  (English/Spanish)",
+      "page_url": "https://blurt.media/videos/watch/37303a69-ef29-4ff4-b3ce-68baf9ae4257",
+      "author": "Matthieu Noel",
+      "author_url": "https://blurt.media/accounts/matthieu_noel",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 280.0,
+      "description": "Hello again Blurt Gaming community I hope you are all doing well.\r\nToday I would like to share a special experience in Fortnite.\r\nDuring this match I managed to eliminate 13 enemies Some encounters were quick and decisive while others required pat...",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "fortnite",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "c1ae62e5-b0ba-401f-9b13-ba547d8fc7d6",
+      "title": "Without This Fortnite Wouldn't Exist",
+      "page_url": "https://tv.404again.com/videos/watch/c1ae62e5-b0ba-401f-9b13-ba547d8fc7d6",
+      "author": "Dave",
+      "author_url": "https://tv.404again.com/accounts/dave",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 175.0,
+      "description": "Learn back-end development - https://www.boot.dev",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "fortnite",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "5750731b-2e87-4acb-860c-4fad29f754c2",
+      "title": "11 kills Fortnite solo gameplay (English/Spanish)",
+      "page_url": "https://blurt.media/videos/watch/5750731b-2e87-4acb-860c-4fad29f754c2",
+      "author": "Matthieu Noel",
+      "author_url": "https://blurt.media/accounts/matthieu_noel",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 267.0,
+      "description": "Hello again Blurt Gaming community I hope you are all doing well.\r\n\r\nToday I would like to share a special Fortnite match in which I managed to eliminate 11 enemies and secure the victory in the end It was a challenging match from the very first m...",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "fortnite",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "cc85cded-207d-4fdc-bbd8-124fa8dc4536",
+      "title": "5 Kills Solo Gameplay Fortnite Battle",
+      "page_url": "https://blurt.media/videos/watch/cc85cded-207d-4fdc-bbd8-124fa8dc4536",
+      "author": "Matthieu Noel",
+      "author_url": "https://blurt.media/accounts/matthieu_noel",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 250.0,
+      "description": "\r\n\r\nHello again Blurt Gaming! I hope you’re all doing well and having a great day Today I’m sharing a match that was full of excitement and intensity in Fortnite In this match I managed to take down 5 enemies and secure the final victory but the n...",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "fortnite",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "1c6b55e3-c0e1-4fc1-88db-e6c89a41e737",
+      "title": "Epic Chaos in Fortnite (English/Spanish)",
+      "page_url": "https://blurt.media/videos/watch/1c6b55e3-c0e1-4fc1-88db-e6c89a41e737",
+      "author": "Matthieu Noel",
+      "author_url": "https://blurt.media/accounts/matthieu_noel",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 254.0,
+      "description": "\r\nHello Blurt Gaming community This match was pure chaos from start to finish I landed in a crowded area where everyone was fighting for survival From the first seconds I knew this game was going to be something special.\r\n\r\nWith quick reactions an...",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "fortnite",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "1ad0ae72-19f5-4a98-89a8-0c33d547fc53",
+      "title": "Full Gameplay Fortnite 7 kills (English/Spanish)",
+      "page_url": "https://blurt.media/videos/watch/1ad0ae72-19f5-4a98-89a8-0c33d547fc53",
+      "author": "Matthieu Noel",
+      "author_url": "https://blurt.media/accounts/matthieu_noel",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 285.0,
+      "description": "\r\n\r\nHello Blurt Gaming community Today’s clip is all about strategy speed and a bit of luck. In this match I dropped into a hot zone and had to fight from the very first minute. The pressure was real and every move counted\r\nI ended the game with 7 eliminations each one harder than the last The map was full of chaos builds everywhere and enemies trying to trap me from all sides—but I stayed focused and played smart until the end.\r\n\r\nThis match shows how important timing and positioning are in For",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "fortnite",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "3d81f295-b3cc-4938-97f6-e93b1ffaa5e5",
+      "title": "Kernel Hearts - Official Release Date and Fortnite Outfit Reveal Trailer",
+      "page_url": "https://makertube.net/videos/watch/3d81f295-b3cc-4938-97f6-e93b1ffaa5e5",
+      "author": "alessandro",
+      "author_url": "https://makertube.net/accounts/alessandro",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 136.0,
+      "description": "Gather your allies. Eliminate Angels. Transform into a Magical Girl. Slay god. Kernel Hearts gets a new trailer showcasing gameplay and a release date. Watch the latest Kernel Hearts trailer for this upcoming multiplayer co-op roguelike action RPG about four magical girls and their attempt to save a world that's drowning in ashes. Kernel Hearts will be available on PC (Epic Games Store and Steam), Nintendo Switch 2, PlayStation 5 (PS5), and Xbox Series X/S on September 17, 2026. The trailer also",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "fortnite",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "de54f875-94de-4484-b1ef-32974705ad6e",
+      "title": "top 10 powoduw czemu warto fortnite",
+      "page_url": "https://vids.stary.pc.pl/videos/watch/de54f875-94de-4484-b1ef-32974705ad6e",
+      "author": "Aswrek",
+      "author_url": "https://vids.stary.pc.pl/accounts/aswrekk",
+      "licence": "Attribution - Share Alike",
+      "licence_url": "",
+      "duration": 90.0,
+      "description": "",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "fortnite",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 2
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "62d07e76-2189-4cb9-a42a-cc2f78097d68",
+      "title": "8 Kill Solo Gameplay Full Game Fortnite (English/Spanish)",
+      "page_url": "https://blurt.media/videos/watch/62d07e76-2189-4cb9-a42a-cc2f78097d68",
+      "author": "Matthieu Noel",
+      "author_url": "https://blurt.media/accounts/matthieu_noel",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 309.0,
+      "description": "Hey Blurt community hope your day is going great and your energy is high\r\n\r\nI’m back today with another Fortnite match to share with you At first everything felt slow and controlled but as the game progressed the atmosphere shifted quickly into pure intensity. I ended the match with 8 eliminations though the real story goes far beyond the final count.\r\n\r\nSome of the toughest moments came when everything happened at once — shots echoing from different angles opponents building aggressively and no",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "fortnite",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "66741cf6-53fb-4952-ad66-1efe43379d5b",
+      "title": "Uncharted Snow - Zero Build and Reload Adventure (Fortnite) - 23/12/2025, 2:01:54",
+      "page_url": "https://video.hardlimit.com/videos/watch/66741cf6-53fb-4952-ad66-1efe43379d5b",
+      "author": "Clyde Datastruct",
+      "author_url": "https://video.hardlimit.com/accounts/clydedatastruct",
+      "licence": "Attribution - Share Alike",
+      "licence_url": "",
+      "duration": 1470.0,
+      "description": "Join me for a thrilling Fortnite stream as we dive into the Winterfest 2025 update! We'll be exploring the snowy map in Zero Build mode, uncovering new areas, and experiencing the festive atmosphere. Occasionally, we'll switch to Reload Zero Build...",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "fortnite",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 2
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "d2a9718e-6ce7-4954-8e3c-0653a021a08b",
+      "title": "Zero Hour, No Sleep: My Fortnite Live Event Experience",
+      "page_url": "https://video.hardlimit.com/videos/watch/d2a9718e-6ce7-4954-8e3c-0653a021a08b",
+      "author": "Clyde Datastruct",
+      "author_url": "https://video.hardlimit.com/accounts/clydedatastruct",
+      "licence": "Attribution - Share Alike",
+      "licence_url": "",
+      "duration": 1276.0,
+      "description": "Join me as I dive into the Fortnite Zero Hour live event at the ungodly hour of 3 AM (GMT+8) Even though I’m half‑asleep, I witness the Chapter 6 finale and the jump into Chapter 7, complete with Godzilla, King Kong, The Simpsons, and more. Watch ...",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "fortnite",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 2
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "acf51a9d-55c1-4c55-a5d8-a53cdcd1b387",
+      "title": "Rift Anomalies Take Over! Zero Build Action in Fortnite's Winterfest Update - 19/12/2025, 1:58:09",
+      "page_url": "https://video.hardlimit.com/videos/watch/acf51a9d-55c1-4c55-a5d8-a53cdcd1b387",
+      "author": "Clyde Datastruct",
+      "author_url": "https://video.hardlimit.com/accounts/clydedatastruct",
+      "licence": "Attribution - Share Alike",
+      "licence_url": "",
+      "duration": 909.0,
+      "description": "Join me for an epic Fortnite stream as we dive into the Winterfest 2025 update! We'll be exploring the map in Zero Build mode, and encountering the mysterious Rift Anomalies that are taking over the island. From snow‑covered landscapes to chaotic ...",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "fortnite",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 2
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "8ac88168-e019-4c47-b816-1e331de852af",
+      "title": "7 Kill Solo Gameplay Full Game Fortnite (English/Spanish)",
+      "page_url": "https://blurt.media/videos/watch/8ac88168-e019-4c47-b816-1e331de852af",
+      "author": "Matthieu Noel",
+      "author_url": "https://blurt.media/accounts/matthieu_noel",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 267.0,
+      "description": "\r\n\r\n\r\nHello Blurt Gaming community I hope you all had a great weekend I’m back today after being away for a few days—I was a bit sick and couldn’t post anything But today I’m feeling better so I’m sharing with you an exciting Fortnite match where ...",
+      "tags": [],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "fortnite",
+      "verdict": "beklet",
+      "reason": "bu turda ayrıntısına bakılmadı (sınır)",
+      "extra": {
+        "licence_id": 1
+      }
+    }
+  ],
+  "rejected_sample": [
+    {
+      "provider": "peertube",
+      "id": "0573d9f4-b4b1-411e-a0b3-d6d89e029b6d",
+      "title": "the roblox arsenal experience",
+      "page_url": "https://videos.jacksonchen666.com/videos/watch/0573d9f4-b4b1-411e-a0b3-d6d89e029b6d",
+      "author": "jackson",
+      "author_url": "https://videos.jacksonchen666.com/accounts/jacksonchen666",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 11.0,
+      "description": "",
+      "tags": [
+        "roblox"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "roblox",
+      "verdict": "ret",
+      "reason": "süre uygun değil (11 sn)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "0a434d95-2ff5-40f1-9ce4-2f4d060dd03c",
+      "title": "ドアテクができるか検証 in minecraft1.19.3(java)",
+      "page_url": "https://fedimovie.com/videos/watch/0a434d95-2ff5-40f1-9ce4-2f4d060dd03c",
+      "author": "飛燕瑞葉",
+      "author_url": "https://fedimovie.com/accounts/arahabaki_guran",
+      "licence": "Public Domain Dedication",
+      "licence_url": "",
+      "duration": 13.0,
+      "description": "minecraftの1.19.3で、ドアテクはまだ健在かどうかの確認動画です。\r\n普通にマイクラの動画ですがショートなんでしょうかねこれ。",
+      "tags": [
+        "java",
+        "minecraft"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "ret",
+      "reason": "süre uygun değil (13 sn)",
+      "extra": {
+        "licence_id": 7
+      }
+    },
+    {
+      "provider": "peertube",
+      "id": "78fababd-f79d-4136-a7a3-49e686cf82b8",
+      "title": "Minecraft Door in Real Life (Raspberry Pi Pico)",
+      "page_url": "https://makertube.net/videos/watch/78fababd-f79d-4136-a7a3-49e686cf82b8",
+      "author": "Jane Vandegriff",
+      "author_url": "https://makertube.net/accounts/jjvan",
+      "licence": "Attribution",
+      "licence_url": "",
+      "duration": 7.0,
+      "description": "\r\nI opened up a door sensor, ripped out the circuit, and replaced it with a raspberry pi pico, connected to a speaker. Then I loaded audio files on the pico and played them with micropython. the code is here: https://codeberg.org/johanvandegriff/minecraft-door-pi-pico",
+      "tags": [
+        "electronics",
+        "minecraft"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": null,
+      "game": "minecraft",
+      "verdict": "ret",
+      "reason": "süre uygun değil (7 sn)",
+      "extra": {
+        "licence_id": 1
+      }
+    },
+    {
+      "provider": "wikimedia_commons",
+      "id": "188877068",
+      "title": "Minecraft Classic Gameplay.webm",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Minecraft_Classic_Gameplay.webm",
+      "author": "Xbox México",
+      "author_url": "",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0",
+      "duration": 10.309000000000001,
+      "description": "Gameplay footage of Minecraft Classic.",
+      "tags": [],
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Minecraft_Classic_Gameplay.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "download_size": 5495714,
+      "download_allowed": true,
+      "game": "minecraft",
+      "verdict": "ret",
+      "reason": "süre uygun değil (10 sn)",
+      "extra": {}
+    },
+    {
+      "provider": "wikimedia_commons",
+      "id": "188877590",
+      "title": "Minecraft Alpha Gameplay.webm",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Minecraft_Alpha_Gameplay.webm",
+      "author": "Xbox México",
+      "author_url": "",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0",
+      "duration": 9.5,
+      "description": "Gameplay Footage of Minecraft Alpha v1.0.4",
+      "tags": [],
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Minecraft_Alpha_Gameplay.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "download_size": 6258962,
+      "download_allowed": true,
+      "game": "minecraft",
+      "verdict": "ret",
+      "reason": "süre uygun değil (9 sn)",
+      "extra": {}
+    },
+    {
+      "provider": "wikimedia_commons",
+      "id": "188879463",
+      "title": "Minecraft Beta Gameplay.webm",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Minecraft_Beta_Gameplay.webm",
+      "author": "Xbox México",
+      "author_url": "",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0",
+      "duration": 13.950000000000001,
+      "description": "Gameplay footage of Minecraft Beta v1.8.1",
+      "tags": [],
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Minecraft_Beta_Gameplay.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "download_size": 5161355,
+      "download_allowed": true,
+      "game": "minecraft",
+      "verdict": "ret",
+      "reason": "süre uygun değil (13 sn)",
+      "extra": {}
+    },
+    {
+      "provider": "wikimedia_commons",
+      "id": "188879789",
+      "title": "Minecraft Gameplay.webm",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Minecraft_Gameplay.webm",
+      "author": "Xbox México",
+      "author_url": "",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0",
+      "duration": 8.908,
+      "description": "Gameplay footage of Minecraft.",
+      "tags": [],
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Minecraft_Gameplay.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "download_size": 4774745,
+      "download_allowed": true,
+      "game": "minecraft",
+      "verdict": "ret",
+      "reason": "süre uygun değil (8 sn)",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "nom-mlbb",
+      "title": "220 E 1 AB 2 7 ECD 4830 8 D 4 D 23 A 93 F 0 B 4124",
+      "page_url": "https://archive.org/details/nom-mlbb",
+      "author": "Nom",
+      "author_url": "",
+      "licence": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "duration": 0.0,
+      "description": "Mlbb",
+      "tags": [
+        "Mlbb"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": true,
+      "game": "mlbb",
+      "verdict": "ret",
+      "reason": "ticari kullanım yasak (NC)",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "roblox-condo-archive-main",
+      "title": "Roblox Condo Archive Main",
+      "page_url": "https://archive.org/details/roblox-condo-archive-main",
+      "author": "3й353452",
+      "author_url": "",
+      "licence": "https://creativecommons.org/licenses/by-nd/4.0/",
+      "licence_url": "https://creativecommons.org/licenses/by-nd/4.0/",
+      "duration": 0.0,
+      "description": "йцук",
+      "tags": [
+        "еуекукеу"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": true,
+      "game": "roblox",
+      "verdict": "ret",
+      "reason": "değiştirme yasak (ND)",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "potemer-channel-archive",
+      "title": "Potemer Channel Archive (UCnEdTerOMGQmH03ahAmxaFA)",
+      "page_url": "https://archive.org/details/potemer-channel-archive",
+      "author": "Potemer",
+      "author_url": "",
+      "licence": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "duration": 0.0,
+      "description": "An Archive of the Potemer Channel, due to him having recent grooming allegations.",
+      "tags": [
+        "Potemer",
+        "Roblox",
+        "Shorts"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": true,
+      "game": "roblox",
+      "verdict": "ret",
+      "reason": "ticari kullanım yasak (NC)",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "rodblox-video-archive",
+      "title": "RODBlox - Video Archive",
+      "page_url": "https://archive.org/details/rodblox-video-archive",
+      "author": "RODBlox, RODBlox Community, Dynzy!",
+      "author_url": "",
+      "licence": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "duration": 0.0,
+      "description": "RODBlox - Video Archive by RODBlox, RODBlox Community, Dynzy Content by RODBlox, RODBlox Community and Dynzy in between 2020 and 2024. This is a full collection of all the salvaged videos done by the creator and community. _________________________________________________________________________ A collection of videos, media, art and content made by RODBlox and associates in between 2020 and 2024, with the purposes of archiving a once popular Youtube Channel's history and the cultural phenomenon",
+      "tags": [
+        "rodblox",
+        "roblox",
+        "youtube",
+        "video",
+        "media",
+        "mp4",
+        "mov",
+        "wmv",
+        "animation",
+        "meme",
+        "joke",
+        "shitpost",
+        "handdrawn",
+        "digital",
+        "drawing",
+        "recording",
+        "screen recording",
+        "guilded",
+        "minecraft",
+        "release",
+        "official",
+        "old",
+        "bad quality",
+        "high quality",
+        "wip",
+        "bts",
+        "tiktok",
+        "saved",
+        "salvaged",
+        "edit",
+        "edited",
+        "project",
+        "introduction",
+        "intro",
+        "outroduction",
+        "outro",
+        "showcase",
+        "gameplay",
+        "walkthrough",
+        "justalex",
+        "franch",
+        "huggo",
+        "marchis pandy",
+        "pl4g4",
+        "davidgamer",
+        "youtuber",
+        "movie",
+        "theory",
+        "piggy",
+        "kitty",
+        "guesty",
+        "jerry",
+        "jeff",
+        "spider",
+        "adopt me",
+        "roxicake",
+        "brookhaven",
+        "doors",
+        "tutorial",
+        "annals",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": true,
+      "game": "roblox",
+      "verdict": "ret",
+      "reason": "ticari kullanım yasak (NC)",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "15190e-8b-5360ef-00aa-91ccfd-88a-05d-95",
+      "title": "1x1x1x1 Animation Test",
+      "page_url": "https://archive.org/details/15190e-8b-5360ef-00aa-91ccfd-88a-05d-95",
+      "author": "4ratgirl",
+      "author_url": "",
+      "licence": "https://creativecommons.org/licenses/by-nd/4.0/",
+      "licence_url": "https://creativecommons.org/licenses/by-nd/4.0/",
+      "duration": 0.0,
+      "description": "Ok",
+      "tags": [
+        "1x1x1x1",
+        "Forsaken",
+        "Roblox",
+        "Animation",
+        "NSFW",
+        "Rule 34"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": true,
+      "game": "roblox",
+      "verdict": "ret",
+      "reason": "değiştirme yasak (ND)",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "7e-0c-50d-9a-589d-8473bef-78a-3df-15faa-4",
+      "title": "Gourdy x Eclipse",
+      "page_url": "https://archive.org/details/7e-0c-50d-9a-589d-8473bef-78a-3df-15faa-4",
+      "author": "Necrobait",
+      "author_url": "",
+      "licence": "https://creativecommons.org/licenses/by-nd/4.0/",
+      "licence_url": "https://creativecommons.org/licenses/by-nd/4.0/",
+      "duration": 0.0,
+      "description": "...",
+      "tags": [
+        "Gourdy",
+        "Eclipse",
+        "Dandy's World",
+        "Roblox",
+        "Animation",
+        "NSFW",
+        "Rule 34"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": true,
+      "game": "roblox",
+      "verdict": "ret",
+      "reason": "değiştirme yasak (ND)",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "img-1403",
+      "title": "Triotech Mad Wave Motion Theater/Typhoon Seats Promo (Custom Roblox Version",
+      "page_url": "https://archive.org/details/img-1403",
+      "author": "Triotech",
+      "author_url": "",
+      "licence": "https://creativecommons.org/licenses/by-nd/4.0/",
+      "licence_url": "https://creativecommons.org/licenses/by-nd/4.0/",
+      "duration": 0.0,
+      "description": "A Customized Version of the Triotech Mad Wave Motion Theater/Typhoon Seats Promo (Including the Typhoon 10th Anniversary  Edition)",
+      "tags": [
+        "Triotech"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": true,
+      "game": "roblox",
+      "verdict": "ret",
+      "reason": "değiştirme yasak (ND)",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "action106201942807pm",
+      "title": "Minecraft PvP Texture Pack Release! - Hentai PvP! (NSFW)",
+      "page_url": "https://archive.org/details/action106201942807pm",
+      "author": "Twizsoul / GhostGunner's Hoe",
+      "author_url": "",
+      "licence": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "duration": 0.0,
+      "description": "➸ Texture Packs! ⊲ Download! ➵ http://www.mediafire.com/file/yhwkaeml36kkf2l/%2521_%25C2%25A7bHentai_%25C2%25A7dPvP.zip/file ➸Hentai PvP Pack by Twizsoul! I've been working on this pack since 2016 and i've been putting it off but since i moved channels and started playing i decided to finsih it! Hope you enjoy this my men and wahmen of culture! - Soul➸  🌕 \"The Moon is rising\" - Huahwi 🌕  ➸ Social Links! ⊲ Follow on Twitter ➵  https://bit.ly/2IFEApq ⊲ Subscribe on Youtube ➵  https://bit.ly/33BD1B",
+      "tags": [
+        "Minecraft",
+        "PvP",
+        "Texture Pack",
+        "Hentai PvP",
+        "Twizsoul",
+        "Pack Review",
+        "1080P",
+        "60FPS",
+        "HD",
+        "NSFW",
+        "MEN OF CLUTURE"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": true,
+      "game": "minecraft",
+      "verdict": "ret",
+      "reason": "ticari kullanım yasak (NC)",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "amber-x-horse-slipperyt",
+      "title": "Amber X Horse [SlipperyT]",
+      "page_url": "https://archive.org/details/amber-x-horse-slipperyt",
+      "author": "SlipperyT",
+      "author_url": "",
+      "licence": "https://creativecommons.org/licenses/by-nd/4.0/",
+      "licence_url": "https://creativecommons.org/licenses/by-nd/4.0/",
+      "duration": 0.0,
+      "description": "Minecraft porn video of SlipperyT character Amber getting possessed by a ghost and fucking a horse against her will. I personally don't like this, a friend just sent it to me and it seems like it hasn't been archived. Have fun, gooners.",
+      "tags": [
+        "porn",
+        "nsfw",
+        "Minecraft",
+        "Jenny",
+        "Minecraft Jenny",
+        "SlipperyT",
+        "video",
+        "amber",
+        "horse",
+        "bestiality"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": true,
+      "game": "minecraft",
+      "verdict": "ret",
+      "reason": "değiştirme yasak (ND)",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "windows-startups-and-shutdowns-but-its-my-minecraft-pc",
+      "title": "Windows Startups and Shutdowns but it's my Minecraft PC",
+      "page_url": "https://archive.org/details/windows-startups-and-shutdowns-but-its-my-minecraft-pc",
+      "author": "Olga Wvarova Deutschland GmbH",
+      "author_url": "",
+      "licence": "https://creativecommons.org/licenses/by-nd/4.0/",
+      "licence_url": "https://creativecommons.org/licenses/by-nd/4.0/",
+      "duration": 0.0,
+      "description": "Windows Startups and Shutdowns but it's my Minecraft PC Startup and Shutdown without BSOD my Windows versions: Windows XP Windows Vista Windows 7 Windows 8.1 Windows 10 Startup with BSoDs my Windows versions: Windows 11 Olga Wvarova Deutschland GmbH Gutenbergstraße 10, 99423 Weimar olga-wvarova.jimdosite.com",
+      "tags": [
+        "Windows",
+        "Minecraft"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": true,
+      "game": "minecraft",
+      "verdict": "ret",
+      "reason": "değiştirme yasak (ND)",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "teamavolition",
+      "title": "Youtube Channel: Team Avolition",
+      "page_url": "https://archive.org/details/teamavolition",
+      "author": "Team Avolition",
+      "author_url": "",
+      "licence": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "duration": 0.0,
+      "description": "Griefing Videos and general Shenanigans by Team Avolition: https://www.youtube.com/user/teamavolition Also contains Original Versions of their videos archived by Bru's Re-Uploads: https://www.youtube.com/channel/UCngZPayA-I_pcynJ8aalj_Q This Item will be uploaded regularly, well... as regularly as possible considering Team AVO rarely uploads nowadays. Enjoy!",
+      "tags": [
+        "Team Avolition",
+        "aVo",
+        "Minecraft",
+        "Videogames",
+        "Gaming",
+        "Griefing",
+        "Trolling",
+        "Youtube",
+        "Internet",
+        "Warchamp",
+        "Storm_Surge",
+        "Krysk",
+        "Sirenfall",
+        "RUST",
+        "PUBG",
+        "Starcraft",
+        "Terraria",
+        "Counter Strike",
+        "Left 4 Dead"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": true,
+      "game": "minecraft",
+      "verdict": "ret",
+      "reason": "ticari kullanım yasak (NC)",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "holy-crap-im-in-fortnite-2",
+      "title": "Holy Crap I'm In Fortnite 2",
+      "page_url": "https://archive.org/details/holy-crap-im-in-fortnite-2",
+      "author": "BeefFishstick",
+      "author_url": "",
+      "licence": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "duration": 0.0,
+      "description": "Another Beeffishstick re-upload, this time of what's, so far, the only video he's uploaded to his new YouTube account, which is notable for having Solid Snake voiced by his official english voice actor, David Hayter.",
+      "tags": [
+        "Family Guy",
+        "Fortnite",
+        "Metal Gear Solid",
+        "memes",
+        "BeefFishstick",
+        "David Hayter"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": true,
+      "game": "fortnite",
+      "verdict": "ret",
+      "reason": "ticari kullanım yasak (NC)",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "video_20180914",
+      "title": "FORTNITE SHORT FILM CRINGE",
+      "page_url": "https://archive.org/details/video_20180914",
+      "author": "Pyrocynical",
+      "author_url": "",
+      "licence": "http://creativecommons.org/licenses/by-nd/4.0/",
+      "licence_url": "http://creativecommons.org/licenses/by-nd/4.0/",
+      "duration": 0.0,
+      "description": "Original Description:  Fornite is a great community and I love fornite Twitter ► https://twitter.com/pyrocynicalTV Thumbnail by ramsker ► https://bit.ly/1O0tH04 Subreddit ► https://www.reddit.com/r/pyrocynical Facebook ► https://www.facebook.com/pyrocynical Steam Group ► https://bit.ly/15E33o3 Instagram ► http://instagram.com/pyrocynical Twitch ► http://www.twitch.tv/pyrocynical Tumblr ► http://pyrocynical.tumblr.com/ Outro music ► Whitewoods - Beachwalk ........... ...................__ .......",
+      "tags": [
+        "pyrocynical",
+        "fortnite",
+        "fortnite short film",
+        "fortnite short film cringe",
+        "cringe",
+        "walmart"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": true,
+      "game": "fortnite",
+      "verdict": "ret",
+      "reason": "değiştirme yasak (ND)",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "cinemavention-ep-69-deadpool",
+      "title": "Episode 69: Deadpool",
+      "page_url": "https://archive.org/details/cinemavention-ep-69-deadpool",
+      "author": "Cinemavention",
+      "author_url": "",
+      "licence": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "duration": 0.0,
+      "description": "I'm living to 102 and then I'm dying like the city of Detroit. This year's Valentine's Day movie is Deadpool and we are joined by regular Game Night contributor Dolan Moles to discuss it. Deadpool is a very unique superhero, err, antihero movie that has so many 4th wall breaks and self aware moments. The story also jumps forward and backward a lot, but Willie explains why this wasn't a problem for this particular movie for him. Plus, we look back at the Deadpool x Fortnite collaboration and real",
+      "tags": [
+        "cinemavention",
+        "podcast",
+        "movie reviews",
+        "wscottis1",
+        "willie scott",
+        "weremole3",
+        "dolan moles",
+        "deadpool",
+        "ryan reynolds",
+        "wade",
+        "morena baccarin",
+        "vanessa",
+        "tj miller",
+        "weasel",
+        "ed skrein",
+        "ajax",
+        "francis",
+        "karan soni",
+        "dopinder",
+        "michael benyaer",
+        "warlord",
+        "stefan kapicic",
+        "colossus",
+        "brianna hildebrand",
+        "negasonic teenage warhead",
+        "valentine's day",
+        "super hero movie",
+        "antihero",
+        "stripper",
+        "cancer",
+        "fortnite",
+        "dual pistols",
+        "flashback",
+        "rated r movies"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": true,
+      "game": "fortnite",
+      "verdict": "ret",
+      "reason": "ticari kullanım yasak (NC)",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "project-01-30-full-hd-1080p-medium-fr-30",
+      "title": "Me & My Buddy Talking Tom Talking That Modercai and Rigby From Regular Show in Fortnite Is Now Here But Zane Little Shows Up Eating Glass for No Reason",
+      "page_url": "https://archive.org/details/project-01-30-full-hd-1080p-medium-fr-30",
+      "author": "Me & Zane Little (Champa)",
+      "author_url": "",
+      "licence": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "duration": 0.0,
+      "description": "#ad Here's Do We Not Post on YouTube Becuz We Could Get Terminated So only in Internet Archive And Featuring Zane Little AKA Champa  Music: Goobers Conquer The World - Zane Little (wasdmovie4 theme song)",
+      "tags": [
+        "#ad Sponsor For Fortnite"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": true,
+      "game": "fortnite",
+      "verdict": "ret",
+      "reason": "ticari kullanım yasak (NC)",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "s6clashroyale",
+      "title": "Season 6: Clashmas Clash Royale",
+      "page_url": "https://archive.org/details/s6clashroyale",
+      "author": "Supercell",
+      "author_url": "",
+      "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "licence_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "duration": 0.0,
+      "description": "Everything included in the S6 of Clash Royale, including arena, artwork, offers ecc. Started on 2 December 2019 and ended 6 January 2020.",
+      "tags": [
+        "Clash Royale",
+        "Clashmas"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": true,
+      "game": "clash_royale",
+      "verdict": "ret",
+      "reason": "ticari kullanım yasak (NC)",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "come-creare-un-clan-numeroso-eo-forte",
+      "title": "Come creare un CLAN NUMEROSO e/o FORTE",
+      "page_url": "https://archive.org/details/come-creare-un-clan-numeroso-eo-forte",
+      "author": "Giocando a Clash Of Clans e Royale 2.0",
+      "author_url": "",
+      "licence": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "duration": 0.0,
+      "description": "Ricordate che tra il clan forte e quello numeroso c'è di mezzo il mare,quindi non mettetevi a nominare cocapo chiunque per popolare il clan.MEGLIO POCHI MA BUONI! Col tempo,un clan forte riuscirà sempre a diventare numeroso: basta solo avere un po' di pazienza,una buona amministrazione e possibilmente una scalata di trofei RICORDATE DI PASSARE SULLA NOSTRA PAGINA FB: RICORDATE DI PASSARE SULLA NOSTRA PAGINA FB:    / giocandoaclashofclans   NON SCORDATEVI DI LASCIARCI UNA DOMANDA PER LA PROSSIMA ",
+      "tags": [
+        "clash of clans",
+        "Giocando a Clash of Clans",
+        "youtube",
+        "video"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": true,
+      "game": "clash_of_clans",
+      "verdict": "ret",
+      "reason": "ticari kullanım yasak (NC)",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "i-villaggi-sotto-i-200-trofei-video-dimostrativo",
+      "title": "I VILLAGGI SOTTO I 200 TROFEI-video dimostrativo",
+      "page_url": "https://archive.org/details/i-villaggi-sotto-i-200-trofei-video-dimostrativo",
+      "author": "Giocando a Clash Of Clans e Royale 2.0",
+      "author_url": "",
+      "licence": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "duration": 0.0,
+      "description": "Descrizione: Facebook:    / giocandoaclashofclans  ",
+      "tags": [
+        "clash of clans",
+        "Giocando a Clash of Clans",
+        "youtube",
+        "video"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": true,
+      "game": "clash_of_clans",
+      "verdict": "ret",
+      "reason": "ticari kullanım yasak (NC)",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "come-trovare-risorse-sotto-la-bronzo-iii-200-trofei",
+      "title": "COME TROVARE RISORSE SOTTO LA BRONZO III (200- trofei)",
+      "page_url": "https://archive.org/details/come-trovare-risorse-sotto-la-bronzo-iii-200-trofei",
+      "author": "Giocando a Clash Of Clans e Royale 2.0",
+      "author_url": "",
+      "licence": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "duration": 0.0,
+      "description": "Descrizione: non avevo voglia di parlare,quindi ho messo delle canzoni a caso. Se volete entrare nel nostro clan (dovete essere almeno livello 50) fate richiesta,si chiama ITALIAdefenders. Facebook:    / giocandoaclashofclans  ",
+      "tags": [
+        "clash of clans",
+        "Giocando a Clash of Clans",
+        "youtube",
+        "video"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": true,
+      "game": "clash_of_clans",
+      "verdict": "ret",
+      "reason": "ticari kullanım yasak (NC)",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "anomalie1-municipi-al-7-in-campione",
+      "title": "ANOMALIE#1: MUNICIPI AL 7 IN CAMPIONE!",
+      "page_url": "https://archive.org/details/anomalie1-municipi-al-7-in-campione",
+      "author": "Giocando a Clash Of Clans e Royale 2.0",
+      "author_url": "",
+      "licence": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "duration": 0.0,
+      "description": "Se scoprite nuove anomalie/bug nel gioco,non esitate a scrivercele nei commenti.Potrebbero finire nel prossimo episodio! Facebook:    / giocandoaclashofclans  ",
+      "tags": [
+        "clash of clans",
+        "Giocando a Clash of Clans",
+        "youtube",
+        "video"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": true,
+      "game": "clash_of_clans",
+      "verdict": "ret",
+      "reason": "ticari kullanım yasak (NC)",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "clash-royale-guerre-tra-clan",
+      "title": "[Clash Royale] Guerre Tra Clan",
+      "page_url": "https://archive.org/details/clash-royale-guerre-tra-clan",
+      "author": "TheBenits1998",
+      "author_url": "",
+      "licence": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "duration": 0.0,
+      "description": "Descrizione: Benvenuti in questo nuovo video, lasciate un like e commentate e condividete.",
+      "tags": [
+        "Clash Royale",
+        "video",
+        "youtube"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": true,
+      "game": "clash_royale",
+      "verdict": "ret",
+      "reason": "ticari kullanım yasak (NC)",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "anomalie-7-th5-con-torre-dellarciere-all11-e-bug-caserma-nera-al-6",
+      "title": "ANOMALIE #7: TH5 CON TORRE DELL'ARCIERE ALL'11 E BUG CASERMA NERA AL 6!",
+      "page_url": "https://archive.org/details/anomalie-7-th5-con-torre-dellarciere-all11-e-bug-caserma-nera-al-6",
+      "author": "Giocando a Clash Of Clans e Royale 2.0",
+      "author_url": "",
+      "licence": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "duration": 0.0,
+      "description": "Per qualsiasi cosa chiedete nei commenti! 3 0 0 LIKES?",
+      "tags": [
+        "clash of clans",
+        "Giocando a Clash of Clans",
+        "youtube",
+        "video"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": true,
+      "game": "clash_of_clans",
+      "verdict": "ret",
+      "reason": "ticari kullanım yasak (NC)",
+      "extra": {}
+    },
+    {
+      "provider": "internet_archive",
+      "id": "ytdown.com-you-tube-goodbye-media-tan-lq-k-1be-0-y-001-1080p",
+      "title": "Deleted video of hallow's last video on the youtube channel (Hd 1080p)",
+      "page_url": "https://archive.org/details/ytdown.com-you-tube-goodbye-media-tan-lq-k-1be-0-y-001-1080p",
+      "author": "Hallow/Ken",
+      "author_url": "",
+      "licence": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "licence_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "duration": 0.0,
+      "description": "Hallow attempts to complete the entire trophy road in Clash Royale using a 1.8 cycle deck. Throughout the final session, Hallow utilizes specific card combinations and strategies to navigate high-level competition before ultimately deciding to close the chapter on the channel.",
+      "tags": [
+        "youtube",
+        "clash royale",
+        "ken",
+        "hallow"
+      ],
+      "download_url": "",
+      "download_size": 0,
+      "download_allowed": true,
+      "game": "clash_royale",
+      "verdict": "ret",
+      "reason": "ticari kullanım yasak (NC)",
+      "extra": {}
+    }
+  ],
+  "edit": {
+    "status": "2 yayına uygun video",
+    "ready": [
+      {
+        "status": "revize edildi, onay bekliyor",
+        "publish_ready": true,
+        "publisher_policy": "Supercell Hayran İçeriği Politikası: oyun videoları serbest, reklam geliri serbest, resmi değildir notu zorunlu (12.12.2026 okundu)",
+        "mode": "found",
+        "game": "brawl",
+        "source": {
+          "provider": "internet_archive",
+          "id": "brawlstars_2019_vinciteo00yt",
+          "title": "Brawl Stars #1 - VinciTeo00 YT",
+          "page_url": "https://archive.org/details/brawlstars_2019_vinciteo00yt",
+          "author": "VinciTeo00 YT",
+          "author_url": "",
+          "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "duration": 646.74,
+          "description": "This was one of my very first videos on YouTube, a Brawl Stars gameplay. Originally uploaded on YouTube on August 28th 2019.",
+          "tags": [
+            "brawl stars",
+            "brawl stars gameplay 2019",
+            "brawl stars gameplay",
+            "brawl stars ita",
+            "vinciteo00yt",
+            "yvinciy"
+          ],
+          "download_url": "https://archive.org/download/brawlstars_2019_vinciteo00yt/brawlstars_2019_vinciteo00yt.ia.mp4",
+          "download_size": 151038939,
+          "download_allowed": true,
+          "game": "brawl",
+          "verdict": "uygun",
+          "reason": "CC0 / kamu malı",
+          "extra": {}
+        },
+        "start": 446.8,
+        "end": 454.2,
+        "layout": "yatay",
+        "duration": 7.4,
+        "metadata": {
+          "title": "Brawl Stars: Gaz çemberi daralırken son hesaplaşma anı 💥 #shorts",
+          "description": "Brawl Stars hesaplaşma modunda daralan zehirli gaz çemberinde savaşçılar karşı karşıya geliyor ve mücadele sonuçlanıyor.\n\nKaynak video: \"Brawl Stars #1 - VinciTeo00 YT\", VinciTeo00 YT\nhttps://archive.org/details/brawlstars_2019_vinciteo00yt\nLisans: CC0 / kamu malı (https://creativecommons.org/publicdomain/zero/1.0/)\nDeğişiklik: kaynağın şu saniyeleri alındı: 446-454, boş anlar kesildi ve dikey 9:16 formata getirildi. Seslendirme, altyazı ve müzik eklenmedi.\n\n#brawlstars #shorts #gaming\n\nBu ürün resmi değildir ve Supercell tarafından onaylanmamıştır. Daha fazla bilgi için Supercell'in Hayran İçeriği Politikası: www.supercell.com/fan-content-policy",
+          "tags": [
+            "Brawl Stars",
+            "Supercell",
+            "oyun",
+            "gaming",
+            "shorts"
+          ],
+          "category_id": "20",
+          "language": "tr"
+        },
+        "editorial": {
+          "analysis": {
+            "is_in_game_footage": true,
+            "game_seen": "Brawl Stars",
+            "real_people_visible": false,
+            "overlay_text_or_watermark": false,
+            "modded_or_private_server": false,
+            "visible_summary": "Duo Showdown match playing Frank, reaching final showdown and placing 2nd.",
+            "characters_seen": [
+              "Frank",
+              "Shelly"
+            ],
+            "mode_seen": "Duo Showdown",
+            "events": [
+              {
+                "t": 425.5,
+                "type": "teammate_eliminated",
+                "what": "Teammate is defeated leaving Frank alone",
+                "confidence": 0.9
+              },
+              {
+                "t": 435.1,
+                "type": "combat",
+                "what": "Frank engages enemy brawlers",
+                "confidence": 0.85
+              },
+              {
+                "t": 442.3,
+                "type": "elimination",
+                "what": "Frank is eliminated as teammate respawns",
+                "confidence": 0.9
+              },
+              {
+                "t": 447.1,
+                "type": "final_showdown",
+                "what": "Final showdown begins with poison gas closing",
+                "confidence": 0.95
+              },
+              {
+                "t": 452.0,
+                "type": "elimination",
+                "what": "Remaining teammate is defeated",
+                "confidence": 0.9
+              },
+              {
+                "t": 454.2,
+                "type": "results",
+                "what": "Match ends in 2nd place",
+                "confidence": 0.95
+              }
+            ],
+            "hook": {
+              "t": 447.1,
+              "kind": "hard_fight",
+              "what": "Final showdown starts as poison clouds force the last surviving brawlers together"
+            },
+            "setup_start": 444.7,
+            "climax_t": 449.5,
+            "payoff_end": 454.2,
+            "outcome_visible": true,
+            "outcome": "team finished in second place",
+            "dead_spans": [
+              [
+                411.2,
+                432.7
+              ],
+              [
+                454.2,
+                465.0
+              ]
+            ],
+            "ends_on_tension": false,
+            "continues_previous": false,
+            "confidence": 0.9,
+            "_model": "gemini-3.8-flash",
+            "_window": [
+              410,
+              465
+            ]
+          },
+          "plan": {
+            "segments": [
+              [
+                446.8,
+                454.2
+              ]
+            ],
+            "teaser": false,
+            "hook_t": 447.1,
+            "climax_t": 449.5,
+            "payoff_end": 454.2,
+            "total": 7.4,
+            "bucket": "7-15 sn",
+            "cuts": [],
+            "notes": [
+              "giriş hook'a göre 2.4 sn kısaltıldı"
+            ]
+          },
+          "review": {
+            "scores": {
+              "hook": {
+                "points": 18,
+                "t": "0.0s - 2.0s",
+                "reason": "Ekranda beliren büyük 'Scontro Finale' yazısı ve daralan gaz çemberindeki çatışma anında aksiyon sunarak dikkat çekiyor."
+              },
+              "interest": {
+                "points": 17,
+                "t": "2.0s - 5.2s",
+                "reason": "Zehirli gazın alanı tamamen daraltması ve patlamalarla takım sayısının bire düşmesi gerilimi canlı tutuyor."
+              },
+              "pace": {
+                "points": 15,
+                "t": "3.7s - 5.2s",
+                "reason": "Aksiyon patlamadan sonra hızlıca sona eriyor, ancak maç bitimi ile sonuç ekranı arasındaki bekleme biraz uzatılmış."
+              },
+              "payoff": {
+                "points": 10,
+                "t": "5.2s - 7.4s",
+                "reason": "Takım sayısı bire düştükten sonra Frank ve Shelly karakterlerinin yer aldığı maç sonu ekranı net şekilde gösteriliyor."
+              },
+              "av_quality": {
+                "points": 8,
+                "t": "0.0s - 7.4s",
+                "reason": "Dikey format için üst ve alt kısımlar bulanıklaştırılmış, orta alandaki oyun içi arayüz ve karakterler net görünüyor."
+              },
+              "title_fit": {
+                "points": 5,
+                "t": "0.0s - 7.4s",
+                "reason": "Başlıklar videoda görünen daralan gaz çemberini ve hesaplaşma anını doğrudan yansıtıyor."
+              }
+            },
+            "first_2s": "Ekranda beliren büyük Scontro Finale yazısı ve daralan gaz çemberinde çatışan karakterler görülüyor.",
+            "strongest_moment": {
+              "t": 3.7,
+              "what": "Zehirli gazın ortasında gerçekleşen patlama sonrası kalan takım sayısının bire düşmesi."
+            },
+            "unneeded": [
+              {
+                "from": 4.5,
+                "to": 5.8,
+                "why": "Aksiyon bittikten sonra sonuç ekranına geçmeden önce karakterin boş alanda gereksiz beklemesi."
+              }
+            ],
+            "outcome": "Çatışmanın ardından maç sonu ekranında Frank ve Shelly görünüyor.",
+            "titles": {
+              "seo": "Brawl Stars Hesaplaşma Modunda Daralan Gaz Çatışması",
+              "curiosity": "Gaz çemberi daralırken son hesaplaşma anı 💥",
+              "community": "Hesaplaşma modunda dar alanda hangi savaşçı daha güçlü?"
+            },
+            "description_tr": "Brawl Stars hesaplaşma modunda daralan zehirli gaz çemberinde savaşçılar karşı karşıya geliyor ve mücadele sonuçlanıyor.",
+            "_model": "gemini-3.8-flash"
+          },
+          "signals": {
+            "duration": 7.4,
+            "width": 1080,
+            "height": 1920,
+            "first2_activity": 0.993,
+            "median_activity": 0.501,
+            "dead_ratio": 0.0,
+            "mean_volume_db": -18.8,
+            "black_segments": 0
+          },
+          "score": {
+            "total": 73,
+            "band": "revize et, sonra onaya sun",
+            "criteria": {
+              "hook": {
+                "points": 18,
+                "max": 25,
+                "t": "0.0s - 2.0s",
+                "reason": "Ekranda beliren büyük 'Scontro Finale' yazısı ve daralan gaz çemberindeki çatışma anında aksiyon sunarak dikkat çekiyor.",
+                "measured": []
+              },
+              "interest": {
+                "points": 17,
+                "max": 25,
+                "t": "2.0s - 5.2s",
+                "reason": "Zehirli gazın alanı tamamen daraltması ve patlamalarla takım sayısının bire düşmesi gerilimi canlı tutuyor.",
+                "measured": []
+              },
+              "pace": {
+                "points": 15,
+                "max": 20,
+                "t": "3.7s - 5.2s",
+                "reason": "Aksiyon patlamadan sonra hızlıca sona eriyor, ancak maç bitimi ile sonuç ekranı arasındaki bekleme biraz uzatılmış.",
+                "measured": []
+              },
+              "payoff": {
+                "points": 10,
+                "max": 15,
+                "t": "5.2s - 7.4s",
+                "reason": "Takım sayısı bire düştükten sonra Frank ve Shelly karakterlerinin yer aldığı maç sonu ekranı net şekilde gösteriliyor.",
+                "measured": []
+              },
+              "av_quality": {
+                "points": 8,
+                "max": 10,
+                "t": "0.0s - 7.4s",
+                "reason": "Dikey format için üst ve alt kısımlar bulanıklaştırılmış, orta alandaki oyun içi arayüz ve karakterler net görünüyor.",
+                "measured": []
+              },
+              "title_fit": {
+                "points": 5,
+                "max": 5,
+                "t": "0.0s - 7.4s",
+                "reason": "Başlıklar videoda görünen daralan gaz çemberini ve hesaplaşma anını doğrudan yansıtıyor.",
+                "measured": []
+              }
+            }
+          },
+          "titles": {
+            "seo": "Brawl Stars Hesaplaşma Modunda Daralan Gaz Çatışması",
+            "curiosity": "Gaz çemberi daralırken son hesaplaşma anı 💥",
+            "community": "Hesaplaşma modunda dar alanda hangi savaşçı daha güçlü?"
+          },
+          "gates": {
+            "licence": {
+              "pass": true,
+              "reason": "Supercell Hayran İçeriği Politikası: oyun videoları serbest, reklam geliri serbest, resmi değildir notu zorunlu (12.12.2026 okundu)"
+            },
+            "technical": {
+              "pass": true,
+              "reason": "1080x1920, ses ve görüntü temiz"
+            },
+            "metadata": {
+              "pass": true,
+              "reason": "üç başlık da görüntüdeki olaylara dayanıyor"
+            }
+          }
+        },
+        "series": {
+          "used": false,
+          "part1_only": false,
+          "why_not": [
+            "Part 1 gerçek bir merakla bitmiyor",
+            "devam görüntüsü yok ya da işlenemedi"
+          ]
+        },
+        "video": "/home/runner/work/Shorts/Shorts/output/20261213-173816-found-brawl-internet_archive/video.mp4",
+        "tried_before": [
+          {
+            "key": "peertube:27159763-f9b8-41e5-9fd4-5f81d3b9945a",
+            "reason": "ret: olay çok kısa (2.7 sn), uzatılmaz; ret: olay çok kısa (5.1 sn), uzatılmaz; ret: olay çok kısa (5.1 sn), uzatılmaz",
+            "attempts": [
+              {
+                "window": [
+                  134,
+                  189
+                ],
+                "reason": "ret: olay çok kısa (2.7 sn), uzatılmaz"
+              },
+              {
+                "window": [
+                  339,
+                  394
+                ],
+                "reason": "ret: olay çok kısa (5.1 sn), uzatılmaz"
+              },
+              {
+                "window": [
+                  0,
+                  48
+                ],
+                "reason": "ret: olay çok kısa (5.1 sn), uzatılmaz"
+              }
+            ]
+          },
+          {
+            "key": "peertube:1e013a79-b370-4df9-b485-41d856ec0bf9",
+            "reason": "beklet: görsel inceleme yapılamadı; ret: olay çok kısa (1.8 sn), uzatılmaz; beklet: görsel inceleme yapılamadı",
+            "attempts": [
+              {
+                "window": [
+                  1799,
+                  1854
+                ],
+                "reason": "beklet: görsel inceleme yapılamadı"
+              },
+              {
+                "window": [
+                  183,
+                  238
+                ],
+                "reason": "ret: olay çok kısa (1.8 sn), uzatılmaz"
+              },
+              {
+                "window": [
+                  549,
+                  604
+                ],
+                "reason": "beklet: görsel inceleme yapılamadı"
+              }
+            ]
+          },
+          {
+            "key": "wikimedia_commons:188876928",
+            "reason": "indirme reddedildi: HTTP 429"
+          },
+          {
+            "key": "peertube:c51e2776-0d33-4e08-a92e-b34f539b2c32",
+            "reason": "ret: videoda gerçek insanlar görünüyor; ret: oyun içi görüntü değil (görülen: unknown); ret: oyun içi görüntü değil (görülen: Brawl Stars simulator)",
+            "attempts": [
+              {
+                "window": [
+                  0,
+                  28
+                ],
+                "reason": "ret: videoda gerçek insanlar görünüyor"
+              },
+              {
+                "window": [
+                  127,
+                  179
+                ],
+                "reason": "ret: oyun içi görüntü değil (görülen: unknown)"
+              },
+              {
+                "window": [
+                  35,
+                  90
+                ],
+                "reason": "ret: oyun içi görüntü değil (görülen: Brawl Stars simulator)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "status": "revize edildi, onay bekliyor",
+        "publish_ready": true,
+        "publisher_policy": "Supercell Hayran İçeriği Politikası: oyun videoları serbest, reklam geliri serbest, resmi değildir notu zorunlu (12.12.2026 okundu)",
+        "mode": "found",
+        "game": "brawl",
+        "source": {
+          "provider": "internet_archive",
+          "id": "brawlstars_2019_vinciteo00yt",
+          "title": "Brawl Stars #1 - VinciTeo00 YT",
+          "page_url": "https://archive.org/details/brawlstars_2019_vinciteo00yt",
+          "author": "VinciTeo00 YT",
+          "author_url": "",
+          "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "duration": 646.74,
+          "description": "This was one of my very first videos on YouTube, a Brawl Stars gameplay. Originally uploaded on YouTube on August 28th 2019.",
+          "tags": [
+            "brawl stars",
+            "brawl stars gameplay 2019",
+            "brawl stars gameplay",
+            "brawl stars ita",
+            "vinciteo00yt",
+            "yvinciy"
+          ],
+          "download_url": "https://archive.org/download/brawlstars_2019_vinciteo00yt/brawlstars_2019_vinciteo00yt.ia.mp4",
+          "download_size": 151038939,
+          "download_allowed": true,
+          "game": "brawl",
+          "verdict": "uygun",
+          "reason": "CC0 / kamu malı",
+          "extra": {}
+        },
+        "start": 94.5,
+        "end": 99.6,
+        "layout": "yatay",
+        "duration": 14.0,
+        "metadata": {
+          "title": "Brawl Stars: Savunmanın Arasından Kaleye Kadar Gitti ⚽ #shorts",
+          "description": "Brawl Stars Savaş Topu modunda rakip kaleye yapılan hücum ve atılan gol anı ekrana geliyor.\n\nKaynak video: \"Brawl Stars #1 - VinciTeo00 YT\", VinciTeo00 YT\nhttps://archive.org/details/brawlstars_2019_vinciteo00yt\nLisans: CC0 / kamu malı (https://creativecommons.org/publicdomain/zero/1.0/)\nDeğişiklik: kaynağın şu saniyeleri alındı: 94-96, 87-100, boş anlar kesildi ve dikey 9:16 formata getirildi. Seslendirme, altyazı ve müzik eklenmedi.\n\n#brawlstars #shorts #gaming\n\nBu ürün resmi değildir ve Supercell tarafından onaylanmamıştır. Daha fazla bilgi için Supercell'in Hayran İçeriği Politikası: www.supercell.com/fan-content-policy",
+          "tags": [
+            "Brawl Stars",
+            "Supercell",
+            "oyun",
+            "gaming",
+            "shorts"
+          ],
+          "category_id": "20",
+          "language": "tr"
+        },
+        "editorial": {
+          "analysis": {
+            "is_in_game_footage": true,
+            "game_seen": "Brawl Stars",
+            "real_people_visible": false,
+            "overlay_text_or_watermark": false,
+            "modded_or_private_server": false,
+            "visible_summary": "Brawl Ball match where player advances the ball and scores a goal.",
+            "characters_seen": [
+              "Shelly",
+              "Brock",
+              "El Primo",
+              "Rosa"
+            ],
+            "mode_seen": "Brawl Ball",
+            "events": [
+              {
+                "t": 61.4,
+                "type": "respawn",
+                "what": "Player respawns and returns to the match",
+                "confidence": 0.9
+              },
+              {
+                "t": 68.5,
+                "type": "combat",
+                "what": "Teamfight breaks out near midfield",
+                "confidence": 0.85
+              },
+              {
+                "t": 87.7,
+                "type": "attack",
+                "what": "Player pushes ball forward under enemy fire",
+                "confidence": 0.85
+              },
+              {
+                "t": 97.2,
+                "type": "goal",
+                "what": "VinciTeo00 YT scores a goal",
+                "confidence": 0.95
+              }
+            ],
+            "hook": {
+              "t": 94.8,
+              "kind": "surprising_move",
+              "what": "Player pushes past defenders and shoots the ball into the goal"
+            },
+            "setup_start": 87.7,
+            "climax_t": 97.2,
+            "payoff_end": 99.6,
+            "outcome_visible": true,
+            "outcome": "Goal scored by VinciTeo00 YT",
+            "dead_spans": [
+              [
+                53.0,
+                61.4
+              ],
+              [
+                99.6,
+                104.4
+              ]
+            ],
+            "ends_on_tension": false,
+            "continues_previous": false,
+            "confidence": 0.9,
+            "_model": "gemini-flash-latest",
+            "_window": [
+              53,
+              108
+            ]
+          },
+          "plan": {
+            "segments": [
+              [
+                94.5,
+                96.5
+              ],
+              [
+                87.7,
+                99.6
+              ]
+            ],
+            "teaser": true,
+            "hook_t": 94.8,
+            "climax_t": 97.2,
+            "payoff_end": 99.6,
+            "total": 13.9,
+            "bucket": "7-15 sn",
+            "cuts": [],
+            "notes": [
+              "kaynağın 94.8. saniyesindeki gerçek an açılışa alındı"
+            ]
+          },
+          "review": {
+            "scores": {
+              "hook": {
+                "points": 16,
+                "t": "0.0s-2.0s",
+                "reason": "Kale önündeki çatışmayı gösteren kısa bir ön izleme kullanılmış ancak metin veya ses kancası olmadan doğrudan küçük yatay formatta başlaması ilgiyi tam tutamayabilir."
+              },
+              "interest": {
+                "points": 15,
+                "t": "2.1s-9.0s",
+                "reason": "Kendi yarı sahasından rakip kaleye doğru ilerleyiş ve top sürme aşaması aksiyonsuz düz yürüyüş içeriyor."
+              },
+              "pace": {
+                "points": 12,
+                "t": "2.1s-7.7s",
+                "reason": "Orta sahada boş top sürme ve yürüme süresi 5 saniyeden uzun sürerek tempoyu düşürüyor."
+              },
+              "payoff": {
+                "points": 14,
+                "t": "10.4s-13.2s",
+                "reason": "Top kaleye giriyor ve ekranda 'VinciTeo00 YT ha segnato!' gol bildirimi net şekilde okunuyor."
+              },
+              "av_quality": {
+                "points": 7,
+                "t": "0.0s-13.9s",
+                "reason": "Yatay oynanış dikey ekranda bulanık arka planla ortalanmış, HUD ve yazılar net ancak ekran alanı verimsiz kullanılmış."
+              },
+              "title_fit": {
+                "points": 5,
+                "t": "0.0s-13.9s",
+                "reason": "Başlıklar videoda görülen Brawl Ball maçını, kaleye yürüyüşü ve atılan golü tam olarak yansıtıyor."
+              }
+            },
+            "first_2s": "Kale önünde yaşanan mücadele ve vuruş anından kısa bir ön izleme kesiti gösterilmektedir.",
+            "strongest_moment": {
+              "t": 11.8,
+              "what": "Topun kaleye girmesiyle ekranda 'VinciTeo00 YT ha segnato!' gol yazısının belirmesi."
+            },
+            "unneeded": [
+              {
+                "from": 3.5,
+                "to": 6.3,
+                "why": "Orta sahada çatışmasız boş alanda yürünen kısım tempoyu yavaşlatıyor."
+              }
+            ],
+            "outcome": "VinciTeo00 YT ha segnato! yazısıyla gol atıldı",
+            "titles": {
+              "seo": "Brawl Stars Savaş Topu Rakip Kaleye Tek Başına Gol",
+              "curiosity": "Savunmanın Arasından Kaleye Kadar Gitti ⚽",
+              "community": "Savaş Topunda Bu Pozisyonu Çıkarabilir miydiniz?"
+            },
+            "description_tr": "Brawl Stars Savaş Topu modunda rakip kaleye yapılan hücum ve atılan gol anı ekrana geliyor.",
+            "_model": "gemini-3.7-flash"
+          },
+          "signals": {
+            "duration": 14.0,
+            "width": 1080,
+            "height": 1920,
+            "first2_activity": 0.844,
+            "median_activity": 0.709,
+            "dead_ratio": 0.071,
+            "mean_volume_db": -16.5,
+            "black_segments": 0
+          },
+          "score": {
+            "total": 69,
+            "band": "revize et, sonra onaya sun",
+            "criteria": {
+              "hook": {
+                "points": 16,
+                "max": 25,
+                "t": "0.0s-2.0s",
+                "reason": "Kale önündeki çatışmayı gösteren kısa bir ön izleme kullanılmış ancak metin veya ses kancası olmadan doğrudan küçük yatay formatta başlaması ilgiyi tam tutamayabilir.",
+                "measured": []
+              },
+              "interest": {
+                "points": 15,
+                "max": 25,
+                "t": "2.1s-9.0s",
+                "reason": "Kendi yarı sahasından rakip kaleye doğru ilerleyiş ve top sürme aşaması aksiyonsuz düz yürüyüş içeriyor.",
+                "measured": []
+              },
+              "pace": {
+                "points": 12,
+                "max": 20,
+                "t": "2.1s-7.7s",
+                "reason": "Orta sahada boş top sürme ve yürüme süresi 5 saniyeden uzun sürerek tempoyu düşürüyor.",
+                "measured": []
+              },
+              "payoff": {
+                "points": 14,
+                "max": 15,
+                "t": "10.4s-13.2s",
+                "reason": "Top kaleye giriyor ve ekranda 'VinciTeo00 YT ha segnato!' gol bildirimi net şekilde okunuyor.",
+                "measured": []
+              },
+              "av_quality": {
+                "points": 7,
+                "max": 10,
+                "t": "0.0s-13.9s",
+                "reason": "Yatay oynanış dikey ekranda bulanık arka planla ortalanmış, HUD ve yazılar net ancak ekran alanı verimsiz kullanılmış.",
+                "measured": []
+              },
+              "title_fit": {
+                "points": 5,
+                "max": 5,
+                "t": "0.0s-13.9s",
+                "reason": "Başlıklar videoda görülen Brawl Ball maçını, kaleye yürüyüşü ve atılan golü tam olarak yansıtıyor.",
+                "measured": []
+              }
+            }
+          },
+          "titles": {
+            "seo": "Brawl Stars Savaş Topu Rakip Kaleye Tek Başına Gol",
+            "curiosity": "Savunmanın Arasından Kaleye Kadar Gitti ⚽",
+            "community": "Savaş Topunda Bu Pozisyonu Çıkarabilir miydiniz?"
+          },
+          "gates": {
+            "licence": {
+              "pass": true,
+              "reason": "Supercell Hayran İçeriği Politikası: oyun videoları serbest, reklam geliri serbest, resmi değildir notu zorunlu (12.12.2026 okundu)"
+            },
+            "technical": {
+              "pass": true,
+              "reason": "1080x1920, ses ve görüntü temiz"
+            },
+            "metadata": {
+              "pass": true,
+              "reason": "üç başlık da görüntüdeki olaylara dayanıyor"
+            }
+          }
+        },
+        "series": {
+          "used": false,
+          "part1_only": false,
+          "why_not": [
+            "Part 1 gerçek bir merakla bitmiyor",
+            "devam görüntüsü yok ya da işlenemedi"
+          ]
+        },
+        "video": "/home/runner/work/Shorts/Shorts/output/20261213-174645-found-brawl-internet_archive/video.mp4",
+        "tried_before": []
+      }
+    ],
+    "tried": [
+      {
+        "key": "peertube:27159763-f9b8-41e5-9fd4-5f81d3b9945a",
+        "reason": "ret: olay çok kısa (2.7 sn), uzatılmaz; ret: olay çok kısa (5.1 sn), uzatılmaz; ret: olay çok kısa (5.1 sn), uzatılmaz",
+        "attempts": [
+          {
+            "window": [
+              134,
+              189
+            ],
+            "reason": "ret: olay çok kısa (2.7 sn), uzatılmaz"
+          },
+          {
+            "window": [
+              339,
+              394
+            ],
+            "reason": "ret: olay çok kısa (5.1 sn), uzatılmaz"
+          },
+          {
+            "window": [
+              0,
+              48
+            ],
+            "reason": "ret: olay çok kısa (5.1 sn), uzatılmaz"
+          }
+        ]
+      },
+      {
+        "key": "peertube:1e013a79-b370-4df9-b485-41d856ec0bf9",
+        "reason": "beklet: görsel inceleme yapılamadı; ret: olay çok kısa (1.8 sn), uzatılmaz; beklet: görsel inceleme yapılamadı",
+        "attempts": [
+          {
+            "window": [
+              1799,
+              1854
+            ],
+            "reason": "beklet: görsel inceleme yapılamadı"
+          },
+          {
+            "window": [
+              183,
+              238
+            ],
+            "reason": "ret: olay çok kısa (1.8 sn), uzatılmaz"
+          },
+          {
+            "window": [
+              549,
+              604
+            ],
+            "reason": "beklet: görsel inceleme yapılamadı"
+          }
+        ]
+      },
+      {
+        "key": "wikimedia_commons:188876928",
+        "reason": "indirme reddedildi: HTTP 429"
+      },
+      {
+        "key": "peertube:c51e2776-0d33-4e08-a92e-b34f539b2c32",
+        "reason": "ret: videoda gerçek insanlar görünüyor; ret: oyun içi görüntü değil (görülen: unknown); ret: oyun içi görüntü değil (görülen: Brawl Stars simulator)",
+        "attempts": [
+          {
+            "window": [
+              0,
+              28
+            ],
+            "reason": "ret: videoda gerçek insanlar görünüyor"
+          },
+          {
+            "window": [
+              127,
+              179
+            ],
+            "reason": "ret: oyun içi görüntü değil (görülen: unknown)"
+          },
+          {
+            "window": [
+              35,
+              90
+            ],
+            "reason": "ret: oyun içi görüntü değil (görülen: Brawl Stars simulator)"
+          }
+        ]
+      },
+      {
+        "key": "internet_archive:brawl-stars-moddato-vinci-teo-00-yt",
+        "reason": "beklet: modlu ya da özel sunucu oyunu (yayıncı kuralına aykırı olabilir)"
+      },
+      {
+        "key": "internet_archive:like-him...-animationmeme-bonnie-brawlstars-janet-brawlstarsgame-alightmotion-edit-720p",
+        "reason": "ret: oyun içi görüntü değil (görülen: Brawl Stars)",
+        "attempts": [
+          {
+            "window": [
+              0,
+              22
+            ],
+            "reason": "ret: oyun içi görüntü değil (görülen: Brawl Stars)"
+          }
+        ]
+      },
+      {
+        "key": "internet_archive:24-7-para-ti-animationmeme-bonnie-brawlstars-gunnie-gus-ship-alightmotion-edit",
+        "reason": "ret: oyun içi görüntü değil (görülen: Brawl Stars)",
+        "attempts": [
+          {
+            "window": [
+              0,
+              17
+            ],
+            "reason": "ret: oyun içi görüntü değil (görülen: Brawl Stars)"
+          }
+        ]
+      },
+      {
+        "key": "internet_archive:i-wanna-be-loved-dy-you-bonnie-and-grim-gusanimationmeme-bonnie-brawlstars-gunnie-ship-1080p",
+        "reason": "ret: oyun içi görüntü değil (görülen: Brawl Stars)",
+        "attempts": [
+          {
+            "window": [
+              0,
+              16
+            ],
+            "reason": "ret: oyun içi görüntü değil (görülen: Brawl Stars)"
+          }
+        ]
+      },
+      {
+        "key": "internet_archive:ssstik.io_inu_no_esa__1780245469153",
+        "reason": "ret: oyun içi görüntü değil (görülen: Brawl Stars)",
+        "attempts": [
+          {
+            "window": [
+              0,
+              12
+            ],
+            "reason": "ret: oyun içi görüntü değil (görülen: Brawl Stars)"
+          }
+        ]
+      },
+      {
+        "key": "internet_archive:amo-el-gunnie-brawl-starsbrawlstars-animationmeme-ship-gunnie-gus-bonnie-720p",
+        "reason": "ret: oyun içi görüntü değil (görülen: Brawl Stars)",
+        "attempts": [
+          {
+            "window": [
+              0,
+              15
+            ],
+            "reason": "ret: oyun içi görüntü değil (görülen: Brawl Stars)"
+          }
+        ]
+      },
+      {
+        "key": "internet_archive:robot-kitty-animationmeme-brawlstars-kit-alightmotion-edit-brawlstarsgame-1080p",
+        "reason": "ret: oyun içi görüntü değil (görülen: none); ret: oyun içi görüntü değil (görülen: Brawl Stars)",
+        "attempts": [
+          {
+            "window": [
+              19,
+              57
+            ],
+            "reason": "ret: oyun içi görüntü değil (görülen: none)"
+          },
+          {
+            "window": [
+              0,
+              25
+            ],
+            "reason": "ret: oyun içi görüntü değil (görülen: Brawl Stars)"
+          }
+        ]
+      }
+    ]
+  }
+}
